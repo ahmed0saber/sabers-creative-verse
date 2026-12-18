@@ -51,7 +51,6 @@ const AIMode = () => {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [showPredefinedPrompts, setShowPredefinedPrompts] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   // Timestamps depend on the visitor's clock and locale, so they are only
   // rendered in the browser (the page HTML is generated at build time).
@@ -110,7 +109,6 @@ const AIMode = () => {
   }, [cooldown]);
 
   const handleSendMessage = async () => {
-    setShowPredefinedPrompts(false);
     const trimmedInput = input.trim();
     if (!trimmedInput || isLoading || cooldown > 0) return;
 
@@ -168,10 +166,6 @@ const AIMode = () => {
               : msg,
           ),
         );
-
-        if (cached.cantAnswer) {
-          setShowPredefinedPrompts(true);
-        }
       } else {
         if (!aiRef.current) throw new Error("GoogleGenAI is not initialized.");
 
@@ -247,7 +241,6 @@ const AIMode = () => {
               messageContentElement.textContent = cleanedResponse;
             }
           }
-          setShowPredefinedPrompts(true);
         }
       }
     } catch (error) {
@@ -275,7 +268,6 @@ const AIMode = () => {
             : msg,
         ),
       );
-      setShowPredefinedPrompts(true);
     } finally {
       setIsLoading(false);
       startCooldown();
@@ -286,8 +278,6 @@ const AIMode = () => {
     questionText: string,
     getAnswerFn: () => string,
   ) => {
-    setShowPredefinedPrompts(false);
-
     const userMessageId = Date.now().toString();
     const assistantMessageId = (Date.now() + 1).toString();
 
@@ -400,67 +390,65 @@ const AIMode = () => {
               </div>
             )}
 
-            {showPredefinedPrompts && (
-              <div className="flex flex-col gap-2 mt-4 items-start animate-in fade-in slide-in-from-bottom-2">
-                <p className="text-sm text-muted-foreground ml-2">
-                  Here are some things you can ask me directly instead:
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={cooldown > 0}
-                    onClick={() =>
-                      handlePredefinedQuestion(
-                        "What are Ahmed's skills?",
-                        getSkillsAnswer,
-                      )
-                    }
-                  >
-                    Skills
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={cooldown > 0}
-                    onClick={() =>
-                      handlePredefinedQuestion(
-                        "Can you list his projects?",
-                        getProjectsAnswer,
-                      )
-                    }
-                  >
-                    Projects
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={cooldown > 0}
-                    onClick={() =>
-                      handlePredefinedQuestion(
-                        "Tell me about his work experience.",
-                        getExperienceAnswer,
-                      )
-                    }
-                  >
-                    Experience
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={cooldown > 0}
-                    onClick={() =>
-                      handlePredefinedQuestion(
-                        "What is his educational background?",
-                        getEducationAnswer,
-                      )
-                    }
-                  >
-                    Education
-                  </Button>
-                </div>
+            <div className="flex flex-col gap-2 mt-4 items-start animate-in fade-in slide-in-from-bottom-2">
+              <p className="text-sm text-muted-foreground ml-2">
+                Or pick a quick question:
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={cooldown > 0 || isLoading}
+                  onClick={() =>
+                    handlePredefinedQuestion(
+                      "What are Ahmed's skills?",
+                      getSkillsAnswer,
+                    )
+                  }
+                >
+                  Skills
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={cooldown > 0 || isLoading}
+                  onClick={() =>
+                    handlePredefinedQuestion(
+                      "Can you list his projects?",
+                      getProjectsAnswer,
+                    )
+                  }
+                >
+                  Projects
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={cooldown > 0 || isLoading}
+                  onClick={() =>
+                    handlePredefinedQuestion(
+                      "Tell me about his work experience.",
+                      getExperienceAnswer,
+                    )
+                  }
+                >
+                  Experience
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={cooldown > 0 || isLoading}
+                  onClick={() =>
+                    handlePredefinedQuestion(
+                      "What is his educational background?",
+                      getEducationAnswer,
+                    )
+                  }
+                >
+                  Education
+                </Button>
               </div>
-            )}
+            </div>
 
             <div ref={scrollRef} />
           </div>
