@@ -1,3 +1,4 @@
+import { isValidElement } from 'react';
 import skillsCategories from '@/data/skills';
 import projects from '@/data/projects';
 import openSourceProjects from '@/data/opensource-projects';
@@ -27,7 +28,15 @@ export const prepareAIContext = (): string => {
     certifications,
   };
 
-  return JSON.stringify(jsonContext, null, 2);
+  // Some data entries hold React elements (e.g. social platform icons). They
+  // carry no information for the AI, and in development React 19 attaches
+  // internal references to them that make JSON.stringify throw on circular
+  // structures, so skip them.
+  return JSON.stringify(
+    jsonContext,
+    (_key, value) => (isValidElement(value) ? undefined : value),
+    2,
+  );
 };
 
 export const getSkillsAnswer = (): string => {
