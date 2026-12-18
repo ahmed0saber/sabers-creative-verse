@@ -49,7 +49,7 @@ export default function ProjectCard({
       {/* Image Slider */}
       <div className="relative w-full group overflow-hidden rounded-t-lg">
         <img
-          src={`images/projects/${project.images[currentImageIndex]}`}
+          src={`/images/projects/${project.images[currentImageIndex]}`}
           alt={project.title}
           className="w-full h-full aspect-[16/9] object-cover transition-fast"
           width={720}

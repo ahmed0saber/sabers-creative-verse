@@ -63,7 +63,7 @@ const YouTubeSection = () => {
               {/* Thumbnail */}
               <div className="relative overflow-hidden w-full group overflow-y-hidden rounded-t-lg">
                 <img
-                  src={`images/youtube/${video.thumbnail}`}
+                  src={`/images/youtube/${video.thumbnail}`}
                   alt={video.title}
                   className="w-full transition-smooth"
                   width={720}

@@ -263,7 +263,7 @@ const DevMode = () => {
     if (file?.url) {
       return (
         <img
-          src={`images/projects/${file.url}`}
+          src={`/images/projects/${file.url}`}
           alt={file.name}
           className="w-full max-w-full h-auto"
         />
