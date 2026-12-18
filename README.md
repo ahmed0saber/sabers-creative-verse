@@ -1,17 +1,16 @@
 # Ahmed Saber — Portfolio
 
-A fast, modern, and customizable developer portfolio built with React, TypeScript, and Vite. It showcases projects, articles, YouTube content, open‑source work, experience, and education — all rendered from typed data sources.
+A fast, modern, and customizable developer portfolio built with Next.js (static export), React, and TypeScript. It showcases projects, articles, YouTube content, open‑source work, experience, and education — all rendered from typed data sources.
 
 ---
 
 ## Tech Stack
 
-- **Framework**: React 18 + TypeScript
-- **Build Tool**: Vite 5 (React SWC plugin)
+- **Framework**: Next.js 16 (App Router, `output: "export"` — SSG only) + React 19 + TypeScript
 - **Styling**: Tailwind CSS 3 (+ tailwindcss-animate)
 - **UI Primitives**: Radix UI
 - **Icons**: lucide-react
-- **Routing**: react-router-dom
+- **Routing**: Next.js App Router (`/`, `/dev`, `/hacker`, `/ai`)
 - **Linting**: ESLint 9 (TypeScript + React hooks + refresh)
 - **User Tracking**: Hotjar
 
@@ -19,11 +18,11 @@ A fast, modern, and customizable developer portfolio built with React, TypeScrip
 
 ## Features
 
-- **Multiple display modes**: `NormalMode`, `DevMode`, and `HackerMode`
+- **Multiple display modes**: `NormalMode`, `DevMode`, `HackerMode`, and `AIMode`
 - **Typed content sources** under `src/data` with dedicated `src/types`
 - **Responsive, accessible UI** using Radix primitives and Tailwind
 - **Pretty animations** configured in `tailwind.config.ts`
-- **Zero server-side requirements** — fully static, deploy anywhere
+- **Zero server-side requirements** — every route is pre-rendered to static HTML at build time
 
 ---
 
@@ -39,11 +38,13 @@ npm run dev
 # 3) Build for production
 npm run build
 
-# 4) Preview the production build locally
+# 4) Preview the production build (serves ./out)
 npm run preview
 ```
 
-Dev server runs on port `8080` and listens on all interfaces (configured in `vite.config.ts`).
+Dev server runs on port `8080` (see the `dev` script in `package.json`).
+
+AI mode needs `NEXT_PUBLIC_GEMINI_API_KEY` in `.env`. It is inlined into the client bundle at **build** time, so it must also be set wherever the site is built.
 
 ---
 
@@ -53,19 +54,18 @@ Dev server runs on port `8080` and listens on all interfaces (configured in `vit
 .
 ├─ public/                 # Static assets (favicons, images, manifest)
 ├─ src/
+│  ├─ app/               # Next.js App Router: layout, one page per mode, 404
 │  ├─ components/
 │  │  ├─ layout/          # Navbar, Footer
 │  │  ├─ modes/           # DevMode, HackerMode, NormalMode (+ sections)
 │  │  └─ ui/              # Reusable UI components (Radix-based)
-│  ├─ contexts/           # React context (e.g., ModeContext)
+│  ├─ contexts/           # React context (ThemeContext)
 │  ├─ data/               # Portfolio content (projects, skills, etc.)
 │  ├─ lib/                # Utilities (e.g., class names helpers)
-│  ├─ pages/              # Top-level routed pages
 │  ├─ types/              # TypeScript types for data
 │  └─ utils/              # Helpers (e.g., README generation)
-├─ index.html             # App entry
 ├─ tailwind.config.ts     # Tailwind setup + animations
-├─ vite.config.ts         # Vite + aliases and dev server
+├─ next.config.ts         # Next.js config (static export)
 ├─ eslint.config.js       # ESLint config
 └─ package.json           # Scripts and dependencies
 ```
@@ -74,10 +74,9 @@ Dev server runs on port `8080` and listens on all interfaces (configured in `vit
 
 ## Scripts
 
-- **dev**: `vite`
-- **build**: `vite build`
-- **build:dev**: `vite build --mode development`
-- **preview**: `vite preview`
+- **dev**: `next dev -p 8080`
+- **build**: `next build` (runs `generate-llms` first, outputs `out/`)
+- **preview**: serve `out/` locally
 - **lint**: `eslint .`
 
 ---
@@ -110,14 +109,15 @@ Update these files to instantly reflect changes across the portfolio. Types unde
 
 ## Development Notes
 
-- Import alias `@` maps to `./src` (see `vite.config.ts`).
-- Mode switching is provided by `src/contexts/ModeContext.tsx` and consumed in components under `src/components/modes/`.
+- Import alias `@` maps to `./src` (see `tsconfig.json`).
+- Each mode is its own route under `src/app/`; the mode UIs live in `src/components/modes/`.
+- The site is SSG only: no SSR, ISR, route handlers or middleware. `output: "export"` makes the build fail if any of those sneak in.
 - A helper to generate README-like content from your data exists at `src/utils/generateReadme.tsx`.
 
 ---
 
 ## Deployment
 
-The site is static — deploy the `dist/` directory after `npm run build`.
+The site is static — deploy the `out/` directory after `npm run build`. Unknown paths are served `out/404.html`.
 
 - Works well on Netlify, GitHub Pages, Cloudflare Pages, etc.

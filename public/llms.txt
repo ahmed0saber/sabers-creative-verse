@@ -5,12 +5,11 @@
 Welcome to my portfolio! This file provides context for Large Language Models (LLMs) interacting with this website or its source code.
 
 ## Tech Stack
-- **Framework**: React 18 + TypeScript
-- **Build Tool**: Vite 5 (React SWC plugin)
+- **Framework**: Next.js 16 (App Router, static export / SSG) + React 19 + TypeScript
 - **Styling**: Tailwind CSS 3 (+ tailwindcss-animate)
 - **UI Primitives**: Radix UI
 - **Icons**: lucide-react
-- **Routing**: react-router-dom
+- **Routing**: Next.js App Router (one pre-rendered HTML page per mode)
 
 ## Architecture & Data
 The portfolio features unique display modes:

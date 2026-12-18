@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState, ReactNode } from 'react';
 import {
   User,
@@ -98,7 +100,7 @@ const FloatingNavigation = () => {
         {navItems.map((item) => (
           <button
             key={item.id}
-            ref={(el) => itemRefs.current[item.id] = el}
+            ref={(el) => { itemRefs.current[item.id] = el; }}
             onClick={() => scrollToSection(item.id)}
             className={`p-2 rounded-full transition-smooth group relative ${activeSection === item.id
               ? 'bg-primary text-primary-foreground neon-glow active-nav-tab'

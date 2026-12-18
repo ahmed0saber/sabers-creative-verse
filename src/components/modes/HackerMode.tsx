@@ -1,3 +1,5 @@
+"use client";
+
 import articles from "@/data/articles";
 import developerDetails from "@/data/developer-details";
 import education from "@/data/education";

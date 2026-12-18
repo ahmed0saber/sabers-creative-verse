@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Script from "next/script";
+import { Outfit, JetBrains_Mono } from "next/font/google";
+import Navbar from "@/components/layout/Navbar";
+import LinkedInBanner from "@/components/layout/LinkedInBanner";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import "@/index.css";
+import "@/globals.css";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-outfit",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
+
+const title = "Ahmed Saber | Portfolio";
+const description =
+  "Welcome to my portfolio! Here you'll find my latest projects and blog posts.";
+
+export const metadata: Metadata = {
+  title: {
+    default: title,
+    template: "%s | Ahmed Saber",
+  },
+  description,
+  authors: [{ name: "Ahmed Saber" }],
+  openGraph: {
+    title,
+    description,
+    type: "website",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/site.webmanifest",
+};
+
+// Runs before first paint so the page never flashes the wrong theme.
+// Light is the default; dark only when the visitor chose it.
+const themeScript = `(function () {
+  try {
+    if (localStorage.getItem('portfolio-theme') !== 'dark') {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {
+    document.documentElement.classList.add('light');
+  }
+})();`;
+
+// Hotjar, loaded only after the first user interaction (keeps Lighthouse happy).
+const hotjarScript = `(function () {
+  var hotjarLoaded = false;
+  function loadHotjar() {
+    if (hotjarLoaded) return;
+    hotjarLoaded = true;
+    try {
+      (function (h, o, t, j, a, r) {
+        h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments) };
+        h._hjSettings = { hjid: 6536785, hjsv: 6 };
+        a = o.getElementsByTagName('head')[0];
+        r = o.createElement('script'); r.async = 1;
+        r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+        r.onerror = function () { };
+        a.appendChild(r);
+      })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+    } catch (e) { }
+  }
+  ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(function (event) {
+    window.addEventListener(event, loadHotjar, { once: true, passive: true });
+  });
+})();`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html
+      lang="en"
+      className={`${outfit.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Relative on purpose, same as the previous index.html */}
+        <meta property="og:image" content="/favicon-32x32.png" />
+      </head>
+      <body>
+        <ThemeProvider>
+          <Navbar />
+          <main className="transition-smooth">{children}</main>
+          <LinkedInBanner />
+        </ThemeProvider>
+        <Script id="hotjar-lazy" strategy="afterInteractive">
+          {hotjarScript}
+        </Script>
+      </body>
+    </html>
+  );
+}

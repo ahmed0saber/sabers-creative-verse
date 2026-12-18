@@ -1,6 +1,9 @@
+"use client";
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,7 +21,7 @@ const modes = [
 ];
 
 const Navbar = () => {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
@@ -27,7 +30,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
-            <Link to="/" className="text-xl font-bold text-foreground">
+            <Link href="/" className="text-xl font-bold text-foreground">
               Ahmed Saber
             </Link>
           </div>
@@ -42,7 +45,7 @@ const Navbar = () => {
                   className="transition-fast"
                   asChild
                 >
-                  <Link to={path}>
+                  <Link href={path}>
                     <Icon className="h-4 w-4 mr-2" />
                     {label}
                   </Link>
@@ -96,7 +99,7 @@ const Navbar = () => {
                 {modes.map(({ path, label, icon: Icon }) => (
                   <DropdownMenuItem key={path} asChild>
                     <Link
-                      to={path}
+                      href={path}
                       className={pathname === path ? "font-bold" : ""}
                     >
                       <Icon className="h-4 w-4 mr-2" />

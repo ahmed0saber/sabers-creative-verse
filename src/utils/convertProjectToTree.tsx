@@ -1,10 +1,11 @@
+import type React from "react";
 import { Project } from "@/types/Project";
 import { FileText, Image } from "lucide-react";
 
 type TreeNode = {
     name: string;
     type: 'file' | 'folder';
-    icon?: JSX.Element;
+    icon?: React.JSX.Element;
     content?: string;
     children?: TreeNode[];
 };

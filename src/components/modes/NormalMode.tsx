@@ -1,3 +1,5 @@
+"use client";
+
 import HeroSection from "./normal/HeroSection";
 import JourneySection from "./normal/JourneySection";
 import SkillsSection from "./normal/SkillsSection";

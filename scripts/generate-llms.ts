@@ -23,12 +23,11 @@ const generateMarkdown = () => {
 
   // Tech Stack & Architecture
   md += `## Tech Stack\n`;
-  md += `- **Framework**: React 18 + TypeScript\n`;
-  md += `- **Build Tool**: Vite 5 (React SWC plugin)\n`;
+  md += `- **Framework**: Next.js 16 (App Router, static export / SSG) + React 19 + TypeScript\n`;
   md += `- **Styling**: Tailwind CSS 3 (+ tailwindcss-animate)\n`;
   md += `- **UI Primitives**: Radix UI\n`;
   md += `- **Icons**: lucide-react\n`;
-  md += `- **Routing**: react-router-dom\n\n`;
+  md += `- **Routing**: Next.js App Router (one pre-rendered HTML page per mode)\n\n`;
 
   md += `## Architecture & Data\n`;
   md += `The portfolio features unique display modes:\n`;

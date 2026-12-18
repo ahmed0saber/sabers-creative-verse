@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import developerDetails from "@/data/developer-details";
 import { Github, Linkedin, Youtube, Mail, ExternalLink } from "lucide-react";

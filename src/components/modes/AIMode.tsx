@@ -1,4 +1,12 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+"use client";
+
+import {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  useSyncExternalStore,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send, Loader2, MessageCircle } from "lucide-react";
@@ -23,6 +31,8 @@ const parseAiError = (error: any) => {
   return resultError;
 };
 
+const noopSubscribe = () => () => {};
+
 interface ChatMessage {
   id: string;
   role: "user" | "assistant";
@@ -43,6 +53,13 @@ const AIMode = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showPredefinedPrompts, setShowPredefinedPrompts] = useState(false);
   const [cooldown, setCooldown] = useState(0);
+  // Timestamps depend on the visitor's clock and locale, so they are only
+  // rendered in the browser (the page HTML is generated at build time).
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
   const scrollRef = useRef<HTMLDivElement>(null);
   const aiRef = useRef<GoogleGenAI | null>(null);
   const contextRef = useRef<string>("");
@@ -54,7 +71,7 @@ const AIMode = () => {
     const aiContext = prepareAIContext();
     contextRef.current = aiContext;
 
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY || "";
+    const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || "";
     if (apiKey) {
       aiRef.current = new GoogleGenAI({ apiKey });
       // list available models
@@ -63,7 +80,7 @@ const AIMode = () => {
       // });
     } else {
       console.warn(
-        "VITE_GEMINI_API_KEY is not set. Please add it to your .env file.",
+        "NEXT_PUBLIC_GEMINI_API_KEY is not set. Please add it to your .env file.",
       );
     }
   }, []);
@@ -366,7 +383,7 @@ const AIMode = () => {
                         : "text-muted-foreground"
                     }`}
                   >
-                    {message.timestamp.toLocaleTimeString()}
+                    {mounted ? message.timestamp.toLocaleTimeString() : "\u00a0"}
                   </p>
                 </div>
               </div>
