@@ -7,7 +7,7 @@ const EducationSection = () => {
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Education & Certificates
+            Education
           </h2>
           <p className="text-muted-foreground">My academic journey and achievements</p>
         </div>
