@@ -7,34 +7,34 @@
 @layer base {
   :root {
     /* Dark theme - Vercel inspired */
-    --background: 0 0% 0%;
+    --background: 0 0% 7%;            /* #121212 - soft black */
     --foreground: 0 0% 98%;
 
-    --card: 0 0% 3.9%;
+    --card: 0 0% 10%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 3.9%;
+    --popover: 0 0% 10%;
     --popover-foreground: 0 0% 98%;
 
     /* Subdued primary - less bright */
     --primary: 0 0% 98%;
     --primary-foreground: 0 0% 9%;
 
-    --secondary: 0 0% 14.9%;
+    --secondary: 0 0% 18%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 14.9%;
+    --muted: 0 0% 18%;
     --muted-foreground: 0 0% 63.9%;
 
     /* Subtle accent */
-    --accent: 0 0% 14.9%;
+    --accent: 0 0% 18%;
     --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
     --ring: 0 0% 83.1%;
 
     --radius: 0.5rem;
@@ -46,8 +46,8 @@
     --orange: 20 90% 56%;
 
     /* Subtle gradients */
-    --gradient-subtle: linear-gradient(135deg, hsl(0 0% 0%), hsl(0 0% 3.9%));
-    --gradient-border: linear-gradient(90deg, transparent, hsl(0 0% 14.9%), transparent);
+    --gradient-subtle: linear-gradient(135deg, hsl(0 0% 7%), hsl(0 0% 10%));
+    --gradient-border: linear-gradient(90deg, transparent, hsl(0 0% 18%), transparent);
 
     /* Minimal shadows */
     --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
