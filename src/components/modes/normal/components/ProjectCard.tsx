@@ -24,13 +24,15 @@ const ImageSlider = ({
   const step = (delta: number) => onChange((index + delta + count) % count);
 
   return (
-    <div className={cn("relative w-full group overflow-hidden", className)}>
+    <div className={cn("relative w-full group overflow-hidden bg-muted", className)}>
+      {/* Frames match the screenshots' 16:10 size (1600x1000), so images fill them
+          exactly. object-contain keeps any off-size image from being cropped. */}
       <img
         src={`/images/projects/${project.images[index]}`}
         alt={project.title}
-        className="w-full h-full aspect-[16/9] object-cover transition-fast"
+        className="w-full h-full aspect-[16/10] object-contain transition-fast"
         width={720}
-        height={405}
+        height={450}
         loading="lazy"
         decoding="async"
       />
@@ -143,7 +145,7 @@ const ThumbnailSlider = ({
               aria-label={`Show image ${i + 1} of ${project.images.length}`}
               aria-current={i === index ? "true" : undefined}
               className={cn(
-                "block w-full overflow-hidden rounded-md border-2 transition-fast",
+                "block w-full overflow-hidden rounded-md border-2 bg-muted transition-fast",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 i === index ? "border-primary" : "border-transparent opacity-60 hover:opacity-100",
               )}
@@ -151,9 +153,9 @@ const ThumbnailSlider = ({
               <img
                 src={`/images/projects/${image}`}
                 alt=""
-                className="w-full aspect-[16/9] object-cover"
+                className="w-full aspect-[16/10] object-contain"
                 width={160}
-                height={90}
+                height={100}
                 loading="lazy"
                 decoding="async"
               />
@@ -277,7 +279,9 @@ export default function ProjectCard({
               </div>
 
               <div className="space-y-6 lg:order-1">
-                <p className="text-muted-foreground leading-relaxed">{project.description}</p>
+                <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
+                  {project.details ?? project.description}
+                </p>
 
                 <div className="flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (

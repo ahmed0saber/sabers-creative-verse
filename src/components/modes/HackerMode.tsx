@@ -202,7 +202,7 @@ const HackerMode = () => {
       return [
         `# ${project.title}`,
         "",
-        `Description: ${project.description}`,
+        `Description: ${project.details ?? project.description}`,
         `Technologies: ${project.tags.join(", ")}`,
         "",
         `GitHub: ${project.githubUrl}`,

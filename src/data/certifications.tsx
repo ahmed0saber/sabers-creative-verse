@@ -52,6 +52,13 @@ const certifications: Certification[] = [
     date: "16 January, 2026",
     verifyUrl: "https://cert.efset.org/en/9ZFJSA",
   },
+  {
+    title: "Client Needs and Software Requirements",
+    organization: "University of Alberta",
+    date: "28 November, 2026",
+    verifyUrl:
+      "https://www.coursera.org/account/accomplishments/verify/J251BDS6VRCJ",
+  },
 ];
 
 export default certifications;

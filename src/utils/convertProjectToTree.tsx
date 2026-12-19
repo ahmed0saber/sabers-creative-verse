@@ -53,6 +53,7 @@ function generateReadmeContent(project: Project): string {
     const {
         title,
         description,
+        details,
         tags,
         githubUrl,
         demoUrl,
@@ -62,7 +63,7 @@ function generateReadmeContent(project: Project): string {
     return `# ${title}
 
 ## Overview
-${description.endsWith('.') ? description : description + '.'}
+${details ?? (description.endsWith('.') ? description : description + '.')}
 
 ## Tech Stack
 ${tags.length ? tags.map(tag => `- ${tag}`).join('\n') : 'No tags provided.'}

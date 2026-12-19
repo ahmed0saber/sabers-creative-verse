@@ -5,9 +5,18 @@ const projects: Project[] = [
     id: "1",
     title: "Intern2Grow",
     description:
-      "Virtual internship programs provider, which offers virtual internships with real tasks, so users can work on some real projects to gain work experience, and be job-ready.",
+      "A free virtual internship platform where students and junior developers get work experience by doing real tasks, and earn a certificate when they finish.",
+    details: `Intern2Grow is a free virtual internship platform for students and junior developers. Learners pick one of 18 programs across development, design, data and AI, then work through tasks that mirror real work. In the professional programs, they fix bugs and add features in real codebases, such as a React e-commerce app. Each finished program comes with a certificate.
+
+Around the internships, the platform has 30 timed skill tests with instant results, 72 coding problems that run in the browser, frontend and backend project challenges, and interactive certificate courses. Over 7,441 learners have used it.
+
+I built it as a static Next.js site with React and Tailwind CSS. Code runs in Web Workers, test coverage is measured with Acorn, and progress is saved in the browser, so learners can practice without an account.`,
     tags: [
       "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Web Workers",
+      "Acorn",
       "MongoDB",
       "Deno KV",
       "YouTube API",
@@ -17,12 +26,16 @@ const projects: Project[] = [
       "Cloudflare",
     ],
     images: [
-      "intern2grow/1.webp",
-      "intern2grow/2.webp",
-      "intern2grow/3.webp",
-      "intern2grow/4.webp",
-      "intern2grow/5.webp",
-      "intern2grow/6.webp",
+      "intern2grow/01-overview.webp",
+      "intern2grow/02-internships.webp",
+      "intern2grow/03-pro-programs.webp",
+      "intern2grow/04-skill-tests.webp",
+      "intern2grow/05-problem-solving.webp",
+      "intern2grow/06-problem-testing.webp",
+      "intern2grow/07-certificate-courses.webp",
+      "intern2grow/08-challenges.webp",
+      "intern2grow/09-notes-and-sounds.webp",
+      "intern2grow/10-under-the-hood.webp",
     ],
     demoUrl: "https://intern2grow.pages.dev",
     story: `On September 2022, I first conceived of the idea for Intern2Grow. Validating the idea and checking similar platforms took me months until I brought the Intern2Grow website online on March 2023.
@@ -47,14 +60,30 @@ I enjoyed handling redirects from domain to another and migrating from tech stac
     id: "2",
     title: "ContentAt",
     description:
-      "Content creation tool that allows users to create high-quality covers, thumbnails and PDF carousels for their social media posts, blogs, and other content.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel", "React.js"],
+      "A free browser tool for making social media post thumbnails and carousel PDFs, with a live preview and no account needed.",
+    details: `ContentAt is a free web app for making thumbnails for social media posts and YouTube videos, plus PDFs that can be posted as carousels. Users stack lines of text, each with its own size and colour. The background can be a solid colour, a two-colour gradient in 8 directions, or an uploaded photo under an adjustable colour layer. There are 7 fonts and 7 size presets for platforms such as LinkedIn, Instagram, X and YouTube, or a custom size from 100 to 1600 pixels. A live preview updates with every change.
+
+When a design is ready, users can download it as a PNG or PDF, or copy a link that rebuilds the design for someone else. If the text colour is hard to read against the background, the app warns before exporting. Designs can be saved in the browser and reopened later, and a usage meter shows how much of the 4MB storage limit is used. A separate tool combines several images into one PDF carousel, with arrows to reorder the slides and a button to reverse their order.
+
+I built it with Next.js 14 (App Router), React, TypeScript and Tailwind CSS. A single API route renders the final image on the server with next/og, and jsPDF builds the PDFs in the browser. Saved designs live in localStorage, with versioned migrations that upgrade older saves. Large uploads are compressed on a canvas before they are stored, so it all works without a database or an account.`,
+    tags: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "next/og",
+      "jsPDF",
+      "localStorage",
+      "Canvas API",
+      "Vercel",
+    ],
     images: [
-      "contentat/1.webp",
-      "contentat/2.webp",
-      "contentat/3.webp",
-      "contentat/4.webp",
-      "contentat/5.webp",
+      "contentat/01-overview.webp",
+      "contentat/02-design-controls.webp",
+      "contentat/03-export-share.webp",
+      "contentat/04-saved.webp",
+      "contentat/05-images-to-pdf.webp",
+      "contentat/06-how-its-built.webp",
     ],
     demoUrl: "https://content-at.vercel.app",
     story: `As a content creator, I've always wanted an easy way to design high-quality covers and thumbnails for my social media posts and blogs. Most existing tools were either too complicated or lacked the features I needed, so I decided to build my own.
@@ -71,15 +100,32 @@ My hope is that ContentAt empowers other content creators to craft high-quality 
     id: "3",
     title: "QGame",
     description:
-      "Online game platform that allows users to play a collection of word, math, and memory games designed to sharpen their mind and improve their skills.",
+      "A free browser game platform with 11 educational games in math, vocabulary, memory and puzzles. Nothing to install and no sign-up.",
+    details: `QGame is a free platform of educational games that you play in the browser. It has 11 games in four subjects: Mathematics, Vocabulary, Memory and Puzzle. They range from Math Challenge, Tech Scramble and Simon to Sudoku, 2048, Connect 4 and Card Battle. Each game has its own rules and scoring:
+
+Math Challenge gives timed equations, with levels and answer streaks.
+Memory Match offers three grid sizes and three card themes.
+Card Battle is a turn-based fight with elemental cards, gold, experience and levels.
+
+The layout adapts to any screen, so the games work on desktop, tablet and phone.
+
+I built it as a micro-frontend architecture on a static site with plain HTML, CSS and JavaScript. There is no framework and no build step. Each game lives in its own repository and is published separately to GitHub Pages as a Web Component, with its styles kept in Shadow DOM. When you open a game, the platform loads that game's script based on the URL. The catalog is generated from a single JSON file, so adding a game only takes a new entry and a thumbnail. The site is hosted on Cloudflare Pages.`,
     tags: [
       "Web Components",
-      "MicroFrontends",
+      "Micro-Frontends",
       "JavaScript",
       "HTML & CSS",
-      "Cloudflare",
+      "Shadow DOM",
+      "GitHub Pages",
+      "Cloudflare Pages",
     ],
-    images: ["qgame/1.webp", "qgame/2.webp", "qgame/3.webp"],
+    images: [
+      "qgame/01-overview.webp",
+      "qgame/02-catalog.webp",
+      "qgame/03-play.webp",
+      "qgame/04-mobile.webp",
+      "qgame/05-architecture.webp",
+    ],
     demoUrl: "https://qgame.pages.dev",
     githubUrl: "https://github.com/ahmed0saber/qgame",
     story: `As a software developer passionate about gaming, I've always wanted to build something that blends entertainment with technical depth. After reading the book: "Micro Frontends In Action", I became inspired to apply the concept in a real-world project, and that's how QGame was born.
@@ -96,24 +142,36 @@ QGame isn't just a playground for users, it's also a playground for architectura
     id: "4",
     title: "Gym Tracker",
     description:
-      "An offline-first gym tracking progressive web app (PWA) to log workouts, track body composition, and monitor progress without relying on a backend server.",
+      "A free gym tracker that works offline: log your workouts set by set, track your body and strength over time, and keep all your data on your own phone, with no account.",
+    details: `GymTracker is a free workout tracker you install to your phone from the browser. You build your own exercises and workout days, then log each session set by set. While you train, every exercise shows your last session, your best set, your estimated one-rep max and your goal. A rest timer runs between sets, and new personal records are flagged as soon as you save them. A library of 1,500 exercises, each with an animated demonstration and step-by-step instructions, can be filtered by body part, muscle and equipment.
+
+Around the log, the dashboard charts training volume, body composition and the progress of each lift. Body reports track weight, muscle and body fat between check-ins. You can also set goals per exercise, keep a list of best records to download as an image, and unlock 23 achievements. Two analysis tools show which muscles get the most work and compare any two periods side by side. The whole interface works in English and Arabic (right to left), in light or dark theme.
+
+I built it as a progressive web app with React, TypeScript, Vite and Tailwind CSS, and no backend. State lives in Zustand stores saved to the browser's storage, and a backup file moves it to another device. A Workbox service worker caches the app so it works offline. The exercise library is pulled from AscendAPI by a sync script into a bundled JSON file, so the app never calls the API itself.`,
     tags: [
       "React.js",
       "TypeScript",
+      "Vite",
       "Tailwind CSS",
       "Zustand",
       "Recharts",
       "PWA",
+      "Workbox",
+      "AscendAPI",
       "Cloudflare",
     ],
     images: [
-      "gym-tracker/1.webp",
-      "gym-tracker/2.webp",
-      "gym-tracker/3.webp",
-      "gym-tracker/4.webp",
-      "gym-tracker/5.webp",
-      "gym-tracker/6.webp",
-      "gym-tracker/7.webp",
+      "gym-tracker/01-overview.webp",
+      "gym-tracker/02-check-in.webp",
+      "gym-tracker/03-workout-plans.webp",
+      "gym-tracker/04-exercise-library.webp",
+      "gym-tracker/05-progress-charts.webp",
+      "gym-tracker/06-body-reports.webp",
+      "gym-tracker/07-goals-and-records.webp",
+      "gym-tracker/08-analysis-tools.webp",
+      "gym-tracker/09-arabic-and-dark.webp",
+      "gym-tracker/10-your-data.webp",
+      "gym-tracker/11-how-its-built.webp",
     ],
     demoUrl: "https://my-gym-tracker.pages.dev",
     story: `Every time I stepped into the gym, I realized I had a problem. Between figuring out what exercises to do, trying to remember the exact weights I lifted last week, and keeping track of when my subscription was due, my workouts were getting bogged down in mental math. I also wanted to keep tabs on my body composition—like muscle mass and fat percentages—to make sure my efforts were actually paying off.
