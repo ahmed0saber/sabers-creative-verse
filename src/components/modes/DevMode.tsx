@@ -261,13 +261,17 @@ const DevMode = () => {
           alt={file.name}
           loading="lazy"
           decoding="async"
-          className="w-full max-w-full h-auto"
+          className="block w-full max-w-full h-auto"
         />
       );
     }
 
     return "File content not available";
   };
+
+  const fileContent = getFileContent(selectedFile);
+  // Images come back as an <img> element; text files as a string.
+  const isImageFile = typeof fileContent !== "string";
 
   return (
     <div className={`h-svh pt-[122px] ${colors.bg} ${colors.text} font-mono overflow-hidden`}>
@@ -356,16 +360,26 @@ const DevMode = () => {
           <div className={`flex-1 ${colors.editorBg} overflow-hidden`}>
             <ScrollArea
               // Radix wraps content in a `display: table` div, which blocks
-              // wrapping; make it a block on mobile so long lines wrap.
-              className={`h-full border ${colors.focusBorder} max-md:[&_[data-radix-scroll-area-viewport]>div]:!block`}
+              // wrapping and lets images grow past the viewer. Make it a block
+              // on mobile (so long lines wrap) and always for images (so they
+              // fit the viewer width).
+              className={`h-full border ${colors.focusBorder} ${
+                isImageFile
+                  ? "[&_[data-radix-scroll-area-viewport]>div]:!block"
+                  : "max-md:[&_[data-radix-scroll-area-viewport]>div]:!block"
+              }`}
               tabIndexable={true}
             >
-              {/* Wrap long lines on mobile; keep VS Code-style no-wrap on desktop */}
-              <div className="p-3 md:p-6 md:min-w-max">
-                <pre className={`text-xs md:text-sm leading-relaxed ${colors.editorText} whitespace-pre-wrap break-words md:whitespace-pre`}>
-                  {getFileContent(selectedFile)}
-                </pre>
-              </div>
+              {isImageFile ? (
+                <div className="p-3 md:p-6">{fileContent}</div>
+              ) : (
+                // Wrap long lines on mobile; keep VS Code-style no-wrap on desktop
+                <div className="p-3 md:p-6 md:min-w-max">
+                  <pre className={`text-xs md:text-sm leading-relaxed ${colors.editorText} whitespace-pre-wrap break-words md:whitespace-pre`}>
+                    {fileContent}
+                  </pre>
+                </div>
+              )}
             </ScrollArea>
           </div>
 
