@@ -1,19 +1,22 @@
 const experience = [
   {
-    title: "Frontend Developer",
+    title: "Frontend Engineer",
     company: "V For Technology",
     type: "Full-time",
     location: "Remote (Saudi Arabia)",
     period: ["November 2025 - Present"],
     description:
-      "Build and maintain production web applications with Next.js and TypeScript for a Saudi-based technology company, covering real-time features, internationalization, authentication and data fetching.",
+      "Engineer in-house SaaS products and client projects in collaboration with the backend, DevOps, UI/UX, QA and project management teams, at a Saudi-based company that works as both a product company and a software house.",
     responsibilities: [
-      "Build responsive, production-grade interfaces with Next.js, TypeScript and Tailwind CSS",
-      "Implement real-time features with Socket.IO",
-      "Deliver multilingual experiences with next-intl",
-      "Integrate authentication flows with NextAuth",
-      "Manage server state and data fetching with TanStack Query, SWR and Axios",
-      "Build validated forms with Formik and Yup, and manage client state with Zustand",
+      "Engineer production web apps with Next.js and TypeScript across the company's SaaS products and client projects",
+      "Led a product from kickoff to production release, running customer meetings, code reviews and testing, and coordinating the Jira board and estimates with the project manager",
+      "Gather requirements from product owners and stakeholders and turn them into technical tasks on Jira, together with the project manager",
+      "Assign tasks and split them into subtasks when needed",
+      "Work closely with backend, DevOps, UI/UX and QA teammates, and take part in system-wide technical decisions beyond the frontend",
+      "Work with mobile engineers when required to keep the experience consistent across web and mobile",
+      "Improve security, technical SEO, accessibility and performance",
+      "Audit, refactor and test the codebase to keep it maintainable",
+      "Use AI agents to build, review and test code, analyze user and customer requirements, write docs, and produce technical reports and audits",
     ],
     technologies: [
       "Next.js",
@@ -30,6 +33,8 @@ const experience = [
       "React.js",
       "Axios",
       "JavaScript",
+      "Jira",
+      "AI Agents",
     ],
   },
   {
