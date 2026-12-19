@@ -1,8 +1,10 @@
+import { experienceLabel, profile } from "./profile";
+
 const developerDetails = {
-  name: "Ahmed Saber",
-  title: "Front-End Developer & Instructor",
-  description:
-    "T-shaped software developer specialized in frontend web development, driven by a passion for teaching, mentoring, and content creation, and actively engaged in open-source initiatives.",
+  name: profile.name,
+  title: profile.jobTitle,
+  description: `I build fast, accessible web products with React, Next.js and TypeScript. For ${experienceLabel} I've worked with product teams in Saudi Arabia, the UAE, Qatar, India and Egypt, and I share what I learn through teaching, open source and content.`,
+  location: "Based in Egypt · Working with teams worldwide",
 };
 
 export default developerDetails;

@@ -30,3 +30,6 @@ dist-ssr
 out
 next-env.d.ts
 *.tsbuildinfo
+
+# Source photo for favicons / og image (not served)
+/pic.jpg

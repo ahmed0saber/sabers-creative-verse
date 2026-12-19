@@ -34,6 +34,8 @@ const SkillsSection = () => {
                       className="inline-block h-12"
                       width={48}
                       height={48}
+                      loading="lazy"
+                      decoding="async"
                     />
                     <h4 className="text-sm font-medium">{skill.name}</h4>
                   </div>

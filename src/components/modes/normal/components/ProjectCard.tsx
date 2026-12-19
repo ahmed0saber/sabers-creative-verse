@@ -54,6 +54,8 @@ export default function ProjectCard({
           className="w-full h-full aspect-[16/9] object-cover transition-fast"
           width={720}
           height={405}
+          loading="lazy"
+          decoding="async"
         />
 
         {project.images.length > 1 && (

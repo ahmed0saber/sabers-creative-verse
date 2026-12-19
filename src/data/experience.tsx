@@ -5,8 +5,16 @@ const experience = [
     type: "Full-time",
     location: "Remote (Saudi Arabia)",
     period: ["November 2025 - Present"],
-    description: "// TODO: add description here",
-    responsibilities: ["// TODO: add responsibilities here"],
+    description:
+      "Build and maintain production web applications with Next.js and TypeScript for a Saudi-based technology company, covering real-time features, internationalization, authentication and data fetching.",
+    responsibilities: [
+      "Build responsive, production-grade interfaces with Next.js, TypeScript and Tailwind CSS",
+      "Implement real-time features with Socket.IO",
+      "Deliver multilingual experiences with next-intl",
+      "Integrate authentication flows with NextAuth",
+      "Manage server state and data fetching with TanStack Query, SWR and Axios",
+      "Build validated forms with Formik and Yup, and manage client state with Zustand",
+    ],
     technologies: [
       "Next.js",
       "TypeScript",

@@ -265,6 +265,8 @@ const DevMode = () => {
         <img
           src={`/images/projects/${file.url}`}
           alt={file.name}
+          loading="lazy"
+          decoding="async"
           className="w-full max-w-full h-auto"
         />
       );

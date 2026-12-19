@@ -2,7 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import developerDetails from "@/data/developer-details";
-import { Github, Linkedin, Youtube, Mail, ExternalLink } from "lucide-react";
+import { Github, Linkedin, Youtube, Mail, ExternalLink, MapPin } from "lucide-react";
+import { profile } from "@/data/profile";
 import { useTheme } from "@/contexts/ThemeContext";
 
 const HeroSection = () => {
@@ -55,10 +56,21 @@ const HeroSection = () => {
         style={{ animationDelay: "1s" }}
       ></div>
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="container mx-auto p-4 sm:p-6 lg:p-8 relative z-10">
         <div className="text-center max-w-4xl mx-auto">
           {/* Main Content */}
           <div>
+            <img
+              src={profile.image}
+              alt={`${developerDetails.name}, ${developerDetails.title} based in ${profile.country}`}
+              width={160}
+              height={160}
+              fetchPriority="high"
+              decoding="async"
+              className={`mx-auto mb-4 sm:mb-6 h-28 w-28 sm:h-36 sm:w-36 rounded-full object-cover border-4 shadow-md ${
+                theme === "light" ? "border-[#D2D8FE]" : "border-border"
+              }`}
+            />
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-3 sm:mb-6 mt-0 sm:mt-3 md:mt-6">
               <span className="text-foreground">{developerDetails.name}</span>
             </h1>
@@ -67,8 +79,13 @@ const HeroSection = () => {
               {developerDetails.title}
             </h2>
 
-            <p className="text-lg md:text-lg opacity-70 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-lg opacity-70 mb-4 sm:mb-6 max-w-2xl mx-auto leading-relaxed">
               {developerDetails.description}
+            </p>
+
+            <p className="flex items-center justify-center gap-2 text-sm sm:text-base opacity-70 mb-8 sm:mb-12">
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              {developerDetails.location}
             </p>
           </div>
 

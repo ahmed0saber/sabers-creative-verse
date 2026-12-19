@@ -1,0 +1,19 @@
+import type { MetadataRoute } from "next";
+import { lastUpdated, profile, siteUrl } from "@/data/profile";
+
+// Static on purpose: the site is a static export, so no `new Date()` here.
+export const dynamic = "force-static";
+
+// Only the canonical homepage. /dev/ canonicalizes to "/", and /ai/ and
+// /hacker/ are noindex, so listing them would send mixed signals.
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: `${siteUrl}/`,
+      lastModified: lastUpdated,
+      changeFrequency: "monthly",
+      priority: 1,
+      images: [`${siteUrl}${profile.image}`, `${siteUrl}${profile.ogImage}`],
+    },
+  ];
+}

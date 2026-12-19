@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Menu, Terminal, Code, User, Zap, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
+import { lastUpdatedMonthYear } from "@/data/profile";
 
 const modes = [
   { path: "/", label: "Normal", icon: User },
@@ -114,7 +115,7 @@ const Navbar = () => {
       </div>
       <div className="h-[26px] bg-primary/5 border-t border-border text-center text-xs py-1 font-mono text-muted-foreground flex items-center justify-center">
         <span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
-        Last updated: December 2026
+        Last updated: {lastUpdatedMonthYear}
       </div>
     </nav>
   );

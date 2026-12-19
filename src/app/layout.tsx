@@ -5,6 +5,7 @@ import { Outfit, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import LinkedInBanner from "@/components/layout/LinkedInBanner";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import { profile, seo, siteUrl } from "@/data/profile";
 import "@/index.css";
 import "@/globals.css";
 
@@ -20,24 +21,50 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 });
 
-const title = "Ahmed Saber | Portfolio";
-const description =
-  "Welcome to my portfolio! Here you'll find my latest projects and blog posts.";
-
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: title,
-    template: "%s | Ahmed Saber",
+    default: seo.title,
+    template: `%s | ${profile.name}`,
   },
-  description,
-  authors: [{ name: "Ahmed Saber" }],
+  description: seo.description,
+  keywords: seo.keywords,
+  alternates: { canonical: "/" },
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
   openGraph: {
-    title,
-    description,
-    type: "website",
+    type: "profile",
+    url: "/",
+    siteName: profile.name,
+    locale: "en_US",
+    title: seo.title,
+    description: seo.description,
+    firstName: profile.givenName,
+    lastName: profile.familyName,
+    username: profile.handle,
+    images: [
+      {
+        url: profile.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${profile.name}, ${profile.jobTitle} based in ${profile.country}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
+    images: [profile.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
@@ -90,8 +117,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* Relative on purpose, same as the previous index.html */}
-        <meta property="og:image" content="/favicon-32x32.png" />
       </head>
       <body>
         <ThemeProvider>

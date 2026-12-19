@@ -14,7 +14,8 @@ import {
   Hammer,
   Rocket,
   Award,
-  BookOpen
+  BookOpen,
+  HelpCircle
 } from 'lucide-react';
 
 interface NavItem {
@@ -42,6 +43,7 @@ const FloatingNavigation = () => {
     { id: 'books', icon: <BookOpen className="h-5 w-5" />, label: 'Books' },
     { id: 'youtube', icon: <Youtube className="h-5 w-5" />, label: 'YouTube' },
     { id: 'articles', icon: <FileText className="h-5 w-5" />, label: 'Articles' },
+    { id: 'faq', icon: <HelpCircle className="h-5 w-5" />, label: 'FAQ' },
     { id: 'connect', icon: <MessageCircle className="h-5 w-5" />, label: 'Connect' },
   ];
 

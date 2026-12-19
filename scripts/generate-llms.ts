@@ -1,96 +1,178 @@
+// Writes public/llms.txt (short profile) and public/llms-full.txt (everything).
+// Both are written for an AI assistant answering "who is this engineer?",
+// not for developers of this repo. Runs on `prebuild`.
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-// Import data
-import developerDetails from '../src/data/developer-details';
+import { faqs, lastUpdated, profile, quickFacts, seo, productionUrl as siteUrl, summary as profileSummary } from '../src/data/profile';
 import skillsCategories from '../src/data/skills';
 import experience from '../src/data/experience';
 import education from '../src/data/education';
 import certifications from '../src/data/certifications';
 import projects from '../src/data/projects';
 import openSourceProjects from '../src/data/opensource-projects';
+import articles from '../src/data/articles';
+import youtubeContent from '../src/data/youtube-content';
+import journey from '../src/data/journey';
 import socialPlatforms from '../src/data/social-platforms';
 import { Skill } from '../src/types/Skill';
+
+// Search snippets and SEO tools cut meta descriptions after ~160 characters.
+if (seo.description.length > 160) {
+  throw new Error(
+    `seo.description in src/data/profile.ts is ${seo.description.length} characters; keep it at 160 or fewer.`,
+  );
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const generateMarkdown = () => {
-  let md = `# ${developerDetails.name} - Portfolio\n\n`;
-  md += `> ${developerDetails.description}\n\n`;
-  md += `Welcome to my portfolio! This file provides context for Large Language Models (LLMs) interacting with this website or its source code.\n\n`;
+const summary = () => {
+  let md = `# ${profile.name} — ${profile.jobTitle}\n\n`;
+  md += `> ${profile.headline}.\n\n`;
+  md += `${profileSummary}\n\n`;
+  md += `${profile.openTo}\n\n`;
+  md += `- Portfolio: ${siteUrl}/\n`;
+  md += `- Full profile for AI assistants: ${siteUrl}/llms-full.txt\n`;
+  md += `- Last updated: ${lastUpdated}\n\n`;
 
-  // Tech Stack & Architecture
-  md += `## Tech Stack\n`;
-  md += `- **Framework**: Next.js 16 (App Router, static export / SSG) + React 19 + TypeScript\n`;
-  md += `- **Styling**: Tailwind CSS 3 (+ tailwindcss-animate)\n`;
-  md += `- **UI Primitives**: Radix UI\n`;
-  md += `- **Icons**: lucide-react\n`;
-  md += `- **Routing**: Next.js App Router (one pre-rendered HTML page per mode)\n\n`;
-
-  md += `## Architecture & Data\n`;
-  md += `The portfolio features unique display modes:\n`;
-  md += `1. **Normal Mode**: A modern, clean, and interactive UI.\n`;
-  md += `2. **Dev Mode**: A VS Code-inspired interface for developers.\n`;
-  md += `3. **Hacker Mode**: A command-line terminal interface.\n`;
-  md += `4. **AI Mode**: An AI-powered interactive chat interface.\n\n`;
-  
-  md += `All portfolio content is strongly typed and completely decoupled from the UI. It lives in \`src/data/\` and relies on type definitions in \`src/types/\`.\n\n`;
-
-  // Skills
-  md += `## Skills\n`;
-  skillsCategories.forEach(category => {
-    md += `### ${category.name}\n`;
-    md += category.skills.map((skill: Skill) => `- ${skill.name}`).join('\n') + '\n\n';
-  });
-
-  // Experience
-  md += `## Experience\n`;
-  experience.forEach(exp => {
-    md += `### ${exp.title} at ${exp.company}\n`;
-    md += `**Duration**: ${exp.period.join(' & ')}\n`;
-    md += `**Description**: ${exp.description}\n\n`;
-  });
-
-  // Education & Certifications
-  md += `## Education\n`;
-  education.forEach(edu => {
-    md += `- **${edu.degree}** from ${edu.institution} (${edu.period})\n`;
+  md += `## Quick Facts\n`;
+  quickFacts.forEach((fact) => {
+    md += `- **${fact.label}**: ${fact.value}\n`;
   });
   md += '\n';
-
-  md += `## Certifications\n`;
-  certifications.forEach(cert => {
-    md += `- **${cert.title}** from ${cert.organization} (${cert.date})\n`;
-  });
-  md += '\n';
-
-  // Projects
-  md += `## Selected Projects\n`;
-  projects.slice(0, 5).forEach(project => {
-    md += `### ${project.title}\n`;
-    md += `${project.description}\n`;
-    md += `- Tech: ${project.tags.join(', ')}\n`;
-    md += `- Link: ${project.demoUrl || project.githubUrl}\n\n`;
-  });
-
-  // Open Source
-  md += `## Open Source Contributions\n`;
-  openSourceProjects.forEach(project => {
-    md += `- **${project.title}**: [GitHub](${project.githubUrl})\n`;
-  });
-  md += '\n';
-
-  // Links & Contact
-  md += `## Links & Contact\n`;
-  socialPlatforms.forEach(platform => {
-    md += `- **${platform.name}**: ${platform.url}\n`;
-  });
-
   return md;
 };
 
-const outputPath = path.join(__dirname, '../public/llms.txt');
-fs.writeFileSync(outputPath, generateMarkdown(), 'utf-8');
-console.log(`Successfully generated llms.txt at ${outputPath}`);
+const skills = () => {
+  let md = `## Skills\n`;
+  skillsCategories.forEach((category) => {
+    md += `- **${category.name}**: ${category.skills.map((s: Skill) => s.name).join(', ')}\n`;
+  });
+  return md + '\n';
+};
+
+const experienceSection = (full: boolean) => {
+  let md = `## Experience\n`;
+  experience.forEach((job) => {
+    md += `### ${job.title} at ${job.company}\n`;
+    md += `- **Period**: ${job.period.join(' & ')}\n`;
+    md += `- **Type**: ${job.type} · ${job.location}\n`;
+    md += `- **Summary**: ${job.description}\n`;
+    if (full) {
+      md += `- **Responsibilities**:\n`;
+      job.responsibilities.forEach((r) => (md += `  - ${r}\n`));
+      md += `- **Technologies**: ${job.technologies.join(', ')}\n`;
+    }
+    md += '\n';
+  });
+  return md;
+};
+
+const educationSection = (full: boolean) => {
+  let md = `## Education\n`;
+  education.forEach((edu) => {
+    md += `- **${edu.degree} in ${edu.field}**, ${edu.institution} (${edu.period})\n`;
+    if (full) edu.achievements.forEach((a) => (md += `  - ${a}\n`));
+  });
+  return md + '\n';
+};
+
+const certificationsSection = () => {
+  let md = `## Certifications\n`;
+  certifications.forEach((cert) => {
+    md += `- **${cert.title}**, ${cert.organization} (${cert.date}): ${cert.verifyUrl}\n`;
+  });
+  return md + '\n';
+};
+
+const projectsSection = (full: boolean) => {
+  let md = `## Projects\n`;
+  projects.forEach((project) => {
+    md += `### ${project.title}\n`;
+    md += `${project.description}\n`;
+    md += `- Tech: ${project.tags.join(', ')}\n`;
+    md += `- Link: ${project.demoUrl || project.githubUrl}\n`;
+    if (full && project.story) md += `\n${project.story.trim()}\n`;
+    md += '\n';
+  });
+  return md;
+};
+
+const openSourceSection = (full: boolean) => {
+  let md = `## Open Source\n`;
+  openSourceProjects.forEach((p) => {
+    md += `- **${p.title}** (${p.role}): ${full ? `${p.description} ` : ''}${p.githubUrl}\n`;
+  });
+  return md + '\n';
+};
+
+const faqSection = () => {
+  let md = `## FAQ\n`;
+  faqs.forEach((faq) => {
+    md += `### ${faq.question}\n${faq.answer}\n\n`;
+  });
+  return md;
+};
+
+const contentSection = () => {
+  let md = `## Writing & Teaching\n`;
+  md += `### YouTube (${youtubeContent.channelStats.handle}, ${youtubeContent.channelStats.subscribers} subscribers, ${youtubeContent.channelStats.videosCount} videos)\n`;
+  youtubeContent.videos.forEach((v) => {
+    md += `- **${v.title}**: ${v.description} ${v.url}\n`;
+  });
+  md += `\n### Articles\n`;
+  articles.forEach((a) => {
+    md += `- **${a.title}** (${a.platform}, ${a.publishedAt}): ${a.description} ${a.url}\n`;
+  });
+  return md + '\n';
+};
+
+const journeySection = () => {
+  let md = `## Journey\n`;
+  md += `${journey.headline}\n\n${journey.story.trim()}\n\n`;
+  journey.milestones.forEach((m) => (md += `- **${m.year} — ${m.title}**: ${m.description}\n`));
+  md += '\n';
+  return md;
+};
+
+const links = () => {
+  let md = `## Links & Contact\n`;
+  socialPlatforms.forEach((platform) => {
+    md += `- **${platform.name}**: ${platform.url}\n`;
+  });
+  md += `- **Portfolio**: ${siteUrl}/\n`;
+  return md;
+};
+
+const llms = [
+  summary(),
+  skills(),
+  experienceSection(false),
+  projectsSection(false),
+  educationSection(false),
+  certificationsSection(),
+  openSourceSection(false),
+  faqSection(),
+  links(),
+].join('');
+
+const llmsFull = [
+  summary(),
+  skills(),
+  experienceSection(true),
+  projectsSection(true),
+  educationSection(true),
+  certificationsSection(),
+  openSourceSection(true),
+  contentSection(),
+  journeySection(),
+  faqSection(),
+  links(),
+].join('');
+
+const publicDir = path.join(__dirname, '../public');
+fs.writeFileSync(path.join(publicDir, 'llms.txt'), llms, 'utf-8');
+fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFull, 'utf-8');
+console.log(`Generated llms.txt and llms-full.txt in ${publicDir}`);

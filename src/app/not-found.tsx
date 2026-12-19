@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Page Not Found" };
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  // Override the root layout's "index, follow" and drop its canonical.
+  robots: { index: false, follow: true },
+  alternates: { canonical: null },
+};
 
 export default function NotFound() {
   return (

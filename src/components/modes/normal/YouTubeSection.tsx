@@ -68,6 +68,8 @@ const YouTubeSection = () => {
                   className="w-full transition-smooth"
                   width={720}
                   height={405}
+                  loading="lazy"
+                  decoding="async"
                 />
 
                 {/* Duration Badge */}

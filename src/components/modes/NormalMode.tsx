@@ -1,6 +1,8 @@
 "use client";
 
 import HeroSection from "./normal/HeroSection";
+import QuickFactsSection from "./normal/QuickFactsSection";
+import FAQSection from "./normal/FAQSection";
 import JourneySection from "./normal/JourneySection";
 import SkillsSection from "./normal/SkillsSection";
 import ExperienceSection from "./normal/ExperienceSection";
@@ -21,6 +23,7 @@ const NormalMode = () => {
     <>
       <div className="pt-[90px]">
         <HeroSection />
+        <QuickFactsSection />
         <JourneySection />
         <SkillsSection />
         <ExperienceSection />
@@ -32,6 +35,7 @@ const NormalMode = () => {
         <BooksSection />
         <YouTubeSection />
         <ArticlesSection />
+        <FAQSection />
         <ConnectSection />
         <Footer />
       </div>

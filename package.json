@@ -9,6 +9,7 @@
     "build": "next build",
     "postbuild": "node scripts/flatten-segment-prefetch.mjs out",
     "preview": "npx serve@latest out -l 8080",
+    "preview:local": "node scripts/build-local.mjs && pnpm preview",
     "lint": "eslint .",
     "generate-llms": "tsx scripts/generate-llms.ts"
   },
