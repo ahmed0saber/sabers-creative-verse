@@ -3,11 +3,11 @@ import { Carousel } from '@/components/ui/carousel';
 import { Marquee } from '@/components/ui/marquee';
 import skillsCategories from '@/data/skills';
 
+// Skills without a card above, ordered from most to least asked for.
 const additionalSkills = [
-  'REST APIs', 'GraphQL', 'Jest', 'Cypress', 'Webpack', 'Vite', 'Figma',
-  'Sanity', 'MySQL', 'SQLite', 'Socket.IO', 'ElectronJS', 'Styled Components',
-  'Framer Motion', 'GSAP', 'Three.js', 'D3.js', 'Chart.js',
-  'Deno', 'Deno Deploy', 'Vercel', 'React Native', 'Expo',
+  'REST APIs', 'Webpack', 'MySQL', 'Styled Components', 'Framer Motion',
+  'Chart.js', 'D3.js', 'Three.js', 'GSAP', 'SQLite', 'ElectronJS', 'Sanity',
+  'Deno Deploy',
 ];
 
 const SkillsSection = () => {
