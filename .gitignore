@@ -33,3 +33,5 @@ next-env.d.ts
 
 # Source photo for favicons / og image (not served)
 /pic.jpg
+
+.claude/launch.json
