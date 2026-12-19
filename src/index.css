@@ -62,13 +62,13 @@
   /* Light theme */
   .light {
     /* Core backgrounds */
-    --background: 0 0% 99%;          /* #FCFCFC */
+    --background: 230 20% 95%;        /* #EFF0F5 - soft off-white */
     --foreground: 233 58% 28%;        /* #1D2770 - headings */
 
-    --card: 0 0% 100%;                /* white cards */
+    --card: 230 20% 98%;              /* #F9F9FB - soft white cards */
     --card-foreground: 233 58% 28%;   /* #1D2770 */
 
-    --popover: 0 0% 100%;
+    --popover: 230 20% 98%;
     --popover-foreground: 233 58% 28%;
 
     /* Primary = heading/primary btn color #1D2770 */
@@ -102,7 +102,7 @@
     --orange: 20 90% 56%;
 
     /* Subtle gradient for light mode */
-    --gradient-subtle: linear-gradient(135deg, hsl(0 0% 99%), hsl(240 50% 98%));
+    --gradient-subtle: linear-gradient(135deg, hsl(230 20% 95%), hsl(235 30% 94%));
     --gradient-border: linear-gradient(90deg, transparent, hsl(232 97% 91%), transparent);
 
     /* Shadows for light mode */

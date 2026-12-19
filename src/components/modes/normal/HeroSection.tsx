@@ -88,7 +88,7 @@ const HeroSection = () => {
               <div
                 className={`hidden lg:flex absolute -bottom-6 -left-8 items-center gap-3 rounded-2xl border px-5 py-4 shadow-lg backdrop-blur ${
                   isLight
-                    ? "bg-white/95 border-[#D2D8FE] text-[#1D2770]"
+                    ? "bg-card/95 border-[#D2D8FE] text-[#1D2770]"
                     : "bg-card/90 border-border"
                 }`}
               >
@@ -147,7 +147,7 @@ const HeroSection = () => {
                 size="lg"
                 className={`transition-fast px-8 py-6 text-lg ${
                   isLight
-                    ? "bg-white text-[#1D2770] border-none shadow-[0_4px_20px_-4px_rgba(29,39,112,0.15)] hover:shadow-[0_6px_24px_-4px_rgba(29,39,112,0.25)] hover:bg-white"
+                    ? "bg-card text-[#1D2770] border-none shadow-[0_4px_20px_-4px_rgba(29,39,112,0.15)] hover:shadow-[0_6px_24px_-4px_rgba(29,39,112,0.25)] hover:bg-card"
                     : ""
                 }`}
                 onClick={() => scrollTo("connect")}
