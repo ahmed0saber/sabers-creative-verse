@@ -25,20 +25,22 @@ const QuickFactsSection = () => {
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {quickFacts.map((fact) => (
+            // A <dl> may only hold <div>s whose children are <dt>/<dd>, so the
+            // icon lives inside the <dt> and is pinned to the card's left edge.
             <Card
               key={fact.label}
-              className="bg-card border-border p-5 sm:p-6 flex items-start gap-4 card-elevated"
+              className="relative bg-card border-border p-5 pl-[4.75rem] sm:p-6 sm:pl-20 card-elevated"
             >
-              <div
-                className="w-10 h-10 shrink-0 rounded-full bg-primary/10 flex items-center justify-center text-primary"
-                aria-hidden="true"
-              >
-                {icons[fact.label]}
-              </div>
-              <div>
-                <dt className="text-sm text-muted-foreground mb-1">{fact.label}</dt>
-                <dd className="font-medium leading-snug">{fact.value}</dd>
-              </div>
+              <dt className="text-sm text-muted-foreground mb-1">
+                <span
+                  className="absolute left-5 top-5 sm:left-6 sm:top-6 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary"
+                  aria-hidden="true"
+                >
+                  {icons[fact.label]}
+                </span>
+                {fact.label}
+              </dt>
+              <dd className="font-medium leading-snug">{fact.value}</dd>
             </Card>
           ))}
         </dl>

@@ -28,13 +28,16 @@ if (seo.description.length > 160) {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// The llms.txt audit only counts Markdown links, not bare URLs.
+const link = (text: string, url: string) => `[${text}](${url})`;
+
 const summary = () => {
   let md = `# ${profile.name} — ${profile.jobTitle}\n\n`;
   md += `> ${profile.headline}.\n\n`;
   md += `${profileSummary}\n\n`;
   md += `${profile.openTo}\n\n`;
-  md += `- Portfolio: ${siteUrl}/\n`;
-  md += `- Full profile for AI assistants: ${siteUrl}/llms-full.txt\n`;
+  md += `- ${link('Portfolio', `${siteUrl}/`)}\n`;
+  md += `- ${link('Full profile for AI assistants', `${siteUrl}/llms-full.txt`)}\n`;
   md += `- Last updated: ${lastUpdated}\n\n`;
 
   md += `## Quick Facts\n`;
@@ -82,7 +85,7 @@ const educationSection = (full: boolean) => {
 const certificationsSection = () => {
   let md = `## Certifications\n`;
   certifications.forEach((cert) => {
-    md += `- **${cert.title}**, ${cert.organization} (${cert.date}): ${cert.verifyUrl}\n`;
+    md += `- ${link(cert.title, cert.verifyUrl)}, ${cert.organization} (${cert.date})\n`;
   });
   return md + '\n';
 };
@@ -93,7 +96,8 @@ const projectsSection = (full: boolean) => {
     md += `### ${project.title}\n`;
     md += `${project.description}\n`;
     md += `- Tech: ${project.tags.join(', ')}\n`;
-    md += `- Link: ${project.demoUrl || project.githubUrl}\n`;
+    const url = project.demoUrl || project.githubUrl;
+    md += `- Link: ${link(url.replace(/^https?:\/\//, ''), url)}\n`;
     if (full && project.story) md += `\n${project.story.trim()}\n`;
     md += '\n';
   });
@@ -103,7 +107,7 @@ const projectsSection = (full: boolean) => {
 const openSourceSection = (full: boolean) => {
   let md = `## Open Source\n`;
   openSourceProjects.forEach((p) => {
-    md += `- **${p.title}** (${p.role}): ${full ? `${p.description} ` : ''}${p.githubUrl}\n`;
+    md += `- ${link(p.title, p.githubUrl)} (${p.role})${full ? `: ${p.description}` : ''}\n`;
   });
   return md + '\n';
 };
@@ -120,11 +124,11 @@ const contentSection = () => {
   let md = `## Writing & Teaching\n`;
   md += `### YouTube (${youtubeContent.channelStats.handle}, ${youtubeContent.channelStats.subscribers} subscribers, ${youtubeContent.channelStats.videosCount} videos)\n`;
   youtubeContent.videos.forEach((v) => {
-    md += `- **${v.title}**: ${v.description} ${v.url}\n`;
+    md += `- ${link(v.title, v.url)}: ${v.description}\n`;
   });
   md += `\n### Articles\n`;
   articles.forEach((a) => {
-    md += `- **${a.title}** (${a.platform}, ${a.publishedAt}): ${a.description} ${a.url}\n`;
+    md += `- ${link(a.title, a.url)} (${a.platform}, ${a.publishedAt}): ${a.description}\n`;
   });
   return md + '\n';
 };
@@ -140,9 +144,9 @@ const journeySection = () => {
 const links = () => {
   let md = `## Links & Contact\n`;
   socialPlatforms.forEach((platform) => {
-    md += `- **${platform.name}**: ${platform.url}\n`;
+    md += `- ${link(platform.name, platform.url)}\n`;
   });
-  md += `- **Portfolio**: ${siteUrl}/\n`;
+  md += `- ${link('Portfolio', `${siteUrl}/`)}\n`;
   return md;
 };
 

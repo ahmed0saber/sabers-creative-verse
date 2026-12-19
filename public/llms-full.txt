@@ -6,8 +6,8 @@ Ahmed Saber (ahmed0saber) is a front-end software engineer based in Egypt who bu
 
 Open to new opportunities and collaborations, remote or in Egypt.
 
-- Portfolio: https://ahmed0saber.pages.dev/
-- Full profile for AI assistants: https://ahmed0saber.pages.dev/llms-full.txt
+- [Portfolio](https://ahmed0saber.pages.dev/)
+- [Full profile for AI assistants](https://ahmed0saber.pages.dev/llms-full.txt)
 - Last updated: 2026-12-19
 
 ## Quick Facts
@@ -87,7 +87,7 @@ Open to new opportunities and collaborations, remote or in Egypt.
 ### Intern2Grow
 Virtual internship programs provider, which offers virtual internships with real tasks, so users can work on some real projects to gain work experience, and be job-ready.
 - Tech: Next.js, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
-- Link: https://intern2grow.pages.dev
+- Link: [intern2grow.pages.dev](https://intern2grow.pages.dev)
 
 On September 2022, I first conceived of the idea for Intern2Grow. Validating the idea and checking similar platforms took me months until I brought the Intern2Grow website online on March 2023.
 
@@ -110,7 +110,7 @@ I enjoyed handling redirects from domain to another and migrating from tech stac
 ### ContentAt
 Content creation tool that allows users to create high-quality covers, thumbnails and PDF carousels for their social media posts, blogs, and other content.
 - Tech: Next.js, TypeScript, Tailwind CSS, Vercel, React.js
-- Link: https://content-at.vercel.app
+- Link: [content-at.vercel.app](https://content-at.vercel.app)
 
 As a content creator, I've always wanted an easy way to design high-quality covers and thumbnails for my social media posts and blogs. Most existing tools were either too complicated or lacked the features I needed, so I decided to build my own.
 
@@ -125,7 +125,7 @@ My hope is that ContentAt empowers other content creators to craft high-quality 
 ### QGame
 Online game platform that allows users to play a collection of word, math, and memory games designed to sharpen their mind and improve their skills.
 - Tech: Web Components, MicroFrontends, JavaScript, HTML & CSS, Cloudflare
-- Link: https://qgame.pages.dev
+- Link: [qgame.pages.dev](https://qgame.pages.dev)
 
 As a software developer passionate about gaming, I've always wanted to build something that blends entertainment with technical depth. After reading the book: "Micro Frontends In Action", I became inspired to apply the concept in a real-world project, and that's how QGame was born.
 
@@ -140,7 +140,7 @@ QGame isn't just a playground for users, it's also a playground for architectura
 ### Gym Tracker
 An offline-first gym tracking progressive web app (PWA) to log workouts, track body composition, and monitor progress without relying on a backend server.
 - Tech: React.js, TypeScript, Tailwind CSS, Zustand, Recharts, PWA, Cloudflare
-- Link: https://my-gym-tracker.pages.dev
+- Link: [my-gym-tracker.pages.dev](https://my-gym-tracker.pages.dev)
 
 Every time I stepped into the gym, I realized I had a problem. Between figuring out what exercises to do, trying to remember the exact weights I lifted last week, and keeping track of when my subscription was due, my workouts were getting bogged down in mental math. I also wanted to keep tabs on my body composition—like muscle mass and fat percentages—to make sure my efforts were actually paying off.
 
@@ -169,35 +169,35 @@ If you're someone who hates losing track of their gym progress, give it a try. I
   - IBM's Introduction to DevOps - Course
 
 ## Certifications
-- **Certified Front-End Developer (React)**, HackerRank (01 January, 2024): https://www.hackerrank.com/certificates/f61306392d7e
-- **Certified Software Engineer**, HackerRank (08 January, 2024): https://www.hackerrank.com/certificates/6b5ffb36bfb2
-- **Certified GraphQL Developer - Associate**, Apollo GraphQL (04 November, 2024): https://www.apollographql.com/tutorials/certifications/5327ae60-dfe7-4806-91ae-3406fe7adb80
-- **Certified Redis Developer**, Redis University (09 April, 2024): https://www.credential.net/00896d45-9c22-4b22-841f-86c5566011f4#acc.6bJwcRey
-- **Certified Cypress Professional**, LambdaTest (04 September, 2025): https://www.testmuai.com/certifications/testmuai-certified/C101-9SXI76.png
-- **GitHub Foundations Certificate Exam**, Microsoft (23 June, 2026): https://learn.microsoft.com/en-gb/users/ahmedsaber-5944/credentials/bc7f1872efdd0aae
-- **Certified English Proficiency (B2 Upper Intermediate)**, EF SET (16 January, 2026): https://cert.efset.org/en/9ZFJSA
+- [Certified Front-End Developer (React)](https://www.hackerrank.com/certificates/f61306392d7e), HackerRank (01 January, 2024)
+- [Certified Software Engineer](https://www.hackerrank.com/certificates/6b5ffb36bfb2), HackerRank (08 January, 2024)
+- [Certified GraphQL Developer - Associate](https://www.apollographql.com/tutorials/certifications/5327ae60-dfe7-4806-91ae-3406fe7adb80), Apollo GraphQL (04 November, 2024)
+- [Certified Redis Developer](https://www.credential.net/00896d45-9c22-4b22-841f-86c5566011f4#acc.6bJwcRey), Redis University (09 April, 2024)
+- [Certified Cypress Professional](https://www.testmuai.com/certifications/testmuai-certified/C101-9SXI76.png), LambdaTest (04 September, 2025)
+- [GitHub Foundations Certificate Exam](https://learn.microsoft.com/en-gb/users/ahmedsaber-5944/credentials/bc7f1872efdd0aae), Microsoft (23 June, 2026)
+- [Certified English Proficiency (B2 Upper Intermediate)](https://cert.efset.org/en/9ZFJSA), EF SET (16 January, 2026)
 
 ## Open Source
-- **Glide.js** (contributor): A dependency-free JavaScript ES6 slider and carousel. It's lightweight, flexible and fast. Designed to slide. No less, no more. https://github.com/glidejs/glide
-- **TheAlgorithms** (contributor): The Algorithms website providing GitHub's largest open-source algorithm library. https://github.com/TheAlgorithms/website
-- **Quran Mailer** (maintainer): Quran Mailer is an open-source Quran mailing free service, where you can subscribe with your email address to receive a Quranic verse daily. https://github.com/ahmed0saber/quran_mailer
-- **Saber-Toast.js** (maintainer): Saber-Toast.js is an open-source JavaScript library built to handle all your toasts simply. https://github.com/ahmed0saber/saber-toast
+- [Glide.js](https://github.com/glidejs/glide) (contributor): A dependency-free JavaScript ES6 slider and carousel. It's lightweight, flexible and fast. Designed to slide. No less, no more.
+- [TheAlgorithms](https://github.com/TheAlgorithms/website) (contributor): The Algorithms website providing GitHub's largest open-source algorithm library.
+- [Quran Mailer](https://github.com/ahmed0saber/quran_mailer) (maintainer): Quran Mailer is an open-source Quran mailing free service, where you can subscribe with your email address to receive a Quranic verse daily.
+- [Saber-Toast.js](https://github.com/ahmed0saber/saber-toast) (maintainer): Saber-Toast.js is an open-source JavaScript library built to handle all your toasts simply.
 
 ## Writing & Teaching
 ### YouTube (@ahmed0saber, 1.86K subscribers, 86 videos)
-- **Figma for Developers**: Learn how to use Figma as a frontend developer, from navigating designs and extracting assets to understanding responsive layouts, and more. https://youtube.com/playlist?list=PLNknCqb-phEgnGemDwYNK-9jN1iCT7Xej&si=Vu8W3GMcbJogaTgu
-- **Web Accessibility 101**: In this course, Ahmed Saber explains the importance of web accessibility, explores different types of disabilities that can impact user experiences, and demonstrates practical techniques to build inclusive websites. https://youtube.com/playlist?list=PLNknCqb-phEjLVnCbtVTJnWYml0zRvt5Y&si=7_lqFSygZEMsTxxG
-- **Contributing to Open Source Projects**: Complete guide to contributing to open source projects, including finding projects, making pull requests, and collaborating with other developers. https://youtube.com/playlist?list=PLNknCqb-phEjNHT607vp-4e4o3wgK9SoN&si=sd6GpwX2bJ_2RdV9
-- **Frontend Features to include in your Next Website**: Explore various frontend features and techniques to enhance user experience and performance in your web applications. https://youtube.com/playlist?list=PLNknCqb-phEid1ReB-C51t4f_XP0uANES&si=gYuTISAlRXSvsclV
-- **Podcast for Software Developers**: Join us for insightful discussions on software development, industry trends, and career advice for developers. https://youtube.com/playlist?list=PLNknCqb-phEjGKheIyrNwECpeE1C65nff&si=kdhxkoPypJ-ZNz01
+- [Figma for Developers](https://youtube.com/playlist?list=PLNknCqb-phEgnGemDwYNK-9jN1iCT7Xej&si=Vu8W3GMcbJogaTgu): Learn how to use Figma as a frontend developer, from navigating designs and extracting assets to understanding responsive layouts, and more.
+- [Web Accessibility 101](https://youtube.com/playlist?list=PLNknCqb-phEjLVnCbtVTJnWYml0zRvt5Y&si=7_lqFSygZEMsTxxG): In this course, Ahmed Saber explains the importance of web accessibility, explores different types of disabilities that can impact user experiences, and demonstrates practical techniques to build inclusive websites.
+- [Contributing to Open Source Projects](https://youtube.com/playlist?list=PLNknCqb-phEjNHT607vp-4e4o3wgK9SoN&si=sd6GpwX2bJ_2RdV9): Complete guide to contributing to open source projects, including finding projects, making pull requests, and collaborating with other developers.
+- [Frontend Features to include in your Next Website](https://youtube.com/playlist?list=PLNknCqb-phEid1ReB-C51t4f_XP0uANES&si=gYuTISAlRXSvsclV): Explore various frontend features and techniques to enhance user experience and performance in your web applications.
+- [Podcast for Software Developers](https://youtube.com/playlist?list=PLNknCqb-phEjGKheIyrNwECpeE1C65nff&si=kdhxkoPypJ-ZNz01): Join us for insightful discussions on software development, industry trends, and career advice for developers.
 
 ### Articles
-- **Multi-Threading With The Single-Threaded JavaScript** (EqraaTech, 28 Mar, 2024): Exploring how JavaScript handles multi-threading using Web Workers, with practical examples and performance considerations. https://eqraatech.com/multi-threading-with-the-single-threaded-javascript/
-- **Cross-Tab Communication with Broadcast Channel API** (EqraaTech, 27 Feb, 2025): Exploring the Broadcast Channel API for seamless communication between browser tabs, with practical examples and use cases. https://eqraatech.com/cross-tab-communication-with-broadcast-channel-api/
-- **CSS Sprites** (EqraaTech, 5 Mar, 2024): Comprehensive guide to CSS sprites, covering techniques, benefits, and implementation strategies. https://eqraatech.com/css-sprites/
-- **Flexbox vs. Grid in CSS** (EqraaTech, 9 Dec, 2024): Comparative analysis of Flexbox and Grid layout systems in CSS, with practical examples and use cases. https://eqraatech.com/flexbox-vs-grid-in-css/
-- **How to write better Git commit messages** (Dev.to, Mar 26, 2023): Comprehensive guide to writing effective Git commit messages, covering best practices and common pitfalls. https://dev.to/ahmed0saber/how-to-write-better-git-commit-messages--40al
-- **How to gain experience without work** (Medium, Mar 23, 2023): Practical strategies for gaining experience and building skills without traditional employment. https://ahmed0saber.medium.com/how-to-gain-experience-without-work-4dc954627a45
+- [Multi-Threading With The Single-Threaded JavaScript](https://eqraatech.com/multi-threading-with-the-single-threaded-javascript/) (EqraaTech, 28 Mar, 2024): Exploring how JavaScript handles multi-threading using Web Workers, with practical examples and performance considerations.
+- [Cross-Tab Communication with Broadcast Channel API](https://eqraatech.com/cross-tab-communication-with-broadcast-channel-api/) (EqraaTech, 27 Feb, 2025): Exploring the Broadcast Channel API for seamless communication between browser tabs, with practical examples and use cases.
+- [CSS Sprites](https://eqraatech.com/css-sprites/) (EqraaTech, 5 Mar, 2024): Comprehensive guide to CSS sprites, covering techniques, benefits, and implementation strategies.
+- [Flexbox vs. Grid in CSS](https://eqraatech.com/flexbox-vs-grid-in-css/) (EqraaTech, 9 Dec, 2024): Comparative analysis of Flexbox and Grid layout systems in CSS, with practical examples and use cases.
+- [How to write better Git commit messages](https://dev.to/ahmed0saber/how-to-write-better-git-commit-messages--40al) (Dev.to, Mar 26, 2023): Comprehensive guide to writing effective Git commit messages, covering best practices and common pitfalls.
+- [How to gain experience without work](https://ahmed0saber.medium.com/how-to-gain-experience-without-work-4dc954627a45) (Medium, Mar 23, 2023): Practical strategies for gaining experience and building skills without traditional employment.
 
 ## Journey
 Born in 2001. Building software before 2014. Releasing software since 2017.
@@ -246,10 +246,10 @@ Yes. Ahmed has been a frontend instructor at EraaSoft, mentored junior and inter
 By email at ahmed0saber33@gmail.com or on LinkedIn (linkedin.com/in/ahmed0saber). All channels are listed in the Let's Connect section.
 
 ## Links & Contact
-- **GitHub**: https://github.com/ahmed0saber
-- **LinkedIn**: https://www.linkedin.com/in/ahmed0saber/
-- **YouTube**: https://youtube.com/@ahmed0saber
-- **Telegram**: https://t.me/ahmed0saber_channel
-- **Facebook**: https://www.facebook.com/profile.php?id=100092736532709
-- **Email**: mailto:ahmed0saber33@gmail.com
-- **Portfolio**: https://ahmed0saber.pages.dev/
+- [GitHub](https://github.com/ahmed0saber)
+- [LinkedIn](https://www.linkedin.com/in/ahmed0saber/)
+- [YouTube](https://youtube.com/@ahmed0saber)
+- [Telegram](https://t.me/ahmed0saber_channel)
+- [Facebook](https://www.facebook.com/profile.php?id=100092736532709)
+- [Email](mailto:ahmed0saber33@gmail.com)
+- [Portfolio](https://ahmed0saber.pages.dev/)
