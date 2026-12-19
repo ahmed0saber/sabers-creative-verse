@@ -23,13 +23,21 @@ interface CardDetailsDialogProps {
   children: ReactNode;
   /** Positioning classes for the trigger button. */
   triggerClassName?: string;
+  /** Classes for the body's inner wrapper, e.g. a wider max-width. */
+  contentClassName?: string;
 }
 
 /**
  * An expand button for a compact card that opens the card's full details in
  * a full-screen dialog (edge to edge on phones, inset on larger screens).
  */
-export function CardDetailsDialog({ title, description, children, triggerClassName }: CardDetailsDialogProps) {
+export function CardDetailsDialog({
+  title,
+  description,
+  children,
+  triggerClassName,
+  contentClassName,
+}: CardDetailsDialogProps) {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -77,7 +85,7 @@ export function CardDetailsDialog({ title, description, children, triggerClassNa
             </DialogClose>
           </div>
           <div className="flex-1 overflow-y-auto overscroll-contain">
-            <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">{children}</div>
+            <div className={cn("mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8", contentClassName)}>{children}</div>
           </div>
         </DialogPrimitive.Content>
       </DialogPortal>

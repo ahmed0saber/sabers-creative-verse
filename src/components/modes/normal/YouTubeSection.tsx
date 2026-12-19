@@ -21,7 +21,7 @@ const YouTubeSection = () => {
                 </h2>
               </div>
               <p className="text-xl text-muted-foreground max-w-2xl mb-8">
-                Educational programming content helping developers learn and grow
+                Programming tutorials, tech talks and development tips that help developers learn and grow
               </p>
 
               {/* Channel Stats */}
@@ -154,30 +154,6 @@ const YouTubeSection = () => {
             </Card>
           ))}
         </Carousel>
-
-        {/* Channel CTA */}
-        <div
-          className="mt-16 animate-fade-up"
-          style={{ animationDelay: "0.8s" }}
-        >
-          <Card className="inline-block p-8 bg-gradient-cyber border-primary/30">
-            <Youtube className="h-12 w-12 text-red-500 mb-4" />
-            <h3 className="text-2xl font-bold mb-4">Join the Community</h3>
-            <p className="text-muted-foreground mb-6 max-w-md">
-              Subscribe for various programming tutorials, tech talks, and
-              development tips
-            </p>
-            <Button asChild size="lg" className="neon-glow">
-              <a
-                href="https://youtube.com/@ahmed0saber"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Subscribe Now
-              </a>
-            </Button>
-          </Card>
-        </div>
       </div>
     </section>
   );
