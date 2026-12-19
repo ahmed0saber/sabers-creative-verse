@@ -12,11 +12,8 @@ import skillsCategories from "@/data/skills";
 import socialPlatforms from "@/data/social-platforms";
 import youtubeContent from "@/data/youtube-content";
 import { useState, useRef, useEffect } from "react";
-import { useTheme } from "@/contexts/ThemeContext";
 
 const HackerMode = () => {
-  const { theme } = useTheme();
-  const isLight = theme === "light";
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -297,21 +294,15 @@ const HackerMode = () => {
   }, [output]);
 
   // Theme-aware color tokens
-  const colors = isLight
-    ? {
-        bg: "bg-[#FCFCFC]",
-        text: "text-[#2837AA]",
-        prompt: "text-[#1D2770]",
-        inputText: "text-[#1D2770]",
-        placeholder: "placeholder-[#D2D8FE]",
-      }
-    : {
-        bg: "bg-black",
-        text: "text-green-400",
-        prompt: "text-green-400",
-        inputText: "text-green-400",
-        placeholder: "placeholder-green-700",
-      };
+  // Dark classes first, `light:` overrides apply under <html class="light">.
+  // Kept in CSS (not chosen in JS) so pre-rendered pages show the right theme.
+  const colors = {
+    bg: "bg-black light:bg-background",
+    text: "text-green-400 light:text-[#2837AA]",
+    prompt: "text-green-400 light:text-[#1D2770]",
+    inputText: "text-green-400 light:text-[#1D2770]",
+    placeholder: "placeholder-green-700 light:placeholder-[#D2D8FE]",
+  };
 
   return (
     <div className={`h-svh pt-[90px] ${colors.bg} ${colors.text} font-mono overflow-hidden`}>

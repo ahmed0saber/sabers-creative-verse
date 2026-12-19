@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
+import plugin from "tailwindcss/plugin";
 
 export default {
 	darkMode: ["class"],
@@ -122,5 +123,11 @@ export default {
 			}
 		}
 	},
-	plugins: [tailwindcssAnimate],
+	plugins: [
+		tailwindcssAnimate,
+		// `light:` styles apply under <html class="light">. Use it instead of
+		// branching on the theme in JS: pages are pre-rendered before the theme is
+		// known, so JS-picked classes show the wrong theme until hydration.
+		plugin(({ addVariant }) => addVariant("light", ".light &")),
+	],
 } satisfies Config;

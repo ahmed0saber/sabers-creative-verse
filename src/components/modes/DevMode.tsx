@@ -11,7 +11,6 @@ import {
   ChevronRight,
   ChevronDown,
 } from "lucide-react";
-import { useTheme } from "@/contexts/ThemeContext";
 import skillsCategories from "@/data/skills";
 import articles from "@/data/articles";
 import socialPlatforms from "@/data/social-platforms";
@@ -35,8 +34,6 @@ interface FileNode {
 }
 
 const DevMode = () => {
-  const { theme } = useTheme();
-  const isLight = theme === "light";
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
     new Set(["root", "projects"]),
   );
@@ -123,43 +120,26 @@ const DevMode = () => {
   ];
 
   // Theme-aware color tokens
-  const colors = isLight
-    ? {
-        bg: "bg-[#FCFCFC]",
-        text: "text-[#1D2770]",
-        sidebar: "bg-[#F4F4FF]",
-        sidebarBorder: "border-[#D2D8FE]",
-        sidebarTitle: "text-[#1D2770]",
-        sidebarLabel: "text-[#2837AA]",
-        hoverBg: "hover:bg-[#ECEEFF]",
-        selectedBg: "bg-[#CDD2FF]/20 text-[#1D2770]",
-        tabBar: "bg-[#ECEEFF]",
-        tabActive: "bg-[#FCFCFC]",
-        tabBorder: "border-[#D2D8FE]",
-        editorBg: "bg-[#FCFCFC]",
-        editorText: "text-[#2837AA]",
-        focusBorder: "focus-within:border-[#1D2770]",
-        statusBar: "bg-[#1D2770]",
-        folderColor: "text-[#2837AA]",
-      }
-    : {
-        bg: "bg-[#1e1e1e]",
-        text: "text-gray-300",
-        sidebar: "bg-[#252526]",
-        sidebarBorder: "border-[#3e3e42]",
-        sidebarTitle: "text-gray-200",
-        sidebarLabel: "text-gray-400",
-        hoverBg: "hover:bg-muted/50",
-        selectedBg: "bg-primary/20 text-primary",
-        tabBar: "bg-[#2d2d30]",
-        tabActive: "bg-[#1e1e1e]",
-        tabBorder: "border-[#3e3e42]",
-        editorBg: "bg-[#1e1e1e]",
-        editorText: "text-gray-300",
-        focusBorder: "focus-within:border-gray-300",
-        statusBar: "bg-[#007acc]",
-        folderColor: "text-blue-400",
-      };
+  // Dark classes first, `light:` overrides apply under <html class="light">.
+  // Kept in CSS (not chosen in JS) so pre-rendered pages show the right theme.
+  const colors = {
+    bg: "bg-[#1e1e1e] light:bg-background",
+    text: "text-gray-300 light:text-[#1D2770]",
+    sidebar: "bg-[#252526] light:bg-[#F4F4FF]",
+    sidebarBorder: "border-[#3e3e42] light:border-[#D2D8FE]",
+    sidebarTitle: "text-gray-200 light:text-[#1D2770]",
+    sidebarLabel: "text-gray-400 light:text-[#2837AA]",
+    hoverBg: "hover:bg-muted/50 light:hover:bg-[#ECEEFF]",
+    selectedBg: "bg-primary/20 text-primary light:bg-[#CDD2FF]/20 light:text-[#1D2770]",
+    tabBar: "bg-[#2d2d30] light:bg-[#ECEEFF]",
+    tabActive: "bg-[#1e1e1e] light:bg-background",
+    tabBorder: "border-[#3e3e42] light:border-[#D2D8FE]",
+    editorBg: "bg-[#1e1e1e] light:bg-background",
+    editorText: "text-gray-300 light:text-[#2837AA]",
+    focusBorder: "focus-within:border-gray-300 light:focus-within:border-[#1D2770]",
+    statusBar: "bg-[#007acc] light:bg-[#1D2770]",
+    folderColor: "text-blue-400 light:text-[#2837AA]",
+  };
 
   const toggleFolder = (path: string) => {
     const newExpanded = new Set(expandedFolders);

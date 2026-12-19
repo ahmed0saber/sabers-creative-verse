@@ -63,11 +63,9 @@ const Navbar = () => {
               className="transition-fast ml-2 relative overflow-hidden"
             >
               <span key={theme} className="theme-toggle-icon inline-flex">
-                {theme === "dark" ? (
-                  <Sun className="h-4 w-4" />
-                ) : (
-                  <Moon className="h-4 w-4" />
-                )}
+                {/* Both icons render; CSS shows the right one before hydration */}
+                <Sun className="h-4 w-4 light:hidden" />
+                <Moon className="h-4 w-4 hidden light:block" />
               </span>
             </Button>
           </div>
@@ -82,11 +80,9 @@ const Navbar = () => {
               className="transition-fast relative overflow-hidden"
             >
               <span key={theme} className="theme-toggle-icon inline-flex">
-                {theme === "dark" ? (
-                  <Sun className="h-4 w-4" />
-                ) : (
-                  <Moon className="h-4 w-4" />
-                )}
+                {/* Both icons render; CSS shows the right one before hydration */}
+                <Sun className="h-4 w-4 light:hidden" />
+                <Moon className="h-4 w-4 hidden light:block" />
               </span>
             </Button>
 
