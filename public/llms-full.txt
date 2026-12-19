@@ -27,17 +27,14 @@ Open to new opportunities and collaborations, remote or in Egypt.
 ### Frontend Engineer at V For Technology
 - **Period**: November 2025 - Present
 - **Type**: Full-time · Remote (Saudi Arabia)
-- **Summary**: Engineer in-house SaaS products and client projects in collaboration with the backend, DevOps, UI/UX, QA and project management teams, at a Saudi-based company that works as both a product company and a software house.
+- **Summary**: Engineer SaaS products and client projects at a Saudi-based product company and software house, together with the backend, mobile, DevOps, UI/UX, QA and project management teams.
 - **Responsibilities**:
-  - Engineer production web apps with Next.js and TypeScript across the company's SaaS products and client projects
-  - Led a product from kickoff to production release, running customer meetings, code reviews and testing, and coordinating the Jira board and estimates with the project manager
-  - Gather requirements from product owners and stakeholders and turn them into technical tasks on Jira, together with the project manager
-  - Assign tasks and split them into subtasks when needed
-  - Work closely with backend, DevOps, UI/UX and QA teammates, and take part in system-wide technical decisions beyond the frontend
-  - Work with mobile engineers when required to keep the experience consistent across web and mobile
-  - Improve security, technical SEO, accessibility and performance
-  - Audit, refactor and test the codebase to keep it maintainable
-  - Use AI agents to build, review and test code, analyze user and customer requirements, write docs, and produce technical reports and audits
+  - Engineer production web apps with Next.js and TypeScript
+  - Led a product from kickoff to release: customer meetings, code reviews and testing, with Jira and estimates coordinated with the project manager
+  - Turn stakeholder requirements into Jira tasks and subtasks with the project manager
+  - Contribute to system-wide technical decisions, and work with mobile engineers when needed for a consistent experience
+  - Improve security, technical SEO, accessibility and performance through audits, refactoring and testing
+  - Use AI agents to build, review and test code, analyze requirements, and write docs, reports and audits
 - **Technologies**: Next.js, TypeScript, React TanStack Query, TailwindCSS, Zustand, SocketIO, Next-Intl, Next-Auth, Formik, Yup, SWR, React.js, Axios, JavaScript, Jira, AI Agents
 
 ### Frontend Instructor at EraaSoft
