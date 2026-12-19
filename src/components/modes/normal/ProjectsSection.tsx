@@ -1,5 +1,6 @@
 import ProjectCard from '@/components/modes/normal/components/ProjectCard';
 import projects from '@/data/projects';
+import { Carousel } from '@/components/ui/carousel';
 
 const ProjectsSection = () => {
   return (
@@ -14,9 +15,9 @@ const ProjectsSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Carousel label="Projects" size="md">
           {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
-        </div>
+        </Carousel>
       </div>
     </section>
   );

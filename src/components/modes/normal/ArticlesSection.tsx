@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Calendar, Clock } from 'lucide-react';
 import articles from '@/data/articles';
+import { Carousel } from '@/components/ui/carousel';
 
 const ArticlesSection = () => {
   return (
@@ -17,7 +18,7 @@ const ArticlesSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Carousel label="Articles" size="lg">
           {articles.map((article, index) => (
             <Card 
               key={article.id} 
@@ -69,7 +70,7 @@ const ArticlesSection = () => {
               </Button>
             </Card>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   );

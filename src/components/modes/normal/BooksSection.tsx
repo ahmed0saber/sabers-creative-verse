@@ -1,5 +1,6 @@
 import { BookOpen, Star } from "lucide-react";
 import { books } from "../../../data/books";
+import { Carousel } from '@/components/ui/carousel';
 
 const StarRating = ({ rating }: { rating: number }) => {
   return (
@@ -48,13 +49,13 @@ const BooksSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {books.map((book, idx) => (
+        <Carousel label="Books" size="lg" slideClassName="lg:basis-[31.5%]">
+          {books.map((book) => (
             <div
-              key={idx}
+              key={book.title}
               className="group flex flex-row gap-4 p-5 rounded-2xl bg-secondary/50 border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(var(--primary),0.15)]"
             >
-              <div className="w-20 sm:w-24 lg:w-28 xl:w-32 flex-shrink-0 relative transition-all duration-300 group-hover:-translate-y-1">
+              <div className="w-20 sm:w-24 lg:w-20 xl:w-24 flex-shrink-0 relative transition-all duration-300 group-hover:-translate-y-1">
                 <img
                   src={book.coverUrl}
                   alt={book.title}
@@ -86,7 +87,7 @@ const BooksSection = () => {
               </div>
             </div>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   );

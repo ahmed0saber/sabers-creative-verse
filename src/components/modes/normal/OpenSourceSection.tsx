@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Github, Star, GitFork } from 'lucide-react';
 import openSourceProjects from '@/data/opensource-projects';
+import { Carousel } from '@/components/ui/carousel';
 
 const OpenSourceSection = () => {
     return (
@@ -17,7 +18,7 @@ const OpenSourceSection = () => {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Carousel label="Open-source contributions" size="md">
                     {openSourceProjects.map((project, index) => (
                         <Card
                             key={project.id}
@@ -89,7 +90,7 @@ const OpenSourceSection = () => {
                             </div>
                         </Card>
                     ))}
-                </div>
+                </Carousel>
             </div>
         </section>
     );

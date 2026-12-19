@@ -1,7 +1,8 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Github } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 import buildYourOwnXProjects from "@/data/build-x-projects";
+import { Carousel } from '@/components/ui/carousel';
 
 const BuildYourOwnXSection = () => {
   return (
@@ -17,7 +18,7 @@ const BuildYourOwnXSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Carousel label="Build Your Own X projects" size="md">
           {buildYourOwnXProjects.map((project, index) => (
             <Card
               key={project.id}
@@ -33,27 +34,41 @@ const BuildYourOwnXSection = () => {
                   {project.description}
                 </p>
 
-                <div className="mt-auto pt-2">
+                <div className="mt-auto pt-2 flex gap-2">
+                  {project.demoUrl && (
+                    <Button size="sm" asChild className="flex-1 group h-10">
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Live demo of ${project.title}`}
+                      >
+                        <ExternalLink className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" aria-hidden="true" />
+                        Live Demo
+                      </a>
+                    </Button>
+                  )}
                   <Button
                     variant="outline"
                     size="sm"
                     asChild
-                    className="w-full group h-10"
+                    className="flex-1 group h-10"
                   >
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${project.title} on GitHub`}
                     >
-                      <Github className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" />
-                      Explore on GitHub
+                      <Github className="h-4 w-4 mr-2 group-hover:scale-110 transition-transform" aria-hidden="true" />
+                      {project.demoUrl ? "GitHub" : "Explore on GitHub"}
                     </a>
                   </Button>
                 </div>
               </div>
             </Card>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   );

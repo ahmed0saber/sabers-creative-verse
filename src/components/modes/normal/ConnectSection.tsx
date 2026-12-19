@@ -7,6 +7,7 @@ import {
   Users,
 } from 'lucide-react';
 import socialPlatforms from '@/data/social-platforms';
+import { Carousel } from '@/components/ui/carousel';
 
 const ConnectSection = () => {
   return (
@@ -23,7 +24,7 @@ const ConnectSection = () => {
         </div>
 
         {/* Social Media Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <Carousel label="Social platforms" size="md" className="mb-16">
           {socialPlatforms.map((platform, index) => (
             <Card
               key={platform.name}
@@ -70,7 +71,7 @@ const ConnectSection = () => {
               </div>
             </Card>
           ))}
-        </div>
+        </Carousel>
 
         {/* Contact Form Alternative */}
         <div className="max-w-2xl mx-auto animate-fade-up" style={{ animationDelay: '0.8s' }}>

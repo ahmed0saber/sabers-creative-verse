@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Youtube, Eye, Calendar, ExternalLink } from "lucide-react";
 import youtubeContent from "@/data/youtube-content";
+import { Carousel } from '@/components/ui/carousel';
 
 const YouTubeSection = () => {
   return (
@@ -53,7 +54,7 @@ const YouTubeSection = () => {
         </div>
 
         {/* Videos Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Carousel label="YouTube playlists" size="md">
           {youtubeContent.videos.map((video, index) => (
             <Card
               key={video.id}
@@ -148,7 +149,7 @@ const YouTubeSection = () => {
               </div>
             </Card>
           ))}
-        </div>
+        </Carousel>
 
         {/* Channel CTA */}
         <div

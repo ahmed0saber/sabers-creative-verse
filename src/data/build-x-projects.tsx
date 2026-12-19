@@ -24,6 +24,13 @@ const buildYourOwnXProjects: buildYourOwnXProject[] = [
         title: 'NPM Library',
         description: 'A light-weight JavaScript library providing essential color manipulation utilities',
         githubUrl: 'https://github.com/ahmed0saber/saber-colors',
+    },
+    {
+        id: '5',
+        title: 'Scratch Clone',
+        description: 'A Scratch-inspired visual block programming engine built with vanilla JavaScript, featuring drag-and-drop blocks that snap together and an interpreter that builds an AST and highlights blocks as they run',
+        githubUrl: 'https://github.com/ahmed0saber/scratch-clone--block-programming-engine',
+        demoUrl: 'https://ahmed0saber.github.io/scratch-clone--block-programming-engine/',
     }
 ];
 

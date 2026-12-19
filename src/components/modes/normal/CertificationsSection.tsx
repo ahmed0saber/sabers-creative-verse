@@ -1,6 +1,7 @@
 import { Award, ExternalLink, Calendar, Building2 } from 'lucide-react';
 import certifications from '@/data/certifications';
 import { Card } from '@/components/ui/card';
+import { Carousel } from '@/components/ui/carousel';
 
 const CertificationsSection = () => {
   return (
@@ -13,10 +14,10 @@ const CertificationsSection = () => {
           <p className="text-muted-foreground">My professional certifications and licenses</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((cert, index) => (
+        <Carousel label="Certifications" size="md">
+          {certifications.map((cert) => (
             <Card
-              key={index}
+              key={cert.verifyUrl}
               className="group relative bg-card border-border p-6 hover:border-primary/50 transition-smooth overflow-hidden flex flex-col h-full card-elevated"
             >
               <div className="absolute top-0 left-0 w-1 h-full bg-primary/20 group-hover:bg-primary transition-smooth"></div>
@@ -54,7 +55,7 @@ const CertificationsSection = () => {
               </a>
             </Card>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   );
