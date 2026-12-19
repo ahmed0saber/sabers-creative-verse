@@ -8,53 +8,57 @@ import { Carousel } from '@/components/ui/carousel';
 const YouTubeSection = () => {
   return (
     <section id="youtube" className="py-20 bg-gradient-dark">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 animate-fade-up">
-          <div className="flex items-center justify-center mb-6">
-            <h2 className="text-3xl md:text-5xl font-bold text-glow">
-              YouTube Content
-            </h2>
-          </div>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            Educational programming content helping developers learn and grow
-          </p>
-
-          {/* Channel Stats */}
-          <div className="flex items-center justify-center space-x-8 mb-8">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-primary">
-                {youtubeContent.channelStats.subscribers}
-              </div>
-              <div className="text-sm text-muted-foreground">Subscribers</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-primary">
-                {youtubeContent.channelStats.totalViews}
-              </div>
-              <div className="text-sm text-muted-foreground">Total Views</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-primary">
-                {youtubeContent.channelStats.videosCount}
-              </div>
-              <div className="text-sm text-muted-foreground">Videos</div>
-            </div>
-          </div>
-
-          <Button asChild className="neon-glow transition-smooth">
-            <a
-              href="https://youtube.com/@ahmed0saber"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Youtube className="h-5 w-5 mr-2" />
-              Subscribe to Channel
-            </a>
-          </Button>
-        </div>
-
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Videos Grid */}
-        <Carousel label="YouTube playlists" size="md">
+        <Carousel
+          label="YouTube playlists"
+          size="md"
+          header={
+            <div className="animate-fade-up">
+              <div className="flex items-center mb-6">
+                <h2 className="text-3xl md:text-5xl font-bold text-glow">
+                  YouTube Content
+                </h2>
+              </div>
+              <p className="text-xl text-muted-foreground max-w-2xl mb-8">
+                Educational programming content helping developers learn and grow
+              </p>
+
+              {/* Channel Stats */}
+              <div className="flex items-center space-x-8 mb-8">
+                <div>
+                  <div className="text-2xl font-bold text-primary">
+                    {youtubeContent.channelStats.subscribers}
+                  </div>
+                  <div className="text-sm text-muted-foreground">Subscribers</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-primary">
+                    {youtubeContent.channelStats.totalViews}
+                  </div>
+                  <div className="text-sm text-muted-foreground">Total Views</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-primary">
+                    {youtubeContent.channelStats.videosCount}
+                  </div>
+                  <div className="text-sm text-muted-foreground">Videos</div>
+                </div>
+              </div>
+
+              <Button asChild className="neon-glow transition-smooth">
+                <a
+                  href="https://youtube.com/@ahmed0saber"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Youtube className="h-5 w-5 mr-2" />
+                  Subscribe to Channel
+                </a>
+              </Button>
+            </div>
+          }
+        >
           {youtubeContent.videos.map((video, index) => (
             <Card
               key={video.id}
@@ -153,11 +157,11 @@ const YouTubeSection = () => {
 
         {/* Channel CTA */}
         <div
-          className="text-center mt-16 animate-fade-up"
+          className="mt-16 animate-fade-up"
           style={{ animationDelay: "0.8s" }}
         >
           <Card className="inline-block p-8 bg-gradient-cyber border-primary/30">
-            <Youtube className="h-16 w-16 text-red-500 mx-auto mb-4" />
+            <Youtube className="h-12 w-12 text-red-500 mb-4" />
             <h3 className="text-2xl font-bold mb-4">Join the Community</h3>
             <p className="text-muted-foreground mb-6 max-w-md">
               Subscribe for various programming tutorials, tech talks, and

@@ -12,19 +12,24 @@ import { Carousel } from '@/components/ui/carousel';
 const ConnectSection = () => {
   return (
     <section id="connect" className="py-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 animate-fade-up">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6 text-glow">
-            Let's Connect
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            I'm always excited to connect with fellow developers, creators, and tech enthusiasts.
-            Reach out on any platform you prefer!
-          </p>
-        </div>
-
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Social Media Cards */}
-        <Carousel label="Social platforms" size="md" className="mb-16">
+        <Carousel
+          label="Social platforms"
+          size="md"
+          className="mb-16"
+          header={
+            <div className="animate-fade-up">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6 text-glow">
+                Let's Connect
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl">
+                I'm always excited to connect with fellow developers, creators, and tech enthusiasts.
+                Reach out on any platform you prefer!
+              </p>
+            </div>
+          }
+        >
           {socialPlatforms.map((platform, index) => (
             <Card
               key={platform.name}
@@ -74,9 +79,9 @@ const ConnectSection = () => {
         </Carousel>
 
         {/* Contact Form Alternative */}
-        <div className="max-w-2xl mx-auto animate-fade-up" style={{ animationDelay: '0.8s' }}>
-          <Card className="p-8 bg-card border-border text-center hover:border-primary/50 transition-smooth">
-            <Users className="h-16 w-16 text-primary mx-auto mb-6" />
+        <div className="max-w-2xl animate-fade-up" style={{ animationDelay: '0.8s' }}>
+          <Card className="p-8 bg-card border-border hover:border-primary/50 transition-smooth">
+            <Users className="h-12 w-12 text-primary mb-6" />
             <h3 className="text-2xl font-bold mb-4">Ready to Collaborate?</h3>
             <p className="text-muted-foreground mb-6 leading-relaxed">
               Whether you're interested in discussing a project, have a question about my content,

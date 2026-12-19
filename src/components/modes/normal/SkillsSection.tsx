@@ -14,22 +14,26 @@ const SkillsSection = () => {
   return (
     <section id="skills" className="py-20 bg-gradient-subtle">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 animate-fade-up">
+        <div className="mb-16 animate-fade-up">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">
             Skills & Expertise
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl">
             Technologies and tools I work with to bring ideas to life
           </p>
         </div>
 
         {skillsCategories.map((category) => (
           <div key={category.name} className="mb-12">
-            <h3 className="text-2xl font-semibold mb-8 text-foreground text-center">
-              {category.name}
-            </h3>
-
-            <Carousel label={`${category.name} skills`} size="xs">
+            <Carousel
+              label={`${category.name} skills`}
+              size="xs"
+              header={
+                <h3 className="text-2xl font-semibold text-foreground">
+                  {category.name}
+                </h3>
+              }
+            >
               {category.skills.map((skill) => (
                 <Card
                   key={skill.name}
@@ -54,12 +58,14 @@ const SkillsSection = () => {
         ))}
 
         {/* Additional skills */}
-        <div className="mt-16 text-center">
-          <h3 id="also-experienced" className="text-xl font-semibold mb-8 text-muted-foreground">
-            Also experienced with
-          </h3>
+        <div className="mt-16">
           <Marquee
             label="Also experienced with"
+            header={
+              <h3 id="also-experienced" className="text-xl font-semibold text-muted-foreground">
+                Also experienced with
+              </h3>
+            }
             items={additionalSkills.map((tech) => (
               <span key={tech} className="inline-block whitespace-nowrap px-4 py-2 bg-secondary/30 border border-border rounded-full text-sm">
                 {tech}

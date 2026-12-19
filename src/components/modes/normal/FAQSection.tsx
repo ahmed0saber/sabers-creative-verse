@@ -6,15 +6,15 @@ import { faqs } from "@/data/profile";
 const FAQSection = () => {
   return (
     <section id="faq" aria-labelledby="faq-heading" className="py-20 bg-card/30">
-      <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 sm:mb-16">
           <h2 id="faq-heading" className="text-3xl md:text-5xl font-bold mb-6">
             Frequently Asked Questions
           </h2>
           <p className="text-muted-foreground">What teams usually ask before working together</p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-4 max-w-4xl">
           {faqs.map((faq, index) => (
             <details
               key={faq.question}

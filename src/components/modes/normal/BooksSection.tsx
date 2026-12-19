@@ -37,19 +37,24 @@ const StarRating = ({ rating }: { rating: number }) => {
 const BooksSection = () => {
   return (
     <section id="books" className="py-20 bg-background relative z-10">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 animate-fade-up">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Books I Enjoyed
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            These are not all the books I've read, but a curated selection of
-            books I truly enjoyed and learned from on my software engineering
-            journey.
-          </p>
-        </div>
-
-        <Carousel label="Books" size="lg" slideClassName="lg:basis-[31.5%]">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Carousel
+          label="Books"
+          size="lg"
+          slideClassName="lg:basis-[31.5%]"
+          header={
+            <div className="animate-fade-up">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                Books I Enjoyed
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl">
+                These are not all the books I've read, but a curated selection of
+                books I truly enjoyed and learned from on my software engineering
+                journey.
+              </p>
+            </div>
+          }
+        >
           {books.map((book) => (
             <div
               key={book.title}

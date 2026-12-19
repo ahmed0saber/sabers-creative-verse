@@ -16,7 +16,7 @@ const QuickFactsSection = () => {
   return (
     <section id="facts" aria-labelledby="facts-heading" className="py-16 sm:py-20">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 sm:mb-12">
+        <div className="mb-10 sm:mb-12">
           <h2 id="facts-heading" className="text-3xl md:text-5xl font-bold mb-6">
             At a Glance
           </h2>

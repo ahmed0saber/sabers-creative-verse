@@ -8,17 +8,21 @@ import { Carousel } from '@/components/ui/carousel';
 const OpenSourceSection = () => {
     return (
         <section id="opensource" className="py-20">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16 animate-fade-up">
-                    <h2 className="text-3xl md:text-5xl font-bold mb-6">
-                        Open-Source Contributions
-                    </h2>
-                    <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                        Showcasing my work across open-source contributions I maintain and contribute to
-                    </p>
-                </div>
-
-                <Carousel label="Open-source contributions" size="md">
+            <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <Carousel
+                    label="Open-source contributions"
+                    size="md"
+                    header={
+                        <div className="animate-fade-up">
+                            <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                                Open-Source Contributions
+                            </h2>
+                            <p className="text-xl text-muted-foreground max-w-2xl">
+                                Showcasing my work across open-source contributions I maintain and contribute to
+                            </p>
+                        </div>
+                    }
+                >
                     {openSourceProjects.map((project, index) => (
                         <Card
                             key={project.id}

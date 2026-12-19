@@ -7,11 +7,11 @@ const JourneySection = () => {
   return (
     <section id="journey" className="py-20 bg-card/30">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16">
+        <div className="mb-12 sm:mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">
             My Journey
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">{journey.headline}</p>
+          <p className="text-muted-foreground max-w-2xl">{journey.headline}</p>
         </div>
 
         {/* Story */}
@@ -21,7 +21,11 @@ const JourneySection = () => {
 
         {/* Milestones */}
         <div className="mb-12 sm:mb-16">
-          <Carousel label="Journey milestones" size="md">
+          <Carousel
+            label="Journey milestones"
+            size="md"
+            header={<h3 className="text-xl sm:text-2xl font-bold">Milestones</h3>}
+          >
             {journey.milestones.map((milestone) => (
               <div
                 key={milestone.year}
@@ -47,8 +51,11 @@ const JourneySection = () => {
 
         {/* References */}
         <div>
-          <h3 className="text-xl sm:text-2xl font-bold mb-6 text-center">References</h3>
-          <Carousel label="Journey references" size="sm">
+          <Carousel
+            label="Journey references"
+            size="sm"
+            header={<h3 className="text-xl sm:text-2xl font-bold">References</h3>}
+          >
             {journey.references.map((ref) => (
               <a
                 key={ref.url}

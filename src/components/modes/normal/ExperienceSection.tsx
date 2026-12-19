@@ -6,14 +6,18 @@ const ExperienceSection = () => {
   return (
     <section id="experience" className="py-20 bg-card/30">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Work Experience
-          </h2>
-          <p className="text-muted-foreground">My professional journey and contributions</p>
-        </div>
-
-        <Carousel label="Work experience" size="xl">
+        <Carousel
+          label="Work experience"
+          size="xl"
+          header={
+            <div>
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                Work Experience
+              </h2>
+              <p className="text-muted-foreground">My professional journey and contributions</p>
+            </div>
+          }
+        >
           {experience.map((item) => (
             <div
               key={`${item.company}-${item.title}`}

@@ -7,14 +7,18 @@ const CertificationsSection = () => {
   return (
     <section id="certifications" className="py-20 bg-card/30">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Certifications
-          </h2>
-          <p className="text-muted-foreground">My professional certifications and licenses</p>
-        </div>
-
-        <Carousel label="Certifications" size="md">
+        <Carousel
+          label="Certifications"
+          size="md"
+          header={
+            <div>
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                Certifications
+              </h2>
+              <p className="text-muted-foreground">My professional certifications and licenses</p>
+            </div>
+          }
+        >
           {certifications.map((cert) => (
             <Card
               key={cert.verifyUrl}

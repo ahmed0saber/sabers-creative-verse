@@ -8,17 +8,21 @@ import { Carousel } from '@/components/ui/carousel';
 const ArticlesSection = () => {
   return (
     <section id="articles" className="py-20 bg-gradient-subtle">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 animate-fade-up">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Articles & Writings
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Sharing knowledge and insights through technical writing
-          </p>
-        </div>
-
-        <Carousel label="Articles" size="lg">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Carousel
+          label="Articles"
+          size="lg"
+          header={
+            <div className="animate-fade-up">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                Articles & Writings
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl">
+                Sharing knowledge and insights through technical writing
+              </p>
+            </div>
+          }
+        >
           {articles.map((article, index) => (
             <Card 
               key={article.id} 

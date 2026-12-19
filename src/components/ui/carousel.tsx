@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
  *   trackpad and wheel scroll natively; mouse users can drag.
  * - Free mode: swipes, wheel scrolls and mouse drags stop wherever they end
  *   (a mouse drag keeps a little momentum); nothing snaps to a card.
- * - The arrows, dots and arrow keys step one card at a time from wherever the
+ * - The arrows and arrow keys step one card at a time from wherever the
  *   track is: the first card aligns to the start and each later card is
  *   centered (a trailing spacer lets even the last card reach the center).
  *   Cards already visible at the start share the opening position, so every
@@ -58,6 +58,8 @@ interface CarouselProps {
   className?: string;
   /** Extra classes for every slide wrapper. */
   slideClassName?: string;
+  /** Title block shown above the track; the controls sit on its right. */
+  header?: ReactNode;
 }
 
 // Matches the track's px-1 padding.
@@ -65,6 +67,9 @@ const EDGE = 4;
 // Slack for sub-pixel rounding: with display scaling the track may stop a
 // pixel or so short of a computed position.
 const TOLERANCE = 2;
+// Quiet time (ms) after the last scroll before the "2 / 5" counter updates,
+// so it changes once when the track stops instead of ticking mid-scroll.
+const SETTLE_DELAY = 200;
 // Pointer travel (px) before a press becomes a drag; below it, clicks go through.
 const DRAG_THRESHOLD = 6;
 // Momentum after a mouse drag: velocity decay per 16ms frame, and the speed
@@ -106,6 +111,7 @@ export function Carousel({
   size = "md",
   className,
   slideClassName,
+  header,
 }: CarouselProps) {
   const slides = Children.toArray(children);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -122,6 +128,18 @@ export function Carousel({
   const [pages, setPages] = useState<Page[]>([]);
   const stops = pages.map((page) => page.stop);
   const [active, setActive] = useState(0);
+  const settleTimerRef = useRef(0);
+  const offsetsRef = useRef<number[]>([]);
+
+  // Update the counter once the track has stopped moving.
+  const scheduleSettle = useCallback(() => {
+    window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = window.setTimeout(() => {
+      const track = trackRef.current;
+      if (!track || dragRef.current?.moved || targetRef.current !== null) return;
+      if (offsetsRef.current.length) setActive(nearestIndex(offsetsRef.current, track.scrollLeft));
+    }, SETTLE_DELAY);
+  }, []);
   const [fadeLeft, setFadeLeft] = useState(false);
   const [fadeRight, setFadeRight] = useState(false);
   const [canPrev, setCanPrev] = useState(false);
@@ -189,8 +207,14 @@ export function Carousel({
     setCanNext(position < Math.min(offsets[offsets.length - 1], maxScroll) - TOLERANCE);
     setFadeLeft(left > 2);
     setFadeRight(last.offsetLeft + last.offsetWidth - left > width + 2);
-    if (!dragRef.current?.moved) setActive(nearestIndex(offsets, left));
-  }, []);
+    offsetsRef.current = offsets;
+    // Mid-drag or heading to an arrow/key target (the counter already shows
+    // that target): leave it alone. Otherwise wait for the track to stop.
+    if (dragRef.current?.moved || targetRef.current !== null) window.clearTimeout(settleTimerRef.current);
+    else scheduleSettle();
+  }, [scheduleSettle]);
+
+  useEffect(() => () => window.clearTimeout(settleTimerRef.current), []);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -320,6 +344,8 @@ export function Carousel({
 
     if (track.hasPointerCapture(drag.pointerId)) track.releasePointerCapture(drag.pointerId);
     setDragging(false);
+    // A drag that stops dead fires no more scroll events; settle from here.
+    scheduleSettle();
     // The drag ends with a click on whatever is under the pointer; swallow it.
     suppressClickRef.current = true;
     window.setTimeout(() => (suppressClickRef.current = false), 0);
@@ -357,10 +383,9 @@ export function Carousel({
   }`;
 
   const arrowClass =
-    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-md backdrop-blur transition-smooth " +
+    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-sm backdrop-blur transition-smooth " +
     "hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background " +
-    "aria-disabled:pointer-events-none aria-disabled:opacity-30 " +
-    "lg:absolute lg:top-[calc(50%-2.125rem)] lg:-translate-y-1/2 lg:z-10";
+    "aria-disabled:pointer-events-none aria-disabled:opacity-30";
 
   return (
     <div
@@ -369,6 +394,46 @@ export function Carousel({
       aria-label={label}
       className={cn("relative", className)}
     >
+      <div className="mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        {header && <div className="min-w-0 max-w-3xl">{header}</div>}
+        {/* Controls: a "2 / 5" counter, then the two arrows side by side, on the right of the title. */}
+        <div
+          className={cn(
+            "ml-auto flex min-h-11 items-center gap-3",
+            // Unmeasured yet: keep the space to avoid a layout shift.
+            stops.length === 0 && "invisible",
+            // Everything fits: no controls needed.
+            stops.length === 1 && "hidden",
+          )}
+        >
+          {/* Position counter, e.g. "2 / 5". Screen readers get the live status below instead. */}
+          <p aria-hidden="true" className="min-w-[3.5rem] text-right text-sm font-medium tabular-nums text-muted-foreground">
+            <span className="text-foreground">{active + 1}</span> / {pages.length}
+          </p>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={prev}
+              aria-disabled={!canPrev}
+              aria-label={`Previous: ${label}`}
+              className={arrowClass}
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-disabled={!canNext}
+              aria-label={`Next: ${label}`}
+              className={arrowClass}
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div
         ref={trackRef}
         tabIndex={0}
@@ -388,7 +453,7 @@ export function Carousel({
           "py-4 -my-4 px-1 -mx-1 rounded-lg",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           stops.length > 1 && "[@media(pointer:fine)]:cursor-grab",
-          pages.length === 1 && "justify-center",
+          pages.length === 1 && "justify-start",
           dragging && "cursor-grabbing select-none [&_*]:pointer-events-none",
         )}
         style={{
@@ -413,59 +478,6 @@ export function Carousel({
           </div>
         ))}
         <div ref={spacerRef} aria-hidden="true" className="shrink-0" style={{ display: "none" }} />
-      </div>
-
-      {/* Controls: a row under the track; on large screens the arrows float over the faded edges. */}
-      <div
-        className={cn(
-          "mt-6 flex min-h-11 items-center justify-center gap-4",
-          // Unmeasured yet: keep the space to avoid a layout shift.
-          stops.length === 0 && "invisible",
-          // Everything fits: no controls needed.
-          stops.length === 1 && "hidden",
-        )}
-      >
-        <button
-          type="button"
-          onClick={prev}
-          aria-disabled={!canPrev}
-          aria-label={`Previous: ${label}`}
-          className={cn(arrowClass, "lg:-left-5 xl:-left-6")}
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-
-        <div className="flex flex-wrap items-center justify-center" role="group" aria-label={`Choose ${label} card`}>
-          {pages.map((page, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => goTo(index)}
-              aria-label={`Go to card ${page.from + 1} of ${slides.length}`}
-              aria-current={index === active ? "true" : undefined}
-              className="group/dot flex h-6 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span
-                className={cn(
-                  "block h-2 rounded-full transition-all duration-300",
-                  index === active
-                    ? "w-6 bg-primary"
-                    : "w-2 bg-muted-foreground/35 group-hover/dot:bg-muted-foreground/70",
-                )}
-              />
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={next}
-          aria-disabled={!canNext}
-          aria-label={`Next: ${label}`}
-          className={cn(arrowClass, "lg:-right-5 xl:-right-6")}
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
       </div>
 
       <p id={statusId} className="sr-only" aria-live="polite" aria-atomic="true">

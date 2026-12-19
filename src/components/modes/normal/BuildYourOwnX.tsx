@@ -7,18 +7,22 @@ import { Carousel } from '@/components/ui/carousel';
 const BuildYourOwnXSection = () => {
   return (
     <section id="buildyourownx" className="py-20">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 animate-fade-up">
-          <h2 className="text-3xl md:text-5xl font-bold mb-6">
-            Build Your Own X
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Hands-on projects where I rebuild popular tools and systems from
-            scratch to understand how they work
-          </p>
-        </div>
-
-        <Carousel label="Build Your Own X projects" size="md">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <Carousel
+          label="Build Your Own X projects"
+          size="md"
+          header={
+            <div className="animate-fade-up">
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                Build Your Own X
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl">
+                Hands-on projects where I rebuild popular tools and systems from
+                scratch to understand how they work
+              </p>
+            </div>
+          }
+        >
           {buildYourOwnXProjects.map((project, index) => (
             <Card
               key={project.id}
