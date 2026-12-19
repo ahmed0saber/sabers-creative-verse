@@ -8,7 +8,7 @@ Open to new opportunities and collaborations, remote or in Egypt.
 
 - [Portfolio](https://ahmed0saber.pages.dev/)
 - [Full profile for AI assistants](https://ahmed0saber.pages.dev/llms-full.txt)
-- Last updated: 2026-12-19
+- Last updated: 2026-12-20
 
 ## Quick Facts
 - **Role**: Front-End Software Engineer
@@ -19,9 +19,11 @@ Open to new opportunities and collaborations, remote or in Egypt.
 - **Community**: 43K+ LinkedIn followers, YouTube educator, frontend instructor, open-source contributor
 
 ## Skills
-- **Front-End**: HTML, CSS, JavaScript, jQuery, Bootstrap, Sass, Tailwind CSS, React, Redux, TypeScript, Next.js
-- **Back-End**: Node.js, Express.js, MongoDB, Redis, Next.js
-- **DevOps**: Git, CI/CD, Cloudflare, Serverless, Microfrontends
+- **Front-End**: JavaScript, TypeScript, React, Next.js, HTML, CSS, Tailwind CSS, Redux, TanStack Query, React Router, Zustand, React Native, Expo, Web Accessibility, Sass, Vite, Material UI, Internationalization (i18n), Bootstrap, jQuery, SWR, NextAuth, Formik, Yup, PWA, Web Components, Web Workers
+- **Back-End**: Node.js, Python, Express.js, Next.js, PostgreSQL, MongoDB, GraphQL, Redis, Flask, Socket.IO, Deno, Hono
+- **Testing**: Jest, Cypress
+- **DevOps & Tools**: Git, GitHub, CI/CD, Figma, Jira, AI Agents, Claude Code, Vercel, Serverless, Cloudflare, Microfrontends
+- **Practices**: System Design, Software Architecture, Design Patterns, Web Security, Performance Optimization, Clean Code, Code Review, Working with Legacy Code, Technical SEO, Requirements Engineering, Mentoring
 
 ## Experience
 ### Frontend Engineer at V For Technology
@@ -51,23 +53,23 @@ Open to new opportunities and collaborations, remote or in Egypt.
 
 ## Projects
 ### Intern2Grow
-Virtual internship programs provider, which offers virtual internships with real tasks, so users can work on some real projects to gain work experience, and be job-ready.
-- Tech: Next.js, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
+A free virtual internship platform where students and junior developers get work experience by doing real tasks, and earn a certificate when they finish.
+- Tech: Next.js, React.js, Tailwind CSS, Web Workers, Acorn, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
 - Link: [intern2grow.pages.dev](https://intern2grow.pages.dev)
 
 ### ContentAt
-Content creation tool that allows users to create high-quality covers, thumbnails and PDF carousels for their social media posts, blogs, and other content.
-- Tech: Next.js, TypeScript, Tailwind CSS, Vercel, React.js
+A free browser tool for making social media post thumbnails and carousel PDFs, with a live preview and no account needed.
+- Tech: Next.js, React.js, TypeScript, Tailwind CSS, next/og, jsPDF, localStorage, Canvas API, Vercel
 - Link: [content-at.vercel.app](https://content-at.vercel.app)
 
 ### QGame
-Online game platform that allows users to play a collection of word, math, and memory games designed to sharpen their mind and improve their skills.
-- Tech: Web Components, MicroFrontends, JavaScript, HTML & CSS, Cloudflare
+A free browser game platform with 11 educational games in math, vocabulary, memory and puzzles. Nothing to install and no sign-up.
+- Tech: Web Components, Micro-Frontends, JavaScript, HTML & CSS, Shadow DOM, GitHub Pages, Cloudflare Pages
 - Link: [qgame.pages.dev](https://qgame.pages.dev)
 
 ### Gym Tracker
-An offline-first gym tracking progressive web app (PWA) to log workouts, track body composition, and monitor progress without relying on a backend server.
-- Tech: React.js, TypeScript, Tailwind CSS, Zustand, Recharts, PWA, Cloudflare
+A free gym tracker that works offline: log your workouts set by set, track your body and strength over time, and keep all your data on your own phone, with no account.
+- Tech: React.js, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, PWA, Workbox, AscendAPI, Cloudflare
 - Link: [my-gym-tracker.pages.dev](https://my-gym-tracker.pages.dev)
 
 ## Education
@@ -83,6 +85,7 @@ An offline-first gym tracking progressive web app (PWA) to log workouts, track b
 - [Certified Cypress Professional](https://www.testmuai.com/certifications/testmuai-certified/C101-9SXI76.png), LambdaTest (04 September, 2025)
 - [GitHub Foundations Certificate Exam](https://learn.microsoft.com/en-gb/users/ahmedsaber-5944/credentials/bc7f1872efdd0aae), Microsoft (23 June, 2026)
 - [Certified English Proficiency (B2 Upper Intermediate)](https://cert.efset.org/en/9ZFJSA), EF SET (16 January, 2026)
+- [Client Needs and Software Requirements](https://www.coursera.org/account/accomplishments/verify/J251BDS6VRCJ), University of Alberta (28 November, 2026)
 
 ## Open Source
 - [Glide.js](https://github.com/glidejs/glide) (contributor)

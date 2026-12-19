@@ -94,7 +94,8 @@ const projectsSection = (full: boolean) => {
   let md = `## Projects\n`;
   projects.forEach((project) => {
     md += `### ${project.title}\n`;
-    md += `${project.description}\n`;
+    // Full file: the long description; short file: the one-line summary.
+    md += `${full && project.details ? project.details.trim() : project.description}\n`;
     md += `- Tech: ${project.tags.join(', ')}\n`;
     const url = project.demoUrl || project.githubUrl;
     md += `- Link: ${link(url.replace(/^https?:\/\//, ''), url)}\n`;

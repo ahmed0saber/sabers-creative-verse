@@ -8,7 +8,7 @@ Open to new opportunities and collaborations, remote or in Egypt.
 
 - [Portfolio](https://ahmed0saber.pages.dev/)
 - [Full profile for AI assistants](https://ahmed0saber.pages.dev/llms-full.txt)
-- Last updated: 2026-12-19
+- Last updated: 2026-12-20
 
 ## Quick Facts
 - **Role**: Front-End Software Engineer
@@ -19,9 +19,11 @@ Open to new opportunities and collaborations, remote or in Egypt.
 - **Community**: 43K+ LinkedIn followers, YouTube educator, frontend instructor, open-source contributor
 
 ## Skills
-- **Front-End**: HTML, CSS, JavaScript, jQuery, Bootstrap, Sass, Tailwind CSS, React, Redux, TypeScript, Next.js
-- **Back-End**: Node.js, Express.js, MongoDB, Redis, Next.js
-- **DevOps**: Git, CI/CD, Cloudflare, Serverless, Microfrontends
+- **Front-End**: JavaScript, TypeScript, React, Next.js, HTML, CSS, Tailwind CSS, Redux, TanStack Query, React Router, Zustand, React Native, Expo, Web Accessibility, Sass, Vite, Material UI, Internationalization (i18n), Bootstrap, jQuery, SWR, NextAuth, Formik, Yup, PWA, Web Components, Web Workers
+- **Back-End**: Node.js, Python, Express.js, Next.js, PostgreSQL, MongoDB, GraphQL, Redis, Flask, Socket.IO, Deno, Hono
+- **Testing**: Jest, Cypress
+- **DevOps & Tools**: Git, GitHub, CI/CD, Figma, Jira, AI Agents, Claude Code, Vercel, Serverless, Cloudflare, Microfrontends
+- **Practices**: System Design, Software Architecture, Design Patterns, Web Security, Performance Optimization, Clean Code, Code Review, Working with Legacy Code, Technical SEO, Requirements Engineering, Mentoring
 
 ## Experience
 ### Frontend Engineer at V For Technology
@@ -85,8 +87,12 @@ Open to new opportunities and collaborations, remote or in Egypt.
 
 ## Projects
 ### Intern2Grow
-Virtual internship programs provider, which offers virtual internships with real tasks, so users can work on some real projects to gain work experience, and be job-ready.
-- Tech: Next.js, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
+Intern2Grow is a free virtual internship platform for students and junior developers. Learners pick one of 18 programs across development, design, data and AI, then work through tasks that mirror real work. In the professional programs, they fix bugs and add features in real codebases, such as a React e-commerce app. Each finished program comes with a certificate.
+
+Around the internships, the platform has 30 timed skill tests with instant results, 72 coding problems that run in the browser, frontend and backend project challenges, and interactive certificate courses. Over 7,441 learners have used it.
+
+I built it as a static Next.js site with React and Tailwind CSS. Code runs in Web Workers, test coverage is measured with Acorn, and progress is saved in the browser, so learners can practice without an account.
+- Tech: Next.js, React.js, Tailwind CSS, Web Workers, Acorn, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
 - Link: [intern2grow.pages.dev](https://intern2grow.pages.dev)
 
 On September 2022, I first conceived of the idea for Intern2Grow. Validating the idea and checking similar platforms took me months until I brought the Intern2Grow website online on March 2023.
@@ -108,8 +114,12 @@ Despite working with Deno and Hono, I preferred to build small services in Node.
 I enjoyed handling redirects from domain to another and migrating from tech stack to another.
 
 ### ContentAt
-Content creation tool that allows users to create high-quality covers, thumbnails and PDF carousels for their social media posts, blogs, and other content.
-- Tech: Next.js, TypeScript, Tailwind CSS, Vercel, React.js
+ContentAt is a free web app for making thumbnails for social media posts and YouTube videos, plus PDFs that can be posted as carousels. Users stack lines of text, each with its own size and colour. The background can be a solid colour, a two-colour gradient in 8 directions, or an uploaded photo under an adjustable colour layer. There are 7 fonts and 7 size presets for platforms such as LinkedIn, Instagram, X and YouTube, or a custom size from 100 to 1600 pixels. A live preview updates with every change.
+
+When a design is ready, users can download it as a PNG or PDF, or copy a link that rebuilds the design for someone else. If the text colour is hard to read against the background, the app warns before exporting. Designs can be saved in the browser and reopened later, and a usage meter shows how much of the 4MB storage limit is used. A separate tool combines several images into one PDF carousel, with arrows to reorder the slides and a button to reverse their order.
+
+I built it with Next.js 14 (App Router), React, TypeScript and Tailwind CSS. A single API route renders the final image on the server with next/og, and jsPDF builds the PDFs in the browser. Saved designs live in localStorage, with versioned migrations that upgrade older saves. Large uploads are compressed on a canvas before they are stored, so it all works without a database or an account.
+- Tech: Next.js, React.js, TypeScript, Tailwind CSS, next/og, jsPDF, localStorage, Canvas API, Vercel
 - Link: [content-at.vercel.app](https://content-at.vercel.app)
 
 As a content creator, I've always wanted an easy way to design high-quality covers and thumbnails for my social media posts and blogs. Most existing tools were either too complicated or lacked the features I needed, so I decided to build my own.
@@ -123,8 +133,16 @@ Building this tool was a rewarding experience. I tackled several interesting cha
 My hope is that ContentAt empowers other content creators to craft high-quality visuals quickly and effortlessly.
 
 ### QGame
-Online game platform that allows users to play a collection of word, math, and memory games designed to sharpen their mind and improve their skills.
-- Tech: Web Components, MicroFrontends, JavaScript, HTML & CSS, Cloudflare
+QGame is a free platform of educational games that you play in the browser. It has 11 games in four subjects: Mathematics, Vocabulary, Memory and Puzzle. They range from Math Challenge, Tech Scramble and Simon to Sudoku, 2048, Connect 4 and Card Battle. Each game has its own rules and scoring:
+
+Math Challenge gives timed equations, with levels and answer streaks.
+Memory Match offers three grid sizes and three card themes.
+Card Battle is a turn-based fight with elemental cards, gold, experience and levels.
+
+The layout adapts to any screen, so the games work on desktop, tablet and phone.
+
+I built it as a micro-frontend architecture on a static site with plain HTML, CSS and JavaScript. There is no framework and no build step. Each game lives in its own repository and is published separately to GitHub Pages as a Web Component, with its styles kept in Shadow DOM. When you open a game, the platform loads that game's script based on the URL. The catalog is generated from a single JSON file, so adding a game only takes a new entry and a thumbnail. The site is hosted on Cloudflare Pages.
+- Tech: Web Components, Micro-Frontends, JavaScript, HTML & CSS, Shadow DOM, GitHub Pages, Cloudflare Pages
 - Link: [qgame.pages.dev](https://qgame.pages.dev)
 
 As a software developer passionate about gaming, I've always wanted to build something that blends entertainment with technical depth. After reading the book: "Micro Frontends In Action", I became inspired to apply the concept in a real-world project, and that's how QGame was born.
@@ -138,8 +156,12 @@ Building QGame was a technically enriching experience. I explored various microf
 QGame isn't just a playground for users, it's also a playground for architectural experimentation. My hope is that it brings joy to players while inspiring developers to explore modular frontend systems in practice.
 
 ### Gym Tracker
-An offline-first gym tracking progressive web app (PWA) to log workouts, track body composition, and monitor progress without relying on a backend server.
-- Tech: React.js, TypeScript, Tailwind CSS, Zustand, Recharts, PWA, Cloudflare
+GymTracker is a free workout tracker you install to your phone from the browser. You build your own exercises and workout days, then log each session set by set. While you train, every exercise shows your last session, your best set, your estimated one-rep max and your goal. A rest timer runs between sets, and new personal records are flagged as soon as you save them. A library of 1,500 exercises, each with an animated demonstration and step-by-step instructions, can be filtered by body part, muscle and equipment.
+
+Around the log, the dashboard charts training volume, body composition and the progress of each lift. Body reports track weight, muscle and body fat between check-ins. You can also set goals per exercise, keep a list of best records to download as an image, and unlock 23 achievements. Two analysis tools show which muscles get the most work and compare any two periods side by side. The whole interface works in English and Arabic (right to left), in light or dark theme.
+
+I built it as a progressive web app with React, TypeScript, Vite and Tailwind CSS, and no backend. State lives in Zustand stores saved to the browser's storage, and a backup file moves it to another device. A Workbox service worker caches the app so it works offline. The exercise library is pulled from AscendAPI by a sync script into a bundled JSON file, so the app never calls the API itself.
+- Tech: React.js, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, PWA, Workbox, AscendAPI, Cloudflare
 - Link: [my-gym-tracker.pages.dev](https://my-gym-tracker.pages.dev)
 
 Every time I stepped into the gym, I realized I had a problem. Between figuring out what exercises to do, trying to remember the exact weights I lifted last week, and keeping track of when my subscription was due, my workouts were getting bogged down in mental math. I also wanted to keep tabs on my body composition—like muscle mass and fat percentages—to make sure my efforts were actually paying off.
@@ -176,6 +198,7 @@ If you're someone who hates losing track of their gym progress, give it a try. I
 - [Certified Cypress Professional](https://www.testmuai.com/certifications/testmuai-certified/C101-9SXI76.png), LambdaTest (04 September, 2025)
 - [GitHub Foundations Certificate Exam](https://learn.microsoft.com/en-gb/users/ahmedsaber-5944/credentials/bc7f1872efdd0aae), Microsoft (23 June, 2026)
 - [Certified English Proficiency (B2 Upper Intermediate)](https://cert.efset.org/en/9ZFJSA), EF SET (16 January, 2026)
+- [Client Needs and Software Requirements](https://www.coursera.org/account/accomplishments/verify/J251BDS6VRCJ), University of Alberta (28 November, 2026)
 
 ## Open Source
 - [Glide.js](https://github.com/glidejs/glide) (contributor): A dependency-free JavaScript ES6 slider and carousel. It's lightweight, flexible and fast. Designed to slide. No less, no more.
