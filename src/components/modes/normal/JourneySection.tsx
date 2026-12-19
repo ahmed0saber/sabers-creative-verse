@@ -11,7 +11,7 @@ const JourneySection = () => {
           <h2 className="text-3xl md:text-5xl font-bold mb-6">
             My Journey
           </h2>
-          <p className="text-muted-foreground max-w-2xl">{journey.headline}</p>
+          <p className="text-xl text-muted-foreground max-w-2xl">{journey.headline}</p>
         </div>
 
         {/* Story */}

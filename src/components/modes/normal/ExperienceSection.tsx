@@ -65,7 +65,7 @@ const ExperienceSection = () => {
               <h2 className="text-3xl md:text-5xl font-bold mb-6">
                 Work Experience
               </h2>
-              <p className="text-muted-foreground">My professional journey and contributions</p>
+              <p className="text-xl text-muted-foreground max-w-2xl">My professional journey and contributions</p>
             </div>
           }
         >

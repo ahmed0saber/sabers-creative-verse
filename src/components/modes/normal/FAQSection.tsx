@@ -11,7 +11,7 @@ const FAQSection = () => {
           <h2 id="faq-heading" className="text-3xl md:text-5xl font-bold mb-6">
             Frequently Asked Questions
           </h2>
-          <p className="text-muted-foreground">What teams usually ask before working together</p>
+          <p className="text-xl text-muted-foreground max-w-2xl">What teams usually ask before working together</p>
         </div>
 
         <div className="space-y-4">

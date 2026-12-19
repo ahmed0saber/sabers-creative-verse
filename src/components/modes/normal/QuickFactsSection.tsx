@@ -20,7 +20,7 @@ const QuickFactsSection = () => {
           <h2 id="facts-heading" className="text-3xl md:text-5xl font-bold mb-6">
             At a Glance
           </h2>
-          <p className="text-muted-foreground">The essentials, in one place</p>
+          <p className="text-xl text-muted-foreground max-w-2xl">The essentials, in one place</p>
         </div>
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">

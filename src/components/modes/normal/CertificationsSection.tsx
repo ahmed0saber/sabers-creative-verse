@@ -15,7 +15,7 @@ const CertificationsSection = () => {
               <h2 className="text-3xl md:text-5xl font-bold mb-6">
                 Certifications
               </h2>
-              <p className="text-muted-foreground">My professional certifications and licenses</p>
+              <p className="text-xl text-muted-foreground max-w-2xl">My professional certifications and licenses</p>
             </div>
           }
         >
