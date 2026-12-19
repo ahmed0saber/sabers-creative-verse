@@ -339,7 +339,7 @@ const AIMode = () => {
   };
 
   return (
-    <div className="h-[100svh] pt-[90px] flex flex-col bg-background">
+    <div className="h-[100svh] pt-[122px] flex flex-col bg-background">
       <div className="h-full flex-1 max-w-2xl mx-auto w-full flex flex-col p-4">
         <ScrollArea className="flex-1 mb-4 border rounded-lg p-4 bg-muted/30">
           <div className="space-y-4">

@@ -305,7 +305,7 @@ const HackerMode = () => {
   };
 
   return (
-    <div className={`h-svh pt-[90px] ${colors.bg} ${colors.text} font-mono overflow-hidden`}>
+    <div className={`h-svh pt-[122px] ${colors.bg} ${colors.text} font-mono overflow-hidden`}>
       <div className="h-full flex flex-col p-4">
         {/* Terminal Output */}
         <div

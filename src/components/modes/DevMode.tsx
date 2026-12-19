@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -10,6 +10,8 @@ import {
   FileText,
   ChevronRight,
   ChevronDown,
+  PanelLeft,
+  X,
 } from "lucide-react";
 import skillsCategories from "@/data/skills";
 import articles from "@/data/articles";
@@ -38,6 +40,17 @@ const DevMode = () => {
     new Set(["root", "projects"]),
   );
   const [selectedFile, setSelectedFile] = useState<string>("README.md");
+  // Mobile only: the explorer is a slide-over drawer instead of a column.
+  const [explorerOpen, setExplorerOpen] = useState(false);
+
+  useEffect(() => {
+    if (!explorerOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExplorerOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [explorerOpen]);
 
   const fileStructure: FileNode[] = [
     {
@@ -159,7 +172,7 @@ const DevMode = () => {
       return (
         <div key={currentPath} className="select-none">
           <div
-            className={`flex items-center py-1 px-2 ${colors.hoverBg} cursor-pointer transition-smooth ${
+            className={`flex items-center py-2 md:py-1 px-2 ${colors.hoverBg} cursor-pointer transition-smooth ${
               selectedFile === currentPath ? colors.selectedBg : ""
             }`}
             onClick={() => {
@@ -167,10 +180,11 @@ const DevMode = () => {
                 toggleFolder(currentPath);
               } else {
                 setSelectedFile(currentPath);
+                setExplorerOpen(false);
               }
             }}
           >
-            <button className="flex items-center space-x-2 flex-1">
+            <button className="flex items-center space-x-2 flex-1 min-w-0 text-left">
               {node.type === "folder" && (
                 <span className="transition-smooth">
                   {isExpanded ? (
@@ -193,12 +207,12 @@ const DevMode = () => {
                 )}
               </span>
 
-              <span className="text-sm">{node.name}</span>
+              <span className="text-sm truncate">{node.name}</span>
             </button>
           </div>
 
           {node.type === "folder" && isExpanded && node.children && (
-            <div className="ml-6 border-l border-border">
+            <div className="ml-4 md:ml-6 border-l border-border">
               {renderFileTree(node.children, currentPath)}
             </div>
           )}
@@ -256,14 +270,38 @@ const DevMode = () => {
   };
 
   return (
-    <div className={`h-screen pt-[90px] ${colors.bg} ${colors.text} font-mono`}>
-      <div className="flex h-full flex-col md:flex-row">
-        {/* File Explorer Sidebar */}
-        <div className={`w-full md:w-80 ${colors.sidebar} border-r ${colors.sidebarBorder} flex flex-col relative z-10 md:z-auto`}>
-          <div className={`p-4 border-b ${colors.sidebarBorder}`}>
+    <div className={`h-svh pt-[122px] ${colors.bg} ${colors.text} font-mono overflow-hidden`}>
+      <div className="relative flex h-full">
+        {/* Mobile backdrop behind the explorer drawer */}
+        {explorerOpen && (
+          <div
+            className="md:hidden absolute inset-0 z-20 bg-black/50"
+            onClick={() => setExplorerOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* File Explorer Sidebar: drawer on mobile, column on desktop */}
+        <div
+          id="dev-explorer"
+          className={`${colors.sidebar} border-r ${colors.sidebarBorder} flex flex-col
+            absolute inset-y-0 left-0 z-30 w-[85%] max-w-xs shadow-xl transition-transform duration-200
+            ${explorerOpen ? "translate-x-0" : "-translate-x-full invisible md:visible"}
+            md:static md:z-auto md:w-80 md:max-w-none md:shadow-none md:translate-x-0 md:transition-none`}
+        >
+          <div className={`p-4 border-b ${colors.sidebarBorder} flex items-center justify-between`}>
             <h2 className={`text-sm font-semibold ${colors.sidebarTitle} uppercase tracking-wide`}>
               Explorer
             </h2>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="md:hidden h-8 w-8 p-0"
+              onClick={() => setExplorerOpen(false)}
+              aria-label="Close explorer"
+            >
+              <X className="h-4 w-4" />
+            </Button>
           </div>
 
           <ScrollArea className="flex-1 p-2">
@@ -277,15 +315,27 @@ const DevMode = () => {
         {/* Main Editor Area */}
         <div className="flex-1 flex flex-col min-w-0">
           {/* Tabs */}
-          <div className={`${colors.tabBar} border-b ${colors.tabBorder} flex overflow-x-auto`}>
-            <div className={`flex items-center px-2 md:px-4 py-2 ${colors.tabActive} border-r ${colors.tabBorder} text-sm whitespace-nowrap`}>
-              <FileText className="h-4 w-4 mr-2" />
-              <span className="truncate">{selectedFile}</span>
+          <div className={`${colors.tabBar} border-b ${colors.tabBorder} flex items-stretch`}>
+            <button
+              type="button"
+              className={`md:hidden flex items-center justify-center px-3 border-r ${colors.tabBorder} ${colors.hoverBg}`}
+              onClick={() => setExplorerOpen(true)}
+              aria-label="Open file explorer"
+              aria-controls="dev-explorer"
+              aria-expanded={explorerOpen}
+            >
+              <PanelLeft className="h-4 w-4" />
+            </button>
+            <div className={`flex items-center min-w-0 px-3 md:px-4 py-2 ${colors.tabActive} border-r ${colors.tabBorder} text-sm whitespace-nowrap`}>
+              <FileText className="h-4 w-4 mr-2 flex-shrink-0" />
+              <span className="truncate" title={selectedFile}>
+                {selectedFile.split("/").pop()}
+              </span>
               {selectedFile !== "README.md" && (
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="ml-2 h-4 w-4 p-0 hover:bg-red-500/20 flex-shrink-0"
+                  className="ml-2 h-5 w-5 p-0 hover:bg-red-500/20 flex-shrink-0"
                   onClick={() => setSelectedFile("README.md")}
                   aria-label={`Close ${selectedFile}`}
                 >
@@ -295,14 +345,24 @@ const DevMode = () => {
             </div>
           </div>
 
+          {/* Breadcrumb path (mobile), since the tab only shows the file name */}
+          {selectedFile.includes("/") && (
+            <div className={`md:hidden px-3 py-1 text-xs truncate border-b ${colors.tabBorder} ${colors.sidebarLabel}`}>
+              {selectedFile.split("/").join(" › ")}
+            </div>
+          )}
+
           {/* File Content */}
           <div className={`flex-1 ${colors.editorBg} overflow-hidden`}>
             <ScrollArea
-              className={`h-full border ${colors.focusBorder}`}
+              // Radix wraps content in a `display: table` div, which blocks
+              // wrapping; make it a block on mobile so long lines wrap.
+              className={`h-full border ${colors.focusBorder} max-md:[&_[data-radix-scroll-area-viewport]>div]:!block`}
               tabIndexable={true}
             >
-              <div className="p-3 md:p-6 min-w-max">
-                <pre className={`text-xs md:text-sm leading-relaxed ${colors.editorText} whitespace-pre`}>
+              {/* Wrap long lines on mobile; keep VS Code-style no-wrap on desktop */}
+              <div className="p-3 md:p-6 md:min-w-max">
+                <pre className={`text-xs md:text-sm leading-relaxed ${colors.editorText} whitespace-pre-wrap break-words md:whitespace-pre`}>
                   {getFileContent(selectedFile)}
                 </pre>
               </div>
@@ -310,16 +370,16 @@ const DevMode = () => {
           </div>
 
           {/* Status Bar */}
-          <div className={`${colors.statusBar} text-white px-2 md:px-4 py-1 text-xs flex items-center justify-between`}>
-            <div className="flex items-center space-x-2 md:space-x-4">
+          <div className={`${colors.statusBar} text-white px-2 md:px-4 py-1 text-xs flex items-center justify-between gap-2`}>
+            <div className="flex items-center min-w-0 space-x-2 md:space-x-4">
               <span className="truncate">Ahmed Saber Portfolio</span>
               <span className="hidden md:inline">•</span>
               <span className="hidden md:inline">Dev Mode</span>
             </div>
-            <div className="flex items-center space-x-2 md:space-x-4">
+            <div className="flex items-center flex-shrink-0 space-x-2 md:space-x-4">
               <span>UTF-8</span>
               <span className="hidden md:inline">Markdown</span>
-              <span>Ln 1, Col 1</span>
+              <span className="hidden sm:inline">Ln 1, Col 1</span>
             </div>
           </div>
         </div>

@@ -13,6 +13,7 @@ import {
 import { Menu, Terminal, Code, User, Zap, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { lastUpdatedMonthYear } from "@/data/profile";
+import BackToNormalBar from "@/components/layout/BackToNormalBar";
 
 const modes = [
   { path: "/", label: "Normal", icon: User },
@@ -23,6 +24,11 @@ const modes = [
 
 const Navbar = () => {
   const pathname = usePathname();
+  // trailingSlash is on, so routes arrive as "/dev/"; normalize before matching.
+  const currentPath = pathname.replace(/(.)\/$/, "$1");
+  const isAlternativeMode = modes.some(
+    ({ path }) => path !== "/" && path === currentPath,
+  );
   const [isOpen, setIsOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
@@ -113,6 +119,7 @@ const Navbar = () => {
         <span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
         Last updated: {lastUpdatedMonthYear}
       </div>
+      {isAlternativeMode && <BackToNormalBar />}
     </nav>
   );
 };
