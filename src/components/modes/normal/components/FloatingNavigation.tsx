@@ -15,7 +15,8 @@ import {
   Rocket,
   Award,
   BookOpen,
-  HelpCircle
+  HelpCircle,
+  Gamepad2
 } from 'lucide-react';
 import { useDragScroll } from '@/hooks/use-drag-scroll';
 import { cn } from '@/lib/utils';
@@ -51,6 +52,7 @@ const FloatingNavigation = () => {
     { id: 'education', icon: <GraduationCap className="h-5 w-5" />, label: 'Education' },
     { id: 'certifications', icon: <Award className="h-5 w-5" />, label: 'Certifications' },
     { id: 'projects', icon: <AppWindow className="h-5 w-5" />, label: 'Projects' },
+    { id: 'games', icon: <Gamepad2 className="h-5 w-5" />, label: 'Games' },
     { id: 'opensource', icon: <Github className="h-5 w-5" />, label: 'Open Source' },
     { id: 'buildyourownx', icon: <Hammer className="h-5 w-5" />, label: 'Build Your Own X' },
     { id: 'books', icon: <BookOpen className="h-5 w-5" />, label: 'Books' },

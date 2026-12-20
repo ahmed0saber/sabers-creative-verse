@@ -384,3 +384,35 @@
     --carousel-fade: 4.5rem;
   }
 }
+
+/* ---------- Weekend games row ---------- */
+/* A sideways scroller; GamesSection drifts it and loops it. */
+.games-marquee {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.games-marquee::-webkit-scrollbar { display: none; }
+.games-marquee-track {
+  display: flex;
+  width: max-content;
+}
+/* Spacing as padding, not gap, so the three segments are exactly equal. */
+.games-marquee-item {
+  flex: none;
+  width: clamp(16rem, 34vw, 28rem);
+  padding: 0 0.875rem;
+  animation: games-bob 3.2s ease-in-out infinite;
+}
+@media (min-width: 768px) {
+  .games-marquee-item { padding: 0 1.25rem; }
+}
+@keyframes games-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .games-marquee-item { animation: none; }
+}
