@@ -1,43 +1,7 @@
-import { isValidElement } from 'react';
 import skillsCategories from '@/data/skills';
 import projects from '@/data/projects';
-import openSourceProjects from '@/data/opensource-projects';
 import experience from '@/data/experience';
 import education from '@/data/education';
-import articles from '@/data/articles';
-import youtubeContent from '@/data/youtube-content';
-import socialPlatforms from '@/data/social-platforms';
-import developerDetails from '@/data/developer-details';
-import buildYourOwnXProjects from '@/data/build-x-projects';
-import journey from '@/data/journey';
-import certifications from '@/data/certifications';
-
-export const prepareAIContext = (): string => {
-  const jsonContext = {
-    developerDetails,
-    skillsCategories,
-    projects,
-    openSourceProjects,
-    experience,
-    education,
-    articles,
-    youtubeContent,
-    socialPlatforms,
-    buildYourOwnXProjects,
-    journey,
-    certifications,
-  };
-
-  // Some data entries hold React elements (e.g. social platform icons). They
-  // carry no information for the AI, and in development React 19 attaches
-  // internal references to them that make JSON.stringify throw on circular
-  // structures, so skip them.
-  return JSON.stringify(
-    jsonContext,
-    (_key, value) => (isValidElement(value) ? undefined : value),
-    2,
-  );
-};
 
 export const getSkillsAnswer = (): string => {
   let answer = "Here is an overview of Ahmed's skills:<br/><br/>";

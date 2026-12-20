@@ -44,7 +44,7 @@ npm run preview
 
 Dev server runs on port `8080` (see the `dev` script in `package.json`).
 
-AI mode needs `NEXT_PUBLIC_GEMINI_API_KEY` in `.env`. It is inlined into the client bundle at **build** time, so it must also be set wherever the site is built.
+AI mode sends questions to the AI proxy , deployed at https://portfolio-ai-proxy-three.vercel.app, which holds the model key. To use another proxy, set `NEXT_PUBLIC_AI_PROXY_URL` in `.env`; it is inlined into the client bundle at **build** time, so set it wherever the site is built too. The proxy's `ALLOWED_ORIGINS` must include the site's origin.
 
 ---
 

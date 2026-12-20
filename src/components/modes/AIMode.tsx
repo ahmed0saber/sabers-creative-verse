@@ -11,25 +11,30 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send, Loader2, MessageCircle } from "lucide-react";
 import {
-  prepareAIContext,
   getSkillsAnswer,
   getProjectsAnswer,
   getExperienceAnswer,
   getEducationAnswer,
 } from "@/utils/aiDataProcessor";
-import { GoogleGenAI } from "@google/genai";
+import {
+  AIProxyError,
+  MAX_QUESTION_LENGTH,
+  streamChat,
+  type ProxyHistoryItem,
+} from "@/lib/ai-proxy";
 
-const initialMessage =
-  "Hi! I'm Ahmed's AI assistant, powered by Gemma 4. I can answer questions about Ahmed's skills, projects, experience, and more. Feel free to ask me anything!";
+// The model is chosen by the AI proxy (GROQ_MODEL); keep this in step with it.
+const MODEL_LABEL = "GPT-OSS 120B";
 
-const parseAiError = (error: any) => {
-  let resultError = error;
-  while (resultError?.error?.message) {
-    resultError = JSON.parse(resultError.error.message);
-  }
+const initialMessage = `Hi! I'm Ahmed's AI assistant, powered by ${MODEL_LABEL}. I can answer questions about Ahmed's skills, projects, experience, and more. Feel free to ask me anything!`;
 
-  return resultError;
-};
+const DEFAULT_COOLDOWN = 10;
+const MAX_COOLDOWN = 60;
+// Earlier messages sent along so visitors can ask follow-up questions.
+const HISTORY_MESSAGES = 6;
+
+const genericErrorMessage =
+  "Sorry, I encountered an error connecting to the AI model. You can try the predefined questions below.";
 
 const noopSubscribe = () => () => {};
 
@@ -38,7 +43,30 @@ interface ChatMessage {
   role: "user" | "assistant";
   content: string;
   timestamp: Date;
+  // Typed questions and the model's answers to them, which are sent as
+  // context for follow-ups. Quick-question answers and errors are left out.
+  inHistory?: boolean;
 }
+
+/** Seconds left on a countdown, ticking down to 0 once a second. */
+const useCountdown = () => {
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    if (seconds <= 0) return;
+    const timer = setTimeout(() => setSeconds((prev) => Math.max(prev - 1, 0)), 1000);
+    return () => clearTimeout(timer);
+  }, [seconds]);
+  return [seconds, setSeconds] as const;
+};
+
+const clampCooldown = (seconds: number) =>
+  Math.min(Math.max(Math.ceil(seconds), 1), MAX_COOLDOWN);
+
+const buildHistory = (messages: ChatMessage[]): ProxyHistoryItem[] =>
+  messages
+    .filter((message) => message.inHistory && message.content)
+    .slice(-HISTORY_MESSAGES)
+    .map(({ role, content }) => ({ role, content }));
 
 const AIMode = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -51,7 +79,12 @@ const AIMode = () => {
   ]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [cooldown, setCooldown] = useState(0);
+  // Short pause after every answer; blocks typed and quick questions.
+  const [cooldown, setCooldown] = useCountdown();
+  // The proxy's "retry after" wait when it is rate limiting. Only typed
+  // questions need the model, so the quick questions stay available.
+  const [retryWait, setRetryWait] = useCountdown();
+  const askingBlocked = isLoading || cooldown > 0 || retryWait > 0;
   // Timestamps depend on the visitor's clock and locale, so they are only
   // rendered in the browser (the page HTML is generated at build time).
   const mounted = useSyncExternalStore(
@@ -60,29 +93,13 @@ const AIMode = () => {
     () => false,
   );
   const scrollRef = useRef<HTMLDivElement>(null);
-  const aiRef = useRef<GoogleGenAI | null>(null);
-  const contextRef = useRef<string>("");
+  const abortRef = useRef<AbortController | null>(null);
   const cacheRef = useRef<Map<string, { answer: string; cantAnswer: boolean }>>(
     new Map(),
   );
 
-  useEffect(() => {
-    const aiContext = prepareAIContext();
-    contextRef.current = aiContext;
-
-    const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || "";
-    if (apiKey) {
-      aiRef.current = new GoogleGenAI({ apiKey });
-      // list available models
-      // aiRef.current.models.list().then((models) => {
-      //   console.log({ models });
-      // });
-    } else {
-      console.warn(
-        "NEXT_PUBLIC_GEMINI_API_KEY is not set. Please add it to your .env file.",
-      );
-    }
-  }, []);
+  // Leaving the page cancels an answer that is still streaming.
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -90,27 +107,14 @@ const AIMode = () => {
     }
   }, [messages]);
 
-  const startCooldown = useCallback(() => {
-    setCooldown(10);
-  }, []);
-
-  useEffect(() => {
-    if (cooldown <= 0) return;
-    const timer = setInterval(() => {
-      setCooldown((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [cooldown]);
+  const startCooldown = useCallback(
+    (seconds = DEFAULT_COOLDOWN) => setCooldown(clampCooldown(seconds)),
+    [setCooldown],
+  );
 
   const handleSendMessage = async () => {
     const trimmedInput = input.trim();
-    if (!trimmedInput || isLoading || cooldown > 0) return;
+    if (!trimmedInput || askingBlocked) return;
 
     const userMessageId = Date.now().toString();
     const assistantMessageId = (Date.now() + 1).toString();
@@ -128,9 +132,11 @@ const AIMode = () => {
       timestamp: new Date(),
     };
 
+    const history = buildHistory(messages);
     setMessages((prev) => [...prev, userMessage, initialAssistantMessage]);
     setInput("");
     setIsLoading(true);
+    let rateLimited = false;
 
     try {
       const cacheKey = trimmedInput.toLowerCase();
@@ -162,43 +168,24 @@ const AIMode = () => {
         setMessages((prev) =>
           prev.map((msg) =>
             msg.id === assistantMessageId
-              ? { ...msg, content: cached.answer }
-              : msg,
+              ? { ...msg, content: cached.answer, inHistory: !cached.cantAnswer }
+              : msg.id === userMessageId
+                ? { ...msg, inHistory: !cached.cantAnswer }
+                : msg,
           ),
         );
       } else {
-        if (!aiRef.current) throw new Error("GoogleGenAI is not initialized.");
-
-        const contents = [
-          {
-            role: "user",
-            parts: [
-              {
-                text: `System Instruction: You are Ahmed's AI assistant. Answer questions concisely based ONLY on this portfolio data, if you can't find the answer in the data, start your response with #123# then say that you can't answer this question and mention that you only answer questions about Ahmed's portfolio, and always answer in plain text without any markdown formatting:\n\n${contextRef.current}`,
-              },
-            ],
-          },
-          {
-            role: "user",
-            parts: [{ text: trimmedInput }],
-          },
-        ];
-
-        // const model = 'gemma-4-31b-it';
-        // gemma-4-31b-it is better but faces a lot of timeout errors
-        const model = "gemma-4-26b-a4b-it";
-        const responseStream = await aiRef.current.models.generateContentStream(
-          {
-            model,
-            contents: contents as any,
-          },
-        );
+        const controller = new AbortController();
+        abortRef.current = controller;
 
         let fullResponse = "";
-        for await (const chunk of responseStream) {
-          if (chunk.text) {
-            fullResponse += chunk.text;
-            const textToDisplay = fullResponse.replace("#123#", "").trim();
+        const { cantAnswer } = await streamChat({
+          message: trimmedInput,
+          history,
+          signal: controller.signal,
+          onDelta: (text) => {
+            fullResponse += text;
+            const textToDisplay = fullResponse.trimStart();
 
             const messageElement = document.getElementById(
               `msg-${assistantMessageId}`,
@@ -209,46 +196,45 @@ const AIMode = () => {
               if (messageContentElement) {
                 messageContentElement.textContent = textToDisplay;
               }
-              if (textToDisplay === chunk.text.trim() && textToDisplay !== "") {
+              if (textToDisplay !== "") {
                 messageElement.classList.remove("hidden");
               }
             }
-          }
-        }
+          },
+        });
 
-        const finalResponse = fullResponse.trim();
-        const cantAnswer = finalResponse.includes("#123#");
-        const cleanedResponse = finalResponse.replace(/#123#/g, "").trim();
-
-        cacheRef.current.set(cacheKey, { answer: cleanedResponse, cantAnswer });
+        const answer = fullResponse.trim();
+        cacheRef.current.set(cacheKey, { answer, cantAnswer });
 
         setMessages((prev) =>
           prev.map((msg) =>
             msg.id === assistantMessageId
-              ? { ...msg, content: cleanedResponse }
-              : msg,
+              ? { ...msg, content: answer, inHistory: !cantAnswer }
+              : msg.id === userMessageId
+                ? { ...msg, inHistory: !cantAnswer }
+                : msg,
           ),
         );
-
-        if (cantAnswer) {
-          const messageElement = document.getElementById(
-            `msg-${assistantMessageId}`,
-          );
-          if (messageElement) {
-            const messageContentElement =
-              messageElement.querySelector(".message-content");
-            if (messageContentElement) {
-              messageContentElement.textContent = cleanedResponse;
-            }
-          }
-        }
       }
     } catch (error) {
-      const errorObj = parseAiError(error);
-      console.error("Error generating response:", errorObj);
+      // The visitor left the page; there's nothing to show.
+      if (abortRef.current?.signal.aborted) return;
 
-      const errorMessage =
-        "Sorry, I encountered an error connecting to the AI model. You can try the predefined questions below.";
+      let errorMessage = genericErrorMessage;
+      if (
+        error instanceof AIProxyError &&
+        (error.code === "rate_limited" || error.code === "model_busy")
+      ) {
+        // Expected under load, so not logged as an error.
+        console.warn("AI proxy is rate limiting:", error.message);
+        rateLimited = true;
+        const wait = clampCooldown(error.retryAfter ?? DEFAULT_COOLDOWN);
+        setRetryWait(wait);
+        errorMessage = `I'm getting a lot of questions right now. Please try again in ${wait} seconds, or pick a quick question below.`;
+      } else {
+        console.error("Error generating response:", error);
+      }
+
       const messageElement = document.getElementById(
         `msg-${assistantMessageId}`,
       );
@@ -269,8 +255,9 @@ const AIMode = () => {
         ),
       );
     } finally {
+      abortRef.current = null;
       setIsLoading(false);
-      startCooldown();
+      if (!rateLimited) startCooldown();
     }
   };
 
@@ -467,16 +454,17 @@ const AIMode = () => {
                 }
               }}
               placeholder="Ask me about Ahmed's skills, projects, experience..."
-              disabled={isLoading || cooldown > 0}
+              maxLength={MAX_QUESTION_LENGTH}
+              disabled={askingBlocked}
               className="w-0 flex-1 px-3 py-2 bg-background border border-border rounded text-foreground placeholder-muted-foreground disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-primary"
             />
             <Button
               onClick={handleSendMessage}
-              disabled={isLoading || !input.trim() || cooldown > 0}
+              disabled={askingBlocked || !input.trim()}
               className="gap-2 min-w-14 sm:min-w-24"
             >
-              {cooldown > 0 ? (
-                <span>{cooldown}s</span>
+              {cooldown > 0 || retryWait > 0 ? (
+                <span>{Math.max(cooldown, retryWait)}s</span>
               ) : (
                 <>
                   <Send className="h-4 w-4" />
@@ -488,7 +476,7 @@ const AIMode = () => {
 
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <MessageCircle className="h-4 w-4" />
-            <span>Powered by Google Gen AI (Gemma 4)</span>
+            <span>Powered by Groq ({MODEL_LABEL})</span>
           </div>
         </div>
       </div>
