@@ -1,12 +1,16 @@
 export interface JourneyReference {
   label: string;
   url: string;
+  /** The milestone year this is proof of (matches `JourneyMilestone.year`). */
+  year?: string;
 }
 
 export interface JourneyMilestone {
   year: string;
   title: string;
   description: string;
+  /** Second in /audio/intro.mp3 where the narration reaches this milestone. */
+  audioStart?: number;
 }
 
 export interface JourneyData {
@@ -35,54 +39,63 @@ The journey continues, but I just wanted to share how it started!`,
   milestones: [
     {
       year: "Pre-2014",
+      audioStart: 0,
       title: "Early Beginnings",
       description:
         "Started building software locally, experimenting with game development using Scratch, GameMaker Studio, and Construct 2.",
     },
     {
       year: "2014",
+      audioStart: 9.7,
       title: "First Online Presence",
       description:
         "Created developer account on Kongregate at age 13, marking the start of a verifiable online journey.",
     },
     {
       year: "2017",
+      audioStart: 33.4,
       title: "First Public Release",
       description:
         "Published first online game on Kongregate, built with Construct 2 — the first public software release.",
     },
     {
       year: "2018",
+      audioStart: 44.8,
       title: "Transition to Code",
       description:
         "Moved from no-code/low-code game development to writing actual code, learning C++ and computer science fundamentals.",
     },
     {
       year: "2020",
+      audioStart: 59.75,
       title: "Open Source & Mobile",
       description:
         "Started sharing code on Pastebin, created GitHub account, and published a mobile app built with Sketchware on itch.io.",
     },
     {
       year: "2021",
+      audioStart: 73.95,
       title: "Web Development",
       description:
         "Built first full-stack web application — a Google Forms clone with PHP, MySQL, and vanilla JavaScript, deployed on Heroku.",
     },
     {
       year: "2022",
+      audioStart: 101.3,
       title: "Professional Career",
       description:
         "Began working as a full-time frontend developer while still a university student, turning passion into profession.",
     },
     {
       year: "2023",
+      audioStart: 113.3,
       title: "Graduation",
       description:
         "Graduated with a Bachelor's degree in Physics from Kafr El-Sheikh University.",
     },
     {
       year: "Present",
+      audioStart: 123.65,
       title: "The Journey Continues",
       description:
         "The journey continues, but I just wanted to share how it started!",
@@ -92,30 +105,37 @@ The journey continues, but I just wanted to share how it started!`,
     {
       label: "My Profile on Kongregate in 2014",
       url: "https://www.kongregate.com/en/accounts/asaber33",
+      year: "2014",
     },
     {
       label: "My Profile on Construct in 2020",
       url: "https://www.construct.net/en/users/729901/ahmed0saber",
+      year: "2020",
     },
     {
       label: "My Profile on Itch.io in 2020",
       url: "https://itch.io/profile/ahmed0saber0",
+      year: "2020",
     },
     {
       label: "My Profile on Pastebin in 2020",
       url: "https://pastebin.com/u/ahmed0saber",
+      year: "2020",
     },
     {
       label: "My Profile on SoloLearn in 2020",
       url: "https://www.sololearn.com/en/profile/16660838",
+      year: "2020",
     },
     {
       label: "My First Repository on GitHub in 2020",
       url: "https://github.com/ahmed0saber/ehrth",
+      year: "2020",
     },
     {
       label: "My First Full Stack Web App in 2021",
       url: "https://github.com/ahmed0saber/ask-bin",
+      year: "2021",
     },
   ],
 };

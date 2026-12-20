@@ -333,57 +333,37 @@
   animation: theme-toggle-spin 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Journey audio reader transcript */
-.journey-transcript {
-  scrollbar-width: thin;
-  scrollbar-color: hsl(var(--border)) transparent;
+/* ---------- Journey narrator (pixel avatar) ---------- */
+/* Two-frame sprite animations: frame A shows for the first half, frame B for the second. */
+@keyframes journey-frame-a {
+  0%, 49.9% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes journey-frame-b {
+  0%, 49.9% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+@keyframes journey-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
 }
 
-.journey-transcript::-webkit-scrollbar {
-  width: 5px;
+.journey-avatar .frame-b { opacity: 0; }
+/* Legs alternate while walking; the mouth moves while narrating. */
+.journey-avatar[data-walking] .legs .frame-a { animation: journey-frame-a 0.28s steps(1) infinite; }
+.journey-avatar[data-walking] .legs .frame-b { animation: journey-frame-b 0.28s steps(1) infinite; }
+.journey-avatar[data-talking] .mouth .frame-a { animation: journey-frame-a 0.32s steps(1) infinite; }
+.journey-avatar[data-talking] .mouth .frame-b { animation: journey-frame-b 0.32s steps(1) infinite; }
+.journey-avatar .sprite { animation: journey-bob 1.6s ease-in-out infinite; }
+.journey-avatar[data-walking] .sprite { animation-duration: 0.28s; }
+.journey-avatar[data-facing="left"] svg { transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-avatar .sprite,
+  .journey-avatar .frame-a,
+  .journey-avatar .frame-b { animation: none !important; }
 }
 
-.journey-transcript::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.journey-transcript::-webkit-scrollbar-thumb {
-  background: hsl(var(--border));
-  border-radius: 9999px;
-}
-
-.journey-cue {
-  display: inline;
-  transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.journey-cue:hover {
-  color: hsl(var(--foreground));
-  background-color: hsl(var(--primary) / 0.08);
-}
-
-.journey-cue-active {
-  color: hsl(var(--foreground));
-  background-color: hsl(var(--primary) / 0.25);
-  box-shadow: 0 0 0 4px hsl(var(--primary) / 0.15);
-  border-radius: 3px;
-  padding: 1px 3px;
-  margin: -1px -3px;
-  font-weight: 500;
-}
-
-/* Light mode journey reader overrides */
-.light .journey-cue-active {
-  background-color: hsl(233 58% 28% / 0.15);
-  box-shadow: 0 0 0 4px hsl(233 58% 28% / 0.1);
-  color: hsl(233 58% 20%);
-  font-weight: 500;
-}
-
-.light .journey-cue:hover {
-  color: hsl(233 58% 20%);
-  background-color: hsl(233 58% 28% / 0.06);
-}
 /* ---------- Carousel ---------- */
 .carousel-track {
   --carousel-fade: 2.5rem;
