@@ -2,6 +2,7 @@ import { BadgeCheck, ExternalLink } from 'lucide-react';
 import certifications, { type Certification } from '@/data/certifications';
 import { cn } from '@/lib/utils';
 import { Carousel } from '@/components/ui/carousel';
+import socialPlatforms from '@/data/social-platforms';
 
 /**
  * Certifications as a wall of credentials: each card is styled like a
@@ -20,6 +21,9 @@ const issuers: Record<string, { mark: string; color: string }> = {
   'EF SET': { mark: 'EF', color: '#E5397B' },
   'University of Alberta': { mark: 'UA', color: '#2E7D4F' },
 };
+
+const linkedIn = socialPlatforms.find((p) => p.name === 'LinkedIn')?.url ?? 'https://www.linkedin.com/in/ahmed0saber/';
+const certificationsOnLinkedIn = `${linkedIn.replace(/\/$/, '')}/details/certifications/`;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -116,7 +120,20 @@ const CertificationsSection = () => {
               <h2 id="certifications-heading" className="text-3xl md:text-5xl font-bold mb-6">
                 Certifications
               </h2>
-              <p className="text-xl text-muted-foreground max-w-2xl">My professional certifications and licenses</p>
+              <p className="text-xl text-muted-foreground max-w-2xl">
+                A selection of my certifications, not all of them. If you want to see more of what I&apos;ve been
+                learning, my{' '}
+                <a
+                  href={certificationsOnLinkedIn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                >
+                  LinkedIn
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>{' '}
+                lists more (though still not everything).
+              </p>
               <dl className="mt-6 inline-flex divide-x divide-border rounded-xl border border-border bg-card shadow-sm">
                 {stats.map((stat) => (
                   <div key={stat.label} className="flex flex-col-reverse px-4 py-2 sm:px-5">
