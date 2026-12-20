@@ -33,8 +33,6 @@ const stopAt = (i: number) => EDGE + (i * (100 - 2 * EDGE)) / LAST;
 // Path labels; "Pre-2014" is too wide for a stop.
 const shortYear = (year: string) => (year === "Pre-2014" ? "<2014" : year === "Present" ? "Now" : year);
 
-const proofsFor = (year: string) => journey.references.filter((ref) => ref.year === year);
-
 const formatTime = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
 
@@ -43,8 +41,9 @@ const SPEEDS = [1, 1.25, 1.5, 1.75, 2];
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// 44px touch targets on phones, 40px from `sm` up.
 const controlButton =
-  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground transition-smooth " +
+  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground transition-smooth sm:h-10 sm:w-10 " +
   "hover:border-primary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background " +
   "aria-disabled:pointer-events-none aria-disabled:opacity-30";
 
@@ -174,7 +173,6 @@ const JourneySection = () => {
             */}
             <div className="relative grid grid-cols-[minmax(0,1fr)] rounded-2xl border border-border bg-background/95 p-4 shadow-md sm:p-5">
               {milestones.map((m, i) => {
-                const proofs = proofsFor(m.year);
                 const speaking = narration.playing && i === active && narration.activeCue;
                 return (
                   <div
@@ -203,26 +201,6 @@ const JourneySection = () => {
                       <p aria-hidden="true" className="mt-2 text-lg font-medium leading-relaxed text-foreground">
                         “{narration.activeCue?.text}”
                       </p>
-                    )}
-                    {proofs.length > 0 && (
-                      <ul
-                        className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
-                        aria-label={`Proof from ${m.year}`}
-                      >
-                        {proofs.map((ref) => (
-                          <li key={ref.url}>
-                            <a
-                              href={ref.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-                            >
-                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                              {ref.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
                     )}
                   </div>
                 );
@@ -323,7 +301,7 @@ const JourneySection = () => {
               onClick={togglePlay}
               disabled={narration.cues.length === 0}
               className={cn(
-                "inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-smooth disabled:opacity-50",
+                "inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold sm:h-10 transition-smooth disabled:opacity-50",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 narration.playing
                   ? "border border-border bg-card text-foreground hover:border-primary/60"
@@ -349,7 +327,8 @@ const JourneySection = () => {
                 onChange={(e) => narration.seek(Number(e.target.value))}
                 aria-label="Narration position"
                 aria-valuetext={`${formatTime(narration.currentTime)} of ${formatTime(narration.duration)}`}
-                className="h-1.5 min-w-0 flex-1 cursor-pointer accent-primary"
+                // Tall box on phones so a thumb can grab it; the track still draws thin.
+                className="h-11 min-w-0 flex-1 cursor-pointer accent-primary sm:h-1.5"
               />
               <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
                 {formatTime(narration.currentTime)} / {formatTime(narration.duration)}
@@ -363,7 +342,7 @@ const JourneySection = () => {
                   type="button"
                   aria-label={`Narration speed: ${narration.rate}x`}
                   className={cn(
-                    "group order-2 inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-border bg-card pl-2.5 pr-2 font-mono text-xs font-semibold tabular-nums transition-smooth sm:order-none",
+                    "group order-2 inline-flex h-11 shrink-0 items-center gap-1 rounded-full border border-border bg-card pl-3 pr-2.5 font-mono text-sm sm:h-8 sm:pl-2.5 sm:pr-2 sm:text-xs font-semibold tabular-nums transition-smooth sm:order-none",
                     "hover:border-primary/60 hover:text-primary data-[state=open]:border-primary/60 data-[state=open]:text-primary",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   )}
@@ -390,7 +369,7 @@ const JourneySection = () => {
                     <DropdownMenuRadioItem
                       key={speed}
                       value={String(speed)}
-                      className="cursor-pointer rounded-lg py-1.5 pl-7 pr-3 font-mono text-xs tabular-nums focus:bg-primary/10 focus:text-foreground data-[state=checked]:font-semibold data-[state=checked]:text-primary"
+                      className="cursor-pointer rounded-lg py-2.5 pl-8 pr-4 font-mono text-sm sm:py-1.5 sm:pl-7 sm:pr-3 sm:text-xs tabular-nums focus:bg-primary/10 focus:text-foreground data-[state=checked]:font-semibold data-[state=checked]:text-primary"
                     >
                       {speed}x
                     </DropdownMenuRadioItem>
