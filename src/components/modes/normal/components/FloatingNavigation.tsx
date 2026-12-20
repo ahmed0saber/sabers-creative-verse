@@ -69,16 +69,11 @@ const FloatingNavigation = () => {
     { id: 'connect', icon: <MessageCircle className="h-5 w-5" />, label: 'Connect' },
   ];
 
-  // Set while the page is scrolling to a clicked tab's section. Chromium
-  // cancels a running smooth scroll when another element starts one, so the
-  // bar must not smooth-scroll (recenter) until the page has arrived; and the
-  // sections passed on the way shouldn't flash as active.
+  // Set while the page is scrolling to a clicked tab's section, so the
+  // sections passed on the way don't flash as active and the bar waits to
+  // recenter until the page has arrived.
   const navigatingRef = useRef<string | null>(null);
-  const settleTimerRef = useRef(0);
-  // Whether the page has moved since the click (the first scroll event of a
-  // smooth scroll can take a few frames to arrive).
-  const navScrolledRef = useRef(false);
-  const navStartedAtRef = useRef(0);
+  const scrollFrameRef = useRef(0);
 
   const centerTab = (sectionId: string) => {
     if (!window.matchMedia('(max-width: 639px)').matches) return;
@@ -109,60 +104,28 @@ const FloatingNavigation = () => {
     return null;
   };
 
-  // The page has stopped scrolling after a tab click: hand control back to
-  // scroll tracking and slide the bar to the tab.
-  const finishNavigation = () => {
-    const target = navigatingRef.current;
-    if (!target) return;
-    window.clearTimeout(settleTimerRef.current);
-    // The smooth scroll hasn't started yet (slow device) but there's still
-    // ground to cover: keep waiting, up to a few seconds.
-    const root = document.documentElement;
-    const padding = scrollPadding();
-    const top = document.getElementById(target)?.getBoundingClientRect().top ?? padding;
-    const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
-    if (!navScrolledRef.current && Math.abs(top - padding) > 2 && !atBottom &&
-        performance.now() - navStartedAtRef.current < 3000) {
-      armSettleTimer();
-      return;
-    }
+  // The user scrolled during a tab's scroll (wheel, touch, keys, scrollbar):
+  // let go and go by where the page is.
+  const cancelNavigation = () => {
+    if (!navigatingRef.current) return;
+    cancelAnimationFrame(scrollFrameRef.current);
     navigatingRef.current = null;
-    // Arrived at the clicked section (or as close as the page's end allows):
-    // it stays active. Otherwise the scroll was interrupted, so go by where
-    // the page actually stopped.
-    const arrived =
-      Math.abs(top - padding) <= ARRIVAL_TOLERANCE || (atBottom && top < window.innerHeight);
-    if (arrived) {
-      setActiveSection(target);
-      centerTab(target);
-    } else {
-      centerTab(updateActiveFromScroll() ?? target);
-    }
-  };
-
-  // Quiet period after the last scroll event that counts as "arrived" (a
-  // fallback for browsers without `scrollend`); before the page has moved at
-  // all, wait longer, which also covers a click that needs no scrolling.
-  const armSettleTimer = () => {
-    window.clearTimeout(settleTimerRef.current);
-    settleTimerRef.current = window.setTimeout(
-      finishNavigation,
-      navScrolledRef.current ? 200 : 1000
-    );
+    const current = updateActiveFromScroll();
+    if (current) centerTab(current);
   };
 
   useEffect(() => {
     const handleScroll = () => {
-      if (navigatingRef.current) {
-        navScrolledRef.current = true;
-        armSettleTimer();
-        return;
-      }
-      updateActiveFromScroll();
+      if (!navigatingRef.current) updateActiveFromScroll();
     };
-
-    const handleScrollEnd = () => {
-      if (navigatingRef.current && navScrolledRef.current) finishNavigation();
+    const handleKey = (e: KeyboardEvent) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+        cancelNavigation();
+      }
+    };
+    // A press on the page itself (not inside it) is a grab of the scrollbar.
+    const handlePointerDown = (e: PointerEvent) => {
+      if (e.target === document.documentElement) cancelNavigation();
     };
 
     // The page may open already scrolled (a reload restores the position, or
@@ -172,11 +135,17 @@ const FloatingNavigation = () => {
       if (!navigatingRef.current) updateActiveFromScroll();
     });
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('scrollend', handleScrollEnd);
+    window.addEventListener('wheel', cancelNavigation, { passive: true });
+    window.addEventListener('touchstart', cancelNavigation, { passive: true });
+    window.addEventListener('keydown', handleKey);
+    window.addEventListener('pointerdown', handlePointerDown);
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('scrollend', handleScrollEnd);
-      window.clearTimeout(settleTimerRef.current);
+      window.removeEventListener('wheel', cancelNavigation);
+      window.removeEventListener('touchstart', cancelNavigation);
+      window.removeEventListener('keydown', handleKey);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      cancelAnimationFrame(scrollFrameRef.current);
       cancelAnimationFrame(initialFrame);
     };
   }, []);
@@ -186,15 +155,48 @@ const FloatingNavigation = () => {
     centerTab(activeSection);
   }, [activeSection]);
 
+  // Scrolls the page itself rather than with the browser's smooth scroll:
+  // that one fixes its destination when it starts (so a page that grows on
+  // the way makes it stop short) and some browsers drop it part-way when
+  // anything else scrolls. Here the section is re-measured every frame, and
+  // only the user can interrupt.
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (!element) return;
+    cancelAnimationFrame(scrollFrameRef.current);
     navigatingRef.current = sectionId;
-    navScrolledRef.current = false;
-    navStartedAtRef.current = performance.now();
     setActiveSection(sectionId);
-    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    armSettleTimer();
+
+    const destination = () => {
+      const root = document.documentElement;
+      const top = element.getBoundingClientRect().top + window.scrollY - scrollPadding();
+      return Math.max(0, Math.min(top, root.scrollHeight - window.innerHeight));
+    };
+    const arrive = () => {
+      navigatingRef.current = null;
+      centerTab(sectionId);
+    };
+
+    const startY = window.scrollY;
+    const distance = Math.abs(destination() - startY);
+    if (distance < 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo({ top: destination(), behavior: 'instant' });
+      arrive();
+      return;
+    }
+    // Longer jumps take a little longer, but never drag on.
+    const duration = Math.min(1100, 450 + distance * 0.06);
+    let startedAt: number | null = null;
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now: number) => {
+      startedAt ??= now;
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const y = startY + (destination() - startY) * ease(progress);
+      window.scrollTo({ top: y, behavior: 'instant' });
+      if (progress < 1) scrollFrameRef.current = requestAnimationFrame(step);
+      else arrive();
+    };
+    scrollFrameRef.current = requestAnimationFrame(step);
   };
 
   return (
