@@ -60,6 +60,8 @@ interface CarouselProps {
   slideClassName?: string;
   /** Title block shown above the track; the controls sit on its right. */
   header?: ReactNode;
+  /** Extra controls after the arrows (e.g. a "View all" button). Always shown, even when every card fits. */
+  headerActions?: ReactNode;
 }
 
 // Matches the track's px-1 padding.
@@ -112,6 +114,7 @@ export function Carousel({
   className,
   slideClassName,
   header,
+  headerActions,
 }: CarouselProps) {
   const slides = Children.toArray(children);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -396,41 +399,50 @@ export function Carousel({
     >
       <div className="mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         {header && <div className="min-w-0 max-w-3xl">{header}</div>}
-        {/* Controls: a "2 / 5" counter, then the two arrows side by side, on the right of the title. */}
         <div
           className={cn(
-            "ml-auto flex min-h-11 items-center gap-3",
-            // Unmeasured yet: keep the space to avoid a layout shift.
-            stops.length === 0 && "invisible",
-            // Everything fits: no controls needed.
-            stops.length === 1 && "hidden",
+            "ml-auto flex flex-wrap items-center justify-end gap-3",
+            // Nothing to show: drop the wrapper so it adds no gap.
+            stops.length === 1 && !headerActions && "hidden",
           )}
         >
-          {/* Position counter, e.g. "2 / 5". Screen readers get the live status below instead. */}
-          <p aria-hidden="true" className="min-w-[3.5rem] text-right text-sm font-medium tabular-nums text-muted-foreground">
-            <span className="text-foreground">{active + 1}</span> / {pages.length}
-          </p>
+          {/* Controls: a "2 / 5" counter, then the two arrows side by side, on the right of the title. */}
+          <div
+            className={cn(
+              "flex min-h-11 items-center gap-3",
+              // Unmeasured yet: keep the space to avoid a layout shift.
+              stops.length === 0 && "invisible",
+              // Everything fits: no controls needed.
+              stops.length === 1 && "hidden",
+            )}
+          >
+            {/* Position counter, e.g. "2 / 5". Screen readers get the live status below instead. */}
+            <p aria-hidden="true" className="min-w-[3.5rem] text-right text-sm font-medium tabular-nums text-muted-foreground">
+              <span className="text-foreground">{active + 1}</span> / {pages.length}
+            </p>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={prev}
-              aria-disabled={!canPrev}
-              aria-label={`Previous: ${label}`}
-              className={arrowClass}
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-disabled={!canNext}
-              aria-label={`Next: ${label}`}
-              className={arrowClass}
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prev}
+                aria-disabled={!canPrev}
+                aria-label={`Previous: ${label}`}
+                className={arrowClass}
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-disabled={!canNext}
+                aria-label={`Next: ${label}`}
+                className={arrowClass}
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
+          {headerActions}
         </div>
       </div>
 
