@@ -76,6 +76,8 @@ export function GalleryDialog({
   return (
     <CardDetailsDialog
       title={title(current)}
+      // One line, so stepping between items never changes the header's height.
+      titleClassName="truncate"
       description={description?.(current)}
       trigger={null}
       open={open}

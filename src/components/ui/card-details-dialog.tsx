@@ -36,6 +36,8 @@ interface CardDetailsDialogProps {
   onOpenChange?: (open: boolean) => void;
   /** Called when focus would return to the trigger; call `preventDefault()` to move it elsewhere. */
   onCloseAutoFocus?: (event: Event) => void;
+  /** Classes for the heading, e.g. `truncate` to keep it on one line. */
+  titleClassName?: string;
   /** Extra controls in the header, before the close button (e.g. Prev/Next). */
   headerActions?: ReactNode;
   /** Key handler for the whole dialog (e.g. arrow keys to step through items). */
@@ -56,6 +58,7 @@ export function CardDetailsDialog({
   open,
   onOpenChange,
   onCloseAutoFocus,
+  titleClassName,
   headerActions,
   onKeyDown,
 }: CardDetailsDialogProps) {
@@ -96,7 +99,7 @@ export function CardDetailsDialog({
         >
           <div className="flex items-start gap-4 border-b border-border px-4 py-3 sm:px-6 sm:py-4">
             <div className="min-w-0 flex-1 self-center">
-              <DialogTitle className="text-lg sm:text-xl font-semibold leading-snug">{title}</DialogTitle>
+              <DialogTitle className={cn("text-lg sm:text-xl font-semibold leading-snug", titleClassName)}>{title}</DialogTitle>
               {description && (
                 <DialogDescription className="mt-1 text-sm text-muted-foreground">{description}</DialogDescription>
               )}
