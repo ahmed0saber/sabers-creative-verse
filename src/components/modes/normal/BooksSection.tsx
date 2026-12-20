@@ -36,10 +36,6 @@ const StarRating = ({ rating }: { rating: number }) => (
   </div>
 );
 
-// Opaque, so neighbouring shelf pieces can overlap without a darker seam.
-const shelfBackground =
-  "linear-gradient(to bottom, color-mix(in srgb, hsl(var(--muted-foreground)) 28%, hsl(var(--background))), color-mix(in srgb, hsl(var(--muted-foreground)) 42%, hsl(var(--background))))";
-
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -146,10 +142,9 @@ const BookCover = ({ book }: { book: Book }) => {
 };
 
 /**
- * "Books I Enjoyed" as one sliding bookshelf: covers only, on a shelf that
- * scrolls with them (drag, swipe, wheel or the arrows). A cover opens a
- * full-screen view with the details, where Prev/Next (or the arrow keys)
- * browse the whole shelf. Titles, authors and descriptions also stay in the
+ * "Books I Enjoyed" as one sliding row of covers (drag, swipe, wheel or the
+ * arrows). A cover opens a full-screen view with the details, where
+ * Prev/Next (or the arrow keys) browse all the books. Titles, authors and descriptions also stay in the
  * page as visually hidden text, for screen readers and search engines.
  */
 const BooksSection = () => {
@@ -176,7 +171,7 @@ const BooksSection = () => {
           }
         >
           {books.map((book, index) => (
-            <div key={book.title} className="relative pt-10 pb-5">
+            <div key={book.title} className="relative pt-10 pb-4">
               <button
                 ref={(el) => {
                   coverRefs.current[index] = el;
@@ -202,16 +197,6 @@ const BooksSection = () => {
                 </span>
               </button>
               <p className="sr-only">{book.description}</p>
-
-              {/*
-                This book's piece of the shelf. It reaches half the slider's
-                gap on each side, so the pieces join into one board.
-              */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-2.5 bottom-2 h-3 shadow-[0_8px_14px_-6px_rgba(0,0,0,0.35)] sm:-inset-x-3.5"
-                style={{ background: shelfBackground }}
-              />
             </div>
           ))}
         </Carousel>
@@ -251,7 +236,7 @@ const BooksSection = () => {
                   <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{book.description}</p>
                   <p className="mt-8 hidden text-sm text-muted-foreground md:block">
                     Use <kbd className="rounded border border-border px-1.5 py-0.5 font-mono text-xs">←</kbd>{" "}
-                    <kbd className="rounded border border-border px-1.5 py-0.5 font-mono text-xs">→</kbd> to browse the shelf.
+                    <kbd className="rounded border border-border px-1.5 py-0.5 font-mono text-xs">→</kbd> to browse the books.
                   </p>
                 </div>
               </div>
