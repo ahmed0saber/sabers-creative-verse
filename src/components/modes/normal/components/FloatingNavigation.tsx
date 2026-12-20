@@ -17,6 +17,8 @@ import {
   BookOpen,
   HelpCircle
 } from 'lucide-react';
+import { useDragScroll } from '@/hooks/use-drag-scroll';
+import { cn } from '@/lib/utils';
 
 interface NavItem {
   id: string;
@@ -28,7 +30,18 @@ const FloatingNavigation = () => {
   const [activeSection, setActiveSection] = useState('hero');
   const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const containerRef = useRef<HTMLDivElement>(null);
+  // Below `sm` the bar is narrower than its tabs, so it slides: touch scrolls
+  // natively and the mouse drags it freely (with momentum, no snapping).
+  const [isMobile, setIsMobile] = useState(false);
+  const drag = useDragScroll(containerRef, isMobile);
 
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
   const navItems: NavItem[] = [
     { id: 'hero', icon: <User className="h-5 w-5" />, label: 'About' },
@@ -47,57 +60,125 @@ const FloatingNavigation = () => {
     { id: 'connect', icon: <MessageCircle className="h-5 w-5" />, label: 'Connect' },
   ];
 
+  // Set while the page is scrolling to a clicked tab's section. Chromium
+  // cancels a running smooth scroll when another element starts one, so the
+  // bar must not smooth-scroll (recenter) until the page has arrived; and the
+  // sections passed on the way shouldn't flash as active.
+  const navigatingRef = useRef<string | null>(null);
+  const settleTimerRef = useRef(0);
+  // Whether the page has moved since the click (the first scroll event of a
+  // smooth scroll can take a few frames to arrive).
+  const navScrolledRef = useRef(false);
+  const navStartedAtRef = useRef(0);
+
+  const centerTab = (sectionId: string) => {
+    if (!window.matchMedia('(max-width: 639px)').matches) return;
+    const activeEl = itemRefs.current[sectionId];
+    const container = containerRef.current;
+    // Don't yank the bar away mid-drag; it recenters on the next change.
+    if (!activeEl || !container || drag.draggingRef.current) return;
+    drag.stop();
+    container.scrollTo({
+      left: activeEl.offsetLeft - container.offsetWidth / 2 + activeEl.offsetWidth / 2,
+      behavior: 'smooth'
+    });
+  };
+
+  const updateActiveFromScroll = () => {
+    const scrollPos = window.scrollY + 100;
+    for (let i = navItems.length - 1; i >= 0; i--) {
+      const section = document.getElementById(navItems[i].id);
+      if (section && section.offsetTop <= scrollPos) {
+        setActiveSection(navItems[i].id);
+        return navItems[i].id;
+      }
+    }
+    return null;
+  };
+
+  // The page has stopped scrolling after a tab click: hand control back to
+  // scroll tracking and slide the bar to the tab.
+  const finishNavigation = () => {
+    const target = navigatingRef.current;
+    if (!target) return;
+    window.clearTimeout(settleTimerRef.current);
+    // The smooth scroll hasn't started yet (slow device) but there's still
+    // ground to cover: keep waiting, up to a few seconds.
+    // Sections stop below the fixed navbar (`scroll-padding-top` on <html>).
+    const root = document.documentElement;
+    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const top = document.getElementById(target)?.getBoundingClientRect().top ?? padding;
+    const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+    if (!navScrolledRef.current && Math.abs(top - padding) > 2 && !atBottom &&
+        performance.now() - navStartedAtRef.current < 3000) {
+      armSettleTimer();
+      return;
+    }
+    navigatingRef.current = null;
+    centerTab(updateActiveFromScroll() ?? target ?? 'hero');
+  };
+
+  // Quiet period after the last scroll event that counts as "arrived" (a
+  // fallback for browsers without `scrollend`); before the page has moved at
+  // all, wait longer, which also covers a click that needs no scrolling.
+  const armSettleTimer = () => {
+    window.clearTimeout(settleTimerRef.current);
+    settleTimerRef.current = window.setTimeout(
+      finishNavigation,
+      navScrolledRef.current ? 200 : 1000
+    );
+  };
+
   useEffect(() => {
     const handleScroll = () => {
-      const sections = navItems.map(item => document.getElementById(item.id));
-      const scrollPos = window.scrollY + 100;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section && section.offsetTop <= scrollPos) {
-          setActiveSection(navItems[i].id);
-          break;
-        }
+      if (navigatingRef.current) {
+        navScrolledRef.current = true;
+        armSettleTimer();
+        return;
       }
+      updateActiveFromScroll();
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const handleScrollEnd = () => {
+      if (navigatingRef.current && navScrolledRef.current) finishNavigation();
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scrollend', handleScrollEnd);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scrollend', handleScrollEnd);
+      window.clearTimeout(settleTimerRef.current);
+    };
   }, []);
 
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 640px)');
-    if (query.matches) {
-      return;
-    }
-
-    const activeEl = itemRefs.current[activeSection];
-    const container = containerRef.current;
-
-    if (activeEl && container) {
-      const offsetLeft = activeEl.offsetLeft;
-      const scrollAmount = offsetLeft - container.offsetWidth / 2 + activeEl.offsetWidth / 2;
-
-      container.scrollTo({
-        left: scrollAmount,
-        behavior: 'smooth'
-      });
-    }
+    if (navigatingRef.current) return;
+    centerTab(activeSection);
   }, [activeSection]);
-
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (!element) return;
+    navigatingRef.current = sectionId;
+    navScrolledRef.current = false;
+    navStartedAtRef.current = performance.now();
+    setActiveSection(sectionId);
+    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    armSettleTimer();
   };
 
   return (
     <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 w-68 sm:w-auto">
       <div
         ref={containerRef}
-        className="flex items-center space-x-2 scrollbar-hide bg-card/90 backdrop-blur-md border border-border rounded-full px-3 py-2 card-elevated overflow-x-hidden sm:overflow-x-visible transition-smooth"
+        {...drag.handlers}
+        className={cn(
+          'flex items-center space-x-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-card/90 backdrop-blur-md border border-border rounded-full px-3 py-2 card-elevated overflow-x-auto overscroll-x-contain sm:overflow-x-visible transition-smooth',
+          // Draggable: the whole bar, tabs included, shows the grab cursor.
+          isMobile && '[@media(pointer:fine)]:cursor-grab [&>button]:cursor-[inherit]',
+          drag.dragging && 'cursor-grabbing select-none [&_*]:pointer-events-none'
+        )}
       >
         {navItems.map((item) => (
           <button
