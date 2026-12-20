@@ -1,10 +1,48 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Linkedin, X } from "lucide-react";
 
+const STORAGE_KEY = "linkedin-banner-dismissed";
+
+const listeners = new Set<() => void>();
+let hiddenWithoutStorage = false;
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
+
+const readDismissed = () => {
+  try {
+    return sessionStorage.getItem(STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+};
+
+// Render nothing on the server; the client decides once it can read
+// sessionStorage, so a dismissed banner never flashes after a refresh.
+const readDismissedOnServer = () => true;
+
+const dismiss = () => {
+  try {
+    sessionStorage.setItem(STORAGE_KEY, "true");
+  } catch {
+    // Storage unavailable (e.g. privacy mode): hide for this page view only.
+    hiddenWithoutStorage = true;
+  }
+  listeners.forEach((listener) => listener());
+};
+
 const LinkedInBanner = () => {
-  const [dismissed, setDismissed] = useState(false);
+  const dismissed = useSyncExternalStore(
+    subscribe,
+    () => hiddenWithoutStorage || readDismissed(),
+    readDismissedOnServer,
+  );
 
   if (dismissed) return null;
 
@@ -26,7 +64,7 @@ const LinkedInBanner = () => {
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          setDismissed(true);
+          dismiss();
         }}
         aria-label="Dismiss banner"
       >

@@ -14,7 +14,6 @@
     "generate-llms": "tsx scripts/generate-llms.ts"
   },
   "dependencies": {
-    "@google/genai": "^1.43.0",
     "@radix-ui/react-dialog": "^1.1.2",
     "@radix-ui/react-dropdown-menu": "^2.1.1",
     "@radix-ui/react-scroll-area": "^1.1.0",

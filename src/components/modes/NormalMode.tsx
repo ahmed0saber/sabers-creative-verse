@@ -9,6 +9,7 @@ import ExperienceSection from "./normal/ExperienceSection";
 import EducationSection from "./normal/EducationSection";
 import CertificationsSection from "./normal/CertificationsSection";
 import ProjectsSection from "./normal/ProjectsSection";
+import GamesSection from "./normal/GamesSection";
 import YouTubeSection from "./normal/YouTubeSection";
 import ArticlesSection from "./normal/ArticlesSection";
 import ConnectSection from "./normal/ConnectSection";
@@ -30,6 +31,7 @@ const NormalMode = () => {
         <EducationSection />
         <CertificationsSection />
         <ProjectsSection />
+        <GamesSection />
         <OpenSourceSection />
         <BuildYourOwnXSection />
         <BooksSection />
