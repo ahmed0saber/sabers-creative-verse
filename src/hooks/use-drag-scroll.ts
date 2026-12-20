@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent, type RefObject } from "react";
 
 /**
  * Free-mode mouse dragging for a horizontally scrolling element: the content
@@ -32,7 +32,20 @@ interface DragState {
   velocity: number;
 }
 
-export function useDragScroll<T extends HTMLElement>(ref: RefObject<T | null>, enabled = true) {
+interface DragScrollOptions {
+  /** The user takes over (mouse press, wheel or touch): cancel any programmatic scroll. */
+  onTakeControl?: () => void;
+  /** A drag has ended (after the element moved). */
+  onDragEnd?: () => void;
+  /** Ref to keep in sync with "a drag is in progress"; the hook makes its own if left out. */
+  draggingRef?: RefObject<boolean>;
+}
+
+export function useDragScroll<T extends HTMLElement>(
+  ref: RefObject<T | null>,
+  enabled = true,
+  { onTakeControl, onDragEnd, draggingRef: externalDraggingRef }: DragScrollOptions = {},
+) {
   const dragRef = useRef<DragState | null>(null);
   const momentumRef = useRef(0);
   const suppressClickRef = useRef(false);
@@ -40,14 +53,24 @@ export function useDragScroll<T extends HTMLElement>(ref: RefObject<T | null>, e
 
   useEffect(() => () => cancelAnimationFrame(momentumRef.current), []);
 
+  // True while a drag is in progress (the pointer has moved past the
+  // threshold). A ref, so callbacks can read it without re-subscribing.
+  const ownDraggingRef = useRef(false);
+  const draggingRef = externalDraggingRef ?? ownDraggingRef;
+
   /** Stop any momentum, e.g. before scrolling the element programmatically. */
-  const stop = () => cancelAnimationFrame(momentumRef.current);
+  const stop = useCallback(() => cancelAnimationFrame(momentumRef.current), []);
+
+  const takeControl = () => {
+    stop();
+    onTakeControl?.();
+  };
 
   const onPointerDown = (event: PointerEvent<T>) => {
     if (!enabled || event.pointerType !== "mouse" || event.button !== 0) return;
     const el = ref.current;
     if (!el) return;
-    stop();
+    takeControl();
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -67,6 +90,7 @@ export function useDragScroll<T extends HTMLElement>(ref: RefObject<T | null>, e
     if (!drag.moved) {
       if (Math.abs(dx) < DRAG_THRESHOLD) return;
       drag.moved = true;
+      draggingRef.current = true;
       el.setPointerCapture(drag.pointerId);
       setDragging(true);
     }
@@ -85,9 +109,11 @@ export function useDragScroll<T extends HTMLElement>(ref: RefObject<T | null>, e
     if (!drag || !el || event.pointerId !== drag.pointerId) return;
     dragRef.current = null;
     if (!drag.moved) return;
+    draggingRef.current = false;
 
     if (el.hasPointerCapture(drag.pointerId)) el.releasePointerCapture(drag.pointerId);
     setDragging(false);
+    onDragEnd?.();
     // The drag ends with a click on whatever is under the pointer; swallow it.
     suppressClickRef.current = true;
     window.setTimeout(() => (suppressClickRef.current = false), 0);
@@ -121,14 +147,15 @@ export function useDragScroll<T extends HTMLElement>(ref: RefObject<T | null>, e
   return {
     dragging,
     stop,
+    draggingRef,
     handlers: {
       onPointerDown,
       onPointerMove,
       onPointerUp: endDrag,
       onPointerCancel: endDrag,
       onClickCapture,
-      onWheel: stop,
-      onTouchStart: stop,
+      onWheel: takeControl,
+      onTouchStart: takeControl,
       onDragStart: (event: MouseEvent<T>) => event.preventDefault(),
     },
   };
