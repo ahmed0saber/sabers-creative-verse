@@ -47,6 +47,7 @@ export function useNarration(
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [rate, setRateState] = useState(1);
 
   useEffect(() => {
     let cancelled = false;
@@ -98,6 +99,17 @@ export function useNarration(
     setCurrentTime(0);
   }, []);
 
+  /** Playback speed, e.g. 1.5 for 1.5×. */
+  const setRate = useCallback((next: number) => {
+    const audio = audioRef.current;
+    if (audio) {
+      // Both, since loading a new source resets playbackRate to the default.
+      audio.defaultPlaybackRate = next;
+      audio.playbackRate = next;
+    }
+    setRateState(next);
+  }, []);
+
   const seek = useCallback((time: number) => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -112,8 +124,12 @@ export function useNarration(
     preload: "metadata" as const,
     onTimeUpdate: () => setCurrentTime(audioRef.current?.currentTime ?? 0),
     onLoadedMetadata: () => {
-      const d = audioRef.current?.duration;
-      if (d && isFinite(d)) setDuration(d);
+      const audio = audioRef.current;
+      if (!audio) return;
+      if (isFinite(audio.duration)) setDuration(audio.duration);
+      // Keep the chosen speed when the blob source replaces the initial URL.
+      audio.defaultPlaybackRate = rate;
+      audio.playbackRate = rate;
     },
     onEnded: () => {
       setPlaying(false);
@@ -122,7 +138,7 @@ export function useNarration(
     },
   };
 
-  return { audioProps, cues, activeCue, playing, currentTime, duration, play, pause, stop, seek };
+  return { audioProps, cues, activeCue, playing, currentTime, duration, rate, setRate, play, pause, stop, seek };
 }
 
 export default useNarration;

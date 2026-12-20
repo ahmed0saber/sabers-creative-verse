@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Square, Star } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink, Gauge, Pause, Play, Square, Star } from "lucide-react";
 import journey from "@/data/journey";
 import { cn } from "@/lib/utils";
 import { useNarration } from "@/hooks/use-narration";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import PixelAvatar from "./components/PixelAvatar";
 
 /**
@@ -31,6 +38,8 @@ const proofsFor = (year: string) => journey.references.filter((ref) => ref.year 
 const formatTime = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${Math.floor(seconds % 60).toString().padStart(2, "0")}`;
 
+const SPEEDS = [1, 1.25, 1.5, 1.75, 2];
+
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -41,9 +50,14 @@ const controlButton =
 
 const JourneySection = () => {
   const [selected, setSelected] = useState(0);
+  // The narration played to the end (cleared once a stop is picked).
+  const [finished, setFinished] = useState(false);
   const narration = useNarration("/audio/intro.mp3", "/audio/intro.vvt", {
-    // The story ends at "Now": leave the narrator there.
-    onEnded: () => setSelected(LAST),
+    // The story ends at "Now": leave the narrator there, and replay from the start.
+    onEnded: () => {
+      setSelected(LAST);
+      setFinished(true);
+    },
   });
   const narrating = narration.playing || narration.currentTime > 0;
 
@@ -101,6 +115,7 @@ const JourneySection = () => {
   const goTo = (index: number, focus = false) => {
     const i = Math.min(Math.max(index, 0), LAST);
     setSelected(i);
+    setFinished(false);
     // While narrating, jump the audio to that part of the story.
     if (narrating) narration.seek(milestones[i].audioStart ?? 0);
     if (focus) document.getElementById(`journey-stop-${i}`)?.focus();
@@ -119,8 +134,10 @@ const JourneySection = () => {
       narration.pause();
       return;
     }
-    // Starting fresh from a picked stop: begin the narration there.
-    if (!narrating) narration.seek(milestones[selected].audioStart ?? 0);
+    // Starting fresh: replay from the beginning after the story ended,
+    // otherwise begin at the picked stop.
+    if (!narrating) narration.seek(finished ? 0 : (milestones[selected].audioStart ?? 0));
+    setFinished(false);
     narration.play();
   };
 
@@ -314,7 +331,7 @@ const JourneySection = () => {
               )}
             >
               {narration.playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4 fill-current" aria-hidden="true" />}
-              {narration.playing ? "Pause" : narrating ? "Resume" : "Listen to the story"}
+              {narration.playing ? "Pause" : narrating ? "Resume" : finished ? "Listen again" : "Listen to the story"}
             </button>
             {narrating && (
               <button type="button" onClick={stopNarration} aria-label="Stop the narration" className={controlButton}>
@@ -322,7 +339,7 @@ const JourneySection = () => {
               </button>
             )}
 
-            <div className="order-last flex w-full min-w-0 items-center gap-3 sm:order-none sm:w-auto sm:flex-1">
+            <div className="order-last flex min-w-0 flex-1 basis-48 items-center gap-3 sm:order-none sm:basis-auto">
               <input
                 type="range"
                 min={0}
@@ -339,7 +356,51 @@ const JourneySection = () => {
               </span>
             </div>
 
-            <div className="ml-auto flex items-center gap-2">
+            {/* Narration speed */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={`Narration speed: ${narration.rate}x`}
+                  className={cn(
+                    "group order-2 inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-border bg-card pl-2.5 pr-2 font-mono text-xs font-semibold tabular-nums transition-smooth sm:order-none",
+                    "hover:border-primary/60 hover:text-primary data-[state=open]:border-primary/60 data-[state=open]:text-primary",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  )}
+                >
+                  <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
+                  {narration.rate}x
+                  <ChevronDown
+                    className="h-3.5 w-3.5 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180"
+                    aria-hidden="true"
+                  />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                side="top"
+                align="center"
+                sideOffset={8}
+                className="min-w-[5.5rem] rounded-xl border-border bg-card p-1 shadow-lg"
+              >
+                <DropdownMenuRadioGroup
+                  value={String(narration.rate)}
+                  onValueChange={(value) => narration.setRate(Number(value))}
+                >
+                  {SPEEDS.map((speed) => (
+                    <DropdownMenuRadioItem
+                      key={speed}
+                      value={String(speed)}
+                      className="cursor-pointer rounded-lg py-1.5 pl-7 pr-3 font-mono text-xs tabular-nums focus:bg-primary/10 focus:text-foreground data-[state=checked]:font-semibold data-[state=checked]:text-primary"
+                    >
+                      {speed}x
+                    </DropdownMenuRadioItem>
+                  ))}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* On phones: right after the play button, before the speed and the slider. */}
+            <div className="order-1 ml-auto flex items-center gap-2 sm:order-none">
               <button
                 type="button"
                 onClick={() => goTo(active - 1)}
