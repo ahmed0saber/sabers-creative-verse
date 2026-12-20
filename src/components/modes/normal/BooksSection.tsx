@@ -1,8 +1,10 @@
 "use client";
 
-import { useRef, useState, type SyntheticEvent } from "react";
+import { useRef, useState, type PointerEvent, type SyntheticEvent } from "react";
 import { Star } from "lucide-react";
-import { books } from "@/data/books";
+import { books, type Book } from "@/data/books";
+import { Carousel } from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 import { GalleryDialog } from "@/components/ui/gallery-dialog";
 
 const FALLBACK_COVER =
@@ -34,11 +36,121 @@ const StarRating = ({ rating }: { rating: number }) => (
   </div>
 );
 
+// Opaque, so neighbouring shelf pieces can overlap without a darker seam.
+const shelfBackground =
+  "linear-gradient(to bottom, color-mix(in srgb, hsl(var(--muted-foreground)) 28%, hsl(var(--background))), color-mix(in srgb, hsl(var(--muted-foreground)) 42%, hsl(var(--background))))";
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Strongest tilt (degrees) at the cover's edges.
+const MAX_TILT_X = 14;
+const MAX_TILT_Y = 18;
+
 /**
- * "Books I Enjoyed" as a bookshelf: covers only, standing on shelves. A cover
- * opens a full-screen view with the details, where Prev/Next (or the arrow
- * keys) browse the whole shelf. Titles, authors and descriptions also stay in
- * the page as visually hidden text, for screen readers and search engines.
+ * A book cover with a 3D tilt that follows the mouse, plus parallax: the
+ * rating badge floats above the cover and a glare slides across it. Mouse
+ * only (touch keeps a plain tap), and off with reduced motion.
+ */
+const BookCover = ({ book }: { book: Book }) => {
+  const tiltRef = useRef<HTMLSpanElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    const tilt = tiltRef.current;
+    if (!tilt || event.pointerType !== "mouse" || prefersReducedMotion()) return;
+    const rect = tilt.getBoundingClientRect();
+    // -0.5 … 0.5 from the cover's center.
+    const px = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1) - 0.5;
+    const py = Math.min(Math.max((event.clientY - rect.top) / rect.height, 0), 1) - 0.5;
+    const rx = -py * MAX_TILT_X * 2;
+    const ry = px * MAX_TILT_Y * 2;
+    tilt.style.transitionDuration = "100ms";
+    tilt.style.transform = `translateY(-6px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    // Glare position, read by the glare layer's gradient.
+    tilt.style.setProperty("--gx", `${((px + 0.5) * 100).toFixed(1)}%`);
+    tilt.style.setProperty("--gy", `${((py + 0.5) * 100).toFixed(1)}%`);
+    // The shadow falls away from the raised side.
+    if (imgRef.current) {
+      imgRef.current.style.boxShadow = `${(6 - px * 24).toFixed(1)}px ${(18 + py * 10).toFixed(1)}px 26px -8px rgba(0,0,0,0.55)`;
+    }
+  };
+
+  const onPointerLeave = () => {
+    const tilt = tiltRef.current;
+    if (!tilt) return;
+    // Ease slowly back to rest.
+    tilt.style.transitionDuration = "";
+    tilt.style.transform = "";
+    tilt.style.removeProperty("--gx");
+    tilt.style.removeProperty("--gy");
+    if (imgRef.current) imgRef.current.style.boxShadow = "";
+  };
+
+  return (
+    <span
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      className="flex h-full w-full items-end justify-center"
+      style={{ perspective: "700px" }}
+    >
+      <span
+        ref={tiltRef}
+        style={{ transformStyle: "preserve-3d" }}
+        className={cn(
+          "group/tilt relative inline-flex max-h-full origin-bottom",
+          // Transform set inline while the mouse moves: quick then, slow easing back to rest.
+          "transition-[transform] duration-500 ease-out",
+          "motion-safe:group-focus-visible:-translate-y-1.5",
+        )}
+      >
+        <img
+          ref={imgRef}
+          src={book.coverUrl}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          onError={showFallbackCover}
+          className={cn(
+            "block max-h-40 w-auto max-w-full rounded-r-sm rounded-l-[2px] object-contain sm:max-h-48 xl:max-h-52",
+            "shadow-[4px_6px_12px_-4px_rgba(0,0,0,0.45)] transition-shadow duration-300",
+          )}
+        />
+        {/* Spine highlight, so a flat cover reads as a book. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-2 rounded-l-[2px] bg-gradient-to-r from-black/25 via-white/10 to-transparent"
+        />
+        {/* Glare that follows the mouse. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-r-sm rounded-l-[2px] opacity-0 mix-blend-soft-light transition-opacity duration-300 group-hover/tilt:opacity-100"
+          style={{
+            background:
+              "radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,0.85), rgba(255,255,255,0) 55%)",
+          }}
+        />
+        {/* Rating badge floats above the cover (parallax). */}
+        <span
+          aria-hidden="true"
+          className="absolute -right-2 -top-2 inline-flex items-center gap-0.5 rounded-full border border-border bg-background/95 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums shadow-md"
+          style={{ transform: "translateZ(36px)" }}
+        >
+          <Star className="h-2.5 w-2.5 fill-yellow-500 text-yellow-500" />
+          {book.rating.toFixed(1)}
+        </span>
+      </span>
+    </span>
+  );
+};
+
+/**
+ * "Books I Enjoyed" as one sliding bookshelf: covers only, on a shelf that
+ * scrolls with them (drag, swipe, wheel or the arrows). A cover opens a
+ * full-screen view with the details, where Prev/Next (or the arrow keys)
+ * browse the whole shelf. Titles, authors and descriptions also stay in the
+ * page as visually hidden text, for screen readers and search engines.
  */
 const BooksSection = () => {
   const [open, setOpen] = useState(false);
@@ -48,26 +160,23 @@ const BooksSection = () => {
   return (
     <section id="books" aria-labelledby="books-heading" className="py-20 bg-background relative z-10">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 sm:mb-14 animate-fade-up">
-          <h2 id="books-heading" className="text-3xl md:text-5xl font-bold mb-6">
-            Books I Enjoyed
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl">
-            These are not all the books I've read, but a curated selection of books I truly enjoyed and
-            learned from on my software engineering journey.
-          </p>
-        </div>
-
-        {/*
-          Each book carries its own piece of shelf, so the pieces join into one
-          board per row. 12 books fill every row at 4 and 6 per row.
-        */}
-        <ul className="flex flex-wrap [perspective:1200px]">
+        <Carousel
+          label="Books"
+          size="xs"
+          header={
+            <div className="animate-fade-up">
+              <h2 id="books-heading" className="text-3xl md:text-5xl font-bold mb-6">
+                Books I Enjoyed
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl">
+                These are not all the books I've read, but a curated selection of books I truly enjoyed
+                and learned from on my software engineering journey.
+              </p>
+            </div>
+          }
+        >
           {books.map((book, index) => (
-            <li
-              key={book.title}
-              className="relative w-1/4 px-1.5 pt-5 pb-5 sm:px-4 sm:pt-9 lg:w-1/6"
-            >
+            <div key={book.title} className="relative pt-10 pb-5">
               <button
                 ref={(el) => {
                   coverRefs.current[index] = el;
@@ -78,7 +187,7 @@ const BooksSection = () => {
                   setShown(index);
                   setOpen(true);
                 }}
-                className="group relative mx-auto flex h-28 w-full items-end justify-center rounded-sm outline-none sm:h-44 lg:h-44 xl:h-48 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+                className="group relative flex h-40 w-full items-end justify-center rounded-sm outline-none sm:h-48 xl:h-52 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
                 {/* Title tooltip (screen readers get the hidden label below instead). */}
                 <span
@@ -87,40 +196,25 @@ const BooksSection = () => {
                 >
                   {book.title}
                 </span>
-
-                <span className="relative inline-flex max-h-full origin-bottom transition-[transform,rotate] duration-300 ease-out motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:[rotate:y_-14deg] motion-safe:group-focus-visible:-translate-y-2">
-                  <img
-                    src={book.coverUrl}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    onError={showFallbackCover}
-                    className="block max-h-28 w-auto max-w-full rounded-r-sm rounded-l-[2px] object-contain shadow-[4px_6px_12px_-4px_rgba(0,0,0,0.45)] transition-shadow duration-300 group-hover:shadow-[10px_14px_24px_-6px_rgba(0,0,0,0.5)] sm:max-h-44 xl:max-h-48"
-                  />
-                  {/* Spine highlight, so a flat cover reads as a book. */}
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-2 rounded-l-[2px] bg-gradient-to-r from-black/25 via-white/10 to-transparent" />
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-1.5 -top-1.5 inline-flex items-center gap-0.5 rounded-full border border-border bg-background/95 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums shadow-sm"
-                  >
-                    <Star className="h-2.5 w-2.5 fill-yellow-500 text-yellow-500" />
-                    {book.rating.toFixed(1)}
-                  </span>
-                </span>
+                <BookCover book={book} />
                 <span className="sr-only">
                   {book.title} by {book.author}, rated {book.rating.toFixed(1)} out of 5. Open details.
                 </span>
               </button>
               <p className="sr-only">{book.description}</p>
 
-              {/* This book's piece of the shelf board. */}
+              {/*
+                This book's piece of the shelf. It reaches half the slider's
+                gap on each side, so the pieces join into one board.
+              */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-2 h-3 bg-gradient-to-b from-muted-foreground/25 to-muted-foreground/40 shadow-[0_8px_14px_-6px_rgba(0,0,0,0.35)]"
+                className="pointer-events-none absolute -inset-x-2.5 bottom-2 h-3 shadow-[0_8px_14px_-6px_rgba(0,0,0,0.35)] sm:-inset-x-3.5"
+                style={{ background: shelfBackground }}
               />
-            </li>
+            </div>
           ))}
-        </ul>
+        </Carousel>
 
         <GalleryDialog
           count={books.length}
