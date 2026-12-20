@@ -205,15 +205,15 @@ const StackTile = () => {
           <Label>{stack?.label}</Label>
           <p className="mt-2 text-lg font-semibold leading-snug">{stack?.value}</p>
         </div>
-        {/* Overlapping logo chips that fan out on hover. */}
+        {/* Overlapping logo chips. */}
         <div aria-hidden="true" className="flex shrink-0 pl-2.5 lg:order-1">
           {names.map((name, i) =>
             stackIcons[name] ? (
               <span
                 key={name}
                 title={name}
-                className="-ml-2.5 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background shadow-sm transition-[margin,transform] duration-300 ease-out group-hover:ml-0.5 group-hover:-translate-y-1 sm:h-12 sm:w-12 lg:h-10 lg:w-10"
-                style={{ zIndex: names.length - i, transitionDelay: `${i * 40}ms` }}
+                className="-ml-2.5 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background shadow-sm sm:h-12 sm:w-12 lg:h-10 lg:w-10"
+                style={{ zIndex: names.length - i }}
               >
                 <img
                   src={`/images/skills/${stackIcons[name]}`}
@@ -292,7 +292,7 @@ const TeamsMap = ({ inView }: { inView: boolean }) => (
         strokeDasharray="1"
         pathLength={1}
         className={cn(
-          "opacity-60 transition-[stroke-dashoffset] duration-1000 ease-out",
+          "opacity-25 transition-[stroke-dashoffset] duration-1000 ease-out",
           inView ? "[stroke-dashoffset:0]" : "motion-safe:[stroke-dashoffset:1]",
         )}
         style={{ transitionDelay: `${200 + i * 150}ms` }}
@@ -306,7 +306,9 @@ const TeamsMap = ({ inView }: { inView: boolean }) => (
           x={place.x + place.dx}
           y={place.y + place.dy}
           textAnchor={place.anchor}
-          className="fill-foreground text-[16px] font-medium"
+          // A card-colored outline behind the letters keeps names readable
+          // where an arc or the dot grid runs under them.
+          className="fill-foreground stroke-card text-[17px] font-bold [paint-order:stroke] [stroke-linejoin:round] [stroke-width:5px]"
         >
           {place.name}
         </text>
@@ -320,7 +322,7 @@ const TeamsMap = ({ inView }: { inView: boolean }) => (
       x={hub.x + hub.dx}
       y={hub.y + hub.dy}
       textAnchor={hub.anchor}
-      className="fill-foreground text-[17px] font-bold"
+      className="fill-foreground stroke-card text-[18px] font-bold [paint-order:stroke] [stroke-linejoin:round] [stroke-width:5px]"
     >
       {hub.name}
     </text>
@@ -329,7 +331,7 @@ const TeamsMap = ({ inView }: { inView: boolean }) => (
 
 const PlaceTile = ({ inView }: { inView: boolean }) => {
   const based = fact("Based in");
-  const teams = fact("Teams");
+  const teams = fact("Teams I've worked with");
   const time = useLocalTime();
   return (
     <Tile className="col-span-2 lg:col-span-3">

@@ -129,7 +129,7 @@ export const quickFacts: QuickFact[] = [
     value: `${experienceLabel} professionally, building software since 2014`,
   },
   {
-    label: "Teams",
+    label: "Teams I've worked with",
     value: "Saudi Arabia, the UAE, Qatar, India and Egypt (remote and hybrid)",
   },
   {
