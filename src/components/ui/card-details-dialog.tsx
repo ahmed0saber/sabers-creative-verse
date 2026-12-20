@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Maximize2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -36,6 +36,10 @@ interface CardDetailsDialogProps {
   onOpenChange?: (open: boolean) => void;
   /** Called when focus would return to the trigger; call `preventDefault()` to move it elsewhere. */
   onCloseAutoFocus?: (event: Event) => void;
+  /** Extra controls in the header, before the close button (e.g. Prev/Next). */
+  headerActions?: ReactNode;
+  /** Key handler for the whole dialog (e.g. arrow keys to step through items). */
+  onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;
 }
 
 /**
@@ -52,6 +56,8 @@ export function CardDetailsDialog({
   open,
   onOpenChange,
   onCloseAutoFocus,
+  headerActions,
+  onKeyDown,
 }: CardDetailsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -81,6 +87,7 @@ export function CardDetailsDialog({
           // starting a mouse drag on the carousel behind the dialog.
           onPointerDown={(event) => event.stopPropagation()}
           onCloseAutoFocus={onCloseAutoFocus}
+          onKeyDown={onKeyDown}
           className={cn(
             "fixed inset-0 z-50 flex flex-col bg-background shadow-2xl outline-none",
             "sm:inset-4 sm:rounded-xl sm:border sm:border-border lg:inset-8",
@@ -94,6 +101,7 @@ export function CardDetailsDialog({
                 <DialogDescription className="mt-1 text-sm text-muted-foreground">{description}</DialogDescription>
               )}
             </div>
+            {headerActions}
             <DialogClose
               className={cn(
                 "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-smooth",
