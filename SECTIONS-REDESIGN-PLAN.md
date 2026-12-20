@@ -14,6 +14,22 @@ Goals:
 
 ---
 
+## Status (as built, branch `redesign/home-sections`)
+
+All five sections are done. Where the build differs from the plan below:
+
+| Section | Built | Differs from the plan |
+|---|---|---|
+| Skills | Editor-style file tabs (draggable when they overflow), one slider, "View all" modal | Doesn't remember the last tab. |
+| At a Glance | Bento grid: role and photo, experience bar, community, Cairo clock and team map, stack logos | No availability line (visible copy must not say "open to opportunities"); labels are `<h3>`s instead of a `<dl>`; no count-up. |
+| Books | One free-mode slider of covers with a 3D tilt, glare and parallax; full-screen details with Prev/Next | No shelves or multi-row grid (one row instead); no `takeaway` field; descriptions expanded to two sentences. |
+| Certifications | Certificate-style cards with issuer monogram seals, sheen, "Verify" stamp, newest first, summary strip; a note that it's a selection, linking to LinkedIn | Kept as one slider, not a grid; no issuer logos or certificate images. |
+| Journey | Level map with a pixel-art narrator, synced narration, proof links per year, collapsible full story | As planned (pixel-art option). |
+
+Leftovers: `marquee.tsx` is unused; `Carousel` still has its own copy of the drag logic in `use-drag-scroll.ts`.
+
+---
+
 ## Ground rules (all sections)
 
 - **No new runtime dependencies.** Motion uses CSS transitions plus `tailwindcss-animate`, which is already installed. Radix Dialog is already used.
