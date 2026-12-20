@@ -21,6 +21,13 @@ import {
 import { useDragScroll } from '@/hooks/use-drag-scroll';
 import { cn } from '@/lib/utils';
 
+// Sections stop below the fixed navbar (`scroll-padding-top` on <html>).
+const scrollPadding = () =>
+  parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+// How far below that line a section's top may sit and still count as
+// reached: a smooth scroll can stop a few pixels short.
+const ARRIVAL_TOLERANCE = 24;
+
 interface NavItem {
   id: string;
   icon: ReactNode;
@@ -86,11 +93,15 @@ const FloatingNavigation = () => {
     });
   };
 
+  // The active section is the last one whose top has reached the line
+  // where tab clicks land it (the scroll padding), give or take a little.
+  // Measured from the same padding, so a section a tab has just scrolled to
+  // always counts, whatever the navbar's height or the root font size.
   const updateActiveFromScroll = () => {
-    const scrollPos = window.scrollY + 100;
+    const line = scrollPadding() + ARRIVAL_TOLERANCE;
     for (let i = navItems.length - 1; i >= 0; i--) {
       const section = document.getElementById(navItems[i].id);
-      if (section && section.offsetTop <= scrollPos) {
+      if (section && section.getBoundingClientRect().top <= line) {
         setActiveSection(navItems[i].id);
         return navItems[i].id;
       }
@@ -106,9 +117,8 @@ const FloatingNavigation = () => {
     window.clearTimeout(settleTimerRef.current);
     // The smooth scroll hasn't started yet (slow device) but there's still
     // ground to cover: keep waiting, up to a few seconds.
-    // Sections stop below the fixed navbar (`scroll-padding-top` on <html>).
     const root = document.documentElement;
-    const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    const padding = scrollPadding();
     const top = document.getElementById(target)?.getBoundingClientRect().top ?? padding;
     const atBottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
     if (!navScrolledRef.current && Math.abs(top - padding) > 2 && !atBottom &&
@@ -117,7 +127,17 @@ const FloatingNavigation = () => {
       return;
     }
     navigatingRef.current = null;
-    centerTab(updateActiveFromScroll() ?? target ?? 'hero');
+    // Arrived at the clicked section (or as close as the page's end allows):
+    // it stays active. Otherwise the scroll was interrupted, so go by where
+    // the page actually stopped.
+    const arrived =
+      Math.abs(top - padding) <= ARRIVAL_TOLERANCE || (atBottom && top < window.innerHeight);
+    if (arrived) {
+      setActiveSection(target);
+      centerTab(target);
+    } else {
+      centerTab(updateActiveFromScroll() ?? target);
+    }
   };
 
   // Quiet period after the last scroll event that counts as "arrived" (a
@@ -145,12 +165,19 @@ const FloatingNavigation = () => {
       if (navigatingRef.current && navScrolledRef.current) finishNavigation();
     };
 
+    // The page may open already scrolled (a reload restores the position, or
+    // a #hash link): start on the section in view, not on About. Next frame,
+    // once the restored position has been applied.
+    const initialFrame = requestAnimationFrame(() => {
+      if (!navigatingRef.current) updateActiveFromScroll();
+    });
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('scrollend', handleScrollEnd);
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('scrollend', handleScrollEnd);
       window.clearTimeout(settleTimerRef.current);
+      cancelAnimationFrame(initialFrame);
     };
   }, []);
 
