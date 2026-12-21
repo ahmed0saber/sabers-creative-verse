@@ -35,3 +35,6 @@ next-env.d.ts
 /pic.jpg
 
 .claude/launch.json
+
+# Demo video (capture/edit scripts and rendered videos)
+/demo-video/
