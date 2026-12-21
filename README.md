@@ -12,7 +12,7 @@ A fast, modern, and customizable developer portfolio built with Next.js (static 
 - **Icons**: lucide-react
 - **Routing**: Next.js App Router (`/`, `/dev`, `/hacker`, `/ai`)
 - **Linting**: ESLint 9 (TypeScript + React hooks + refresh)
-- **User Tracking**: Hotjar
+- **User Tracking**: Microsoft Clarity
 
 ---
 

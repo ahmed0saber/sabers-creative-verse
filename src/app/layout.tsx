@@ -85,26 +85,26 @@ const themeScript = `(function () {
   }
 })();`;
 
-// Hotjar, loaded only after the first user interaction (keeps Lighthouse happy).
-const hotjarScript = `(function () {
-  var hotjarLoaded = false;
-  function loadHotjar() {
-    if (hotjarLoaded) return;
-    hotjarLoaded = true;
+// Microsoft Clarity, loaded only after the first user interaction (keeps Lighthouse happy).
+const clarityProjectId = "zwmvvlvo6c";
+const clarityScript = `(function () {
+  var clarityLoaded = false;
+  function loadClarity() {
+    if (clarityLoaded) return;
+    clarityLoaded = true;
     try {
-      (function (h, o, t, j, a, r) {
-        h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments) };
-        h._hjSettings = { hjid: 6536785, hjsv: 6 };
-        a = o.getElementsByTagName('head')[0];
-        r = o.createElement('script'); r.async = 1;
-        r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
-        r.onerror = function () { };
-        a.appendChild(r);
-      })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+        t = l.createElement(r); t.async = 1;
+        t.src = 'https://www.clarity.ms/tag/' + i;
+        t.onerror = function () { };
+        y = l.getElementsByTagName(r)[0];
+        y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', ${JSON.stringify(clarityProjectId)});
     } catch (e) { }
   }
   ['scroll', 'mousemove', 'touchstart', 'click', 'keydown'].forEach(function (event) {
-    window.addEventListener(event, loadHotjar, { once: true, passive: true });
+    window.addEventListener(event, loadClarity, { once: true, passive: true });
   });
 })();`;
 
@@ -124,8 +124,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main className="transition-smooth">{children}</main>
           <LinkedInBanner />
         </ThemeProvider>
-        <Script id="hotjar-lazy" strategy="afterInteractive">
-          {hotjarScript}
+        <Script id="clarity-lazy" strategy="afterInteractive">
+          {clarityScript}
         </Script>
       </body>
     </html>

@@ -47,7 +47,7 @@ const Navbar = () => {
               {modes.map(({ path, label, icon: Icon }) => (
                 <Button
                   key={path}
-                  variant={pathname === path ? "default" : "ghost"}
+                  variant={currentPath === path ? "default" : "ghost"}
                   size="sm"
                   className="transition-fast"
                   asChild
@@ -103,7 +103,7 @@ const Navbar = () => {
                   <DropdownMenuItem key={path} asChild>
                     <Link
                       href={path}
-                      className={pathname === path ? "font-bold" : ""}
+                      className={currentPath === path ? "font-bold" : ""}
                     >
                       <Icon className="h-4 w-4 mr-2" />
                       {label} Mode
