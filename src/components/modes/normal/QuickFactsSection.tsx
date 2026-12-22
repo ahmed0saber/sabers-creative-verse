@@ -332,6 +332,7 @@ const TeamsMap = ({ inView }: { inView: boolean }) => (
 const PlaceTile = ({ inView }: { inView: boolean }) => {
   const based = fact("Based in");
   const teams = fact("Teams I've worked with");
+  const languages = fact("Languages");
   const time = useLocalTime();
   return (
     <Tile className="col-span-2 lg:col-span-3">
@@ -361,6 +362,10 @@ const PlaceTile = ({ inView }: { inView: boolean }) => {
           <div>
             <Label>{teams?.label}</Label>
             <p className="mt-2 leading-snug">{teams?.value}</p>
+          </div>
+          <div>
+            <Label>{languages?.label}</Label>
+            <p className="mt-2 leading-snug">{languages?.value}</p>
           </div>
         </div>
         <TeamsMap inView={inView} />

@@ -10,12 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Send, Loader2, MessageCircle } from "lucide-react";
-import {
-  getSkillsAnswer,
-  getProjectsAnswer,
-  getExperienceAnswer,
-  getEducationAnswer,
-} from "@/utils/aiDataProcessor";
+import { quickQuestions } from "@/utils/quickQuestions";
 import {
   AIProxyError,
   MAX_QUESTION_LENGTH,
@@ -26,7 +21,7 @@ import {
 // The model is chosen by the AI proxy (GROQ_MODEL); keep this in step with it.
 const MODEL_LABEL = "GPT-OSS 120B";
 
-const initialMessage = `Hi! I'm Ahmed's AI assistant, powered by ${MODEL_LABEL}. I can answer questions about Ahmed's skills, projects, experience, and more. Feel free to ask me anything!`;
+const initialMessage = `Hi! I'm Ahmed's AI assistant, powered by ${MODEL_LABEL}. I can answer questions about Ahmed's work, projects, games, open-source contributions, articles, favorite books, and more. Feel free to ask me anything!`;
 
 const DEFAULT_COOLDOWN = 10;
 const MAX_COOLDOWN = 60;
@@ -67,6 +62,34 @@ const buildHistory = (messages: ChatMessage[]): ProxyHistoryItem[] =>
     .filter((message) => message.inHistory && message.content)
     .slice(-HISTORY_MESSAGES)
     .map(({ role, content }) => ({ role, content }));
+
+/** A visitor's question and the empty bubble its answer goes into. */
+const createExchange = (question: string): [ChatMessage, ChatMessage] => {
+  const now = Date.now();
+  const timestamp = new Date(now);
+  return [
+    { id: `${now}`, role: "user", content: question, timestamp },
+    { id: `${now + 1}`, role: "assistant", content: "", timestamp },
+  ];
+};
+
+/** Writes straight to the page, so streaming doesn't re-render the chat. */
+const showText = (messageId: string, text: string) => {
+  const messageElement = document.getElementById(`msg-${messageId}`);
+  const contentElement = messageElement?.querySelector(".message-content");
+  if (!messageElement || !contentElement) return;
+  contentElement.textContent = text;
+  if (text.trim() !== "") messageElement.classList.remove("hidden");
+};
+
+/** Types out a ready answer, faster for long ones (about 3 seconds at most). */
+const typeOut = async (messageId: string, text: string) => {
+  const step = Math.max(3, Math.ceil(text.length / 200));
+  for (let end = step; end < text.length + step; end += step) {
+    await new Promise((resolve) => setTimeout(resolve, 15));
+    showText(messageId, text.slice(0, end));
+  }
+};
 
 const AIMode = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -116,24 +139,11 @@ const AIMode = () => {
     const trimmedInput = input.trim();
     if (!trimmedInput || askingBlocked) return;
 
-    const userMessageId = Date.now().toString();
-    const assistantMessageId = (Date.now() + 1).toString();
-    const userMessage: ChatMessage = {
-      id: userMessageId,
-      role: "user",
-      content: trimmedInput,
-      timestamp: new Date(),
-    };
-
-    const initialAssistantMessage: ChatMessage = {
-      id: assistantMessageId,
-      role: "assistant",
-      content: "",
-      timestamp: new Date(),
-    };
+    const exchange = createExchange(trimmedInput);
+    const [{ id: userMessageId }, { id: assistantMessageId }] = exchange;
 
     const history = buildHistory(messages);
-    setMessages((prev) => [...prev, userMessage, initialAssistantMessage]);
+    setMessages((prev) => [...prev, ...exchange]);
     setInput("");
     setIsLoading(true);
     let rateLimited = false;
@@ -143,27 +153,7 @@ const AIMode = () => {
       const cached = cacheRef.current.get(cacheKey);
 
       if (cached) {
-        const chunks = cached.answer.match(/.{1,3}/g) || [cached.answer];
-        let displayed = "";
-
-        for (const chunk of chunks) {
-          await new Promise((resolve) => setTimeout(resolve, 15));
-          displayed += chunk;
-
-          const messageElement = document.getElementById(
-            `msg-${assistantMessageId}`,
-          );
-          if (messageElement) {
-            const messageContentElement =
-              messageElement.querySelector(".message-content");
-            if (messageContentElement) {
-              messageContentElement.textContent = displayed;
-            }
-            if (displayed.trim() !== "") {
-              messageElement.classList.remove("hidden");
-            }
-          }
-        }
+        await typeOut(assistantMessageId, cached.answer);
 
         setMessages((prev) =>
           prev.map((msg) =>
@@ -185,21 +175,7 @@ const AIMode = () => {
           signal: controller.signal,
           onDelta: (text) => {
             fullResponse += text;
-            const textToDisplay = fullResponse.trimStart();
-
-            const messageElement = document.getElementById(
-              `msg-${assistantMessageId}`,
-            );
-            if (messageElement) {
-              const messageContentElement =
-                messageElement.querySelector(".message-content");
-              if (messageContentElement) {
-                messageContentElement.textContent = textToDisplay;
-              }
-              if (textToDisplay !== "") {
-                messageElement.classList.remove("hidden");
-              }
-            }
+            showText(assistantMessageId, fullResponse.trimStart());
           },
         });
 
@@ -235,17 +211,7 @@ const AIMode = () => {
         console.error("Error generating response:", error);
       }
 
-      const messageElement = document.getElementById(
-        `msg-${assistantMessageId}`,
-      );
-      if (messageElement) {
-        const messageContentElement =
-          messageElement.querySelector(".message-content");
-        if (messageContentElement) {
-          messageContentElement.textContent = errorMessage;
-        }
-        messageElement.classList.remove("hidden");
-      }
+      showText(assistantMessageId, errorMessage);
 
       setMessages((prev) =>
         prev.map((msg) =>
@@ -265,55 +231,20 @@ const AIMode = () => {
     questionText: string,
     getAnswerFn: () => string,
   ) => {
-    const userMessageId = Date.now().toString();
-    const assistantMessageId = (Date.now() + 1).toString();
+    const exchange = createExchange(questionText);
+    const assistantMessageId = exchange[1].id;
 
-    const userMessage: ChatMessage = {
-      id: userMessageId,
-      role: "user",
-      content: questionText,
-      timestamp: new Date(),
-    };
-
-    const initialAssistantMessage: ChatMessage = {
-      id: assistantMessageId,
-      role: "assistant",
-      content: "",
-      timestamp: new Date(),
-    };
-
-    setMessages((prev) => [...prev, userMessage, initialAssistantMessage]);
+    setMessages((prev) => [...prev, ...exchange]);
     setIsLoading(true);
 
     try {
       const answer = getAnswerFn();
-      const chunks = answer.match(/.{1,3}/g) || [answer];
-      let fullResponse = "";
-
-      for (const chunk of chunks) {
-        await new Promise((resolve) => setTimeout(resolve, 15));
-        fullResponse += chunk;
-
-        const messageElement = document.getElementById(
-          `msg-${assistantMessageId}`,
-        );
-        if (messageElement) {
-          const messageContentElement = messageElement.querySelector(
-            ".message-content",
-          ) as HTMLElement | null;
-          if (messageContentElement) {
-            messageContentElement.innerHTML = fullResponse;
-          }
-          if (fullResponse.trim() !== "") {
-            messageElement.classList.remove("hidden");
-          }
-        }
-      }
+      await typeOut(assistantMessageId, answer);
 
       setMessages((prev) =>
         prev.map((msg) =>
           msg.id === assistantMessageId
-            ? { ...msg, content: fullResponse.trim() }
+            ? { ...msg, content: answer }
             : msg,
         ),
       );
@@ -345,13 +276,8 @@ const AIMode = () => {
                       : "bg-muted text-foreground border border-border"
                   }`}
                 >
-                  <p className="text-sm whitespace-pre-wrap message-content">
-                    {message.content.split("\n").map((line, i) => (
-                      <span key={i}>
-                        {line}
-                        {i !== message.content.split("\n").length - 1 && <br />}
-                      </span>
-                    ))}
+                  <p className="text-sm whitespace-pre-wrap break-words message-content">
+                    {message.content}
                   </p>
                   <p
                     className={`text-xs mt-2 ${
@@ -382,58 +308,17 @@ const AIMode = () => {
                 Or pick a quick question:
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={cooldown > 0 || isLoading}
-                  onClick={() =>
-                    handlePredefinedQuestion(
-                      "What are Ahmed's skills?",
-                      getSkillsAnswer,
-                    )
-                  }
-                >
-                  Skills
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={cooldown > 0 || isLoading}
-                  onClick={() =>
-                    handlePredefinedQuestion(
-                      "Can you list his projects?",
-                      getProjectsAnswer,
-                    )
-                  }
-                >
-                  Projects
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={cooldown > 0 || isLoading}
-                  onClick={() =>
-                    handlePredefinedQuestion(
-                      "Tell me about his work experience.",
-                      getExperienceAnswer,
-                    )
-                  }
-                >
-                  Experience
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={cooldown > 0 || isLoading}
-                  onClick={() =>
-                    handlePredefinedQuestion(
-                      "What is his educational background?",
-                      getEducationAnswer,
-                    )
-                  }
-                >
-                  Education
-                </Button>
+                {quickQuestions.map(({ label, question, getAnswer }) => (
+                  <Button
+                    key={label}
+                    variant="outline"
+                    size="sm"
+                    disabled={cooldown > 0 || isLoading}
+                    onClick={() => handlePredefinedQuestion(question, getAnswer)}
+                  >
+                    {label}
+                  </Button>
+                ))}
               </div>
             </div>
 
@@ -453,7 +338,7 @@ const AIMode = () => {
                   handleSendMessage();
                 }
               }}
-              placeholder="Ask me about Ahmed's skills, projects, experience..."
+              placeholder="Ask me about Ahmed's work, projects, games, books..."
               maxLength={MAX_QUESTION_LENGTH}
               disabled={askingBlocked}
               className="w-0 flex-1 px-3 py-2 bg-background border border-border rounded text-foreground placeholder-muted-foreground disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-primary"

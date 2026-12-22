@@ -13,27 +13,19 @@ import {
   PanelLeft,
   X,
 } from "lucide-react";
-import skillsCategories from "@/data/skills";
-import articles from "@/data/articles";
-import socialPlatforms from "@/data/social-platforms";
-import youtubeContent from "@/data/youtube-content";
-import projects from "@/data/projects";
-import openSourceProjects from "@/data/opensource-projects";
-import experience from "@/data/experience";
-import journey from "@/data/journey";
-import education from "@/data/education";
-import certifications from "@/data/certifications";
-import convertProjectsToTree from "@/utils/convertProjectToTree";
 import generateReadmeContent from "@/utils/generateReadme";
+import { portfolioTree, type FileNode } from "@/utils/portfolioTree";
 
-interface FileNode {
-  name: string;
-  type: "file" | "folder";
-  content?: string;
-  children?: FileNode[];
-  icon?: React.ReactNode;
-  url?: string; // For images or other file types that may have a URL
-}
+// Built once: the content never changes while the page is open.
+const fileStructure: FileNode[] = [
+  {
+    name: "README.md",
+    type: "file",
+    icon: <FileText className="h-4 w-4" />,
+    content: generateReadmeContent(),
+  },
+  ...portfolioTree(),
+];
 
 const DevMode = () => {
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(
@@ -51,86 +43,6 @@ const DevMode = () => {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [explorerOpen]);
-
-  const fileStructure: FileNode[] = [
-    {
-      name: "README.md",
-      type: "file",
-      icon: <FileText className="h-4 w-4" />,
-      content: generateReadmeContent(),
-    },
-    {
-      name: "skills.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(skillsCategories, null, 2),
-    },
-    convertProjectsToTree(projects),
-    {
-      name: "experience.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(experience, null, 2),
-    },
-    {
-      name: "education.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(education, null, 2),
-    },
-    {
-      name: "certifications.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(certifications, null, 2),
-    },
-    {
-      name: "journey.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(journey, null, 2),
-    },
-    {
-      name: "projects.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(projects, null, 2),
-    },
-    {
-      name: "open-source.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(openSourceProjects, null, 2),
-    },
-    {
-      name: "youtube.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(youtubeContent, null, 2),
-    },
-    {
-      name: "articles.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(articles, null, 2),
-    },
-    {
-      name: "connect.json",
-      type: "file",
-      icon: <File className="h-4 w-4" />,
-      content: JSON.stringify(
-        socialPlatforms.map((item) => ({
-          name: item.name,
-          url: item.url,
-          description: item.description,
-          followers: item.followers,
-          handle: item.handle,
-        })),
-        null,
-        2,
-      ),
-    },
-  ];
 
   // Theme-aware color tokens
   // Dark classes first, `light:` overrides apply under <html class="light">.
@@ -257,7 +169,7 @@ const DevMode = () => {
     if (file?.url) {
       return (
         <img
-          src={`/images/projects/${file.url}`}
+          src={file.url}
           alt={file.name}
           loading="lazy"
           decoding="async"

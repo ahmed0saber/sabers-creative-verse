@@ -7,18 +7,71 @@ Ahmed Saber (ahmed0saber) is a front-end software engineer based in Egypt who bu
 Open to new opportunities and collaborations, remote or in Egypt.
 
 - [Portfolio](https://ahmed0saber.pages.dev/)
-- [Full profile for AI assistants](https://ahmed0saber.pages.dev/llms-full.txt)
-- Last updated: 2026-12-20
+- [Short profile](https://ahmed0saber.pages.dev/llms.txt)
+- Last updated: 2026-12-22
 
 ## Quick Facts
+
 - **Role**: Front-End Software Engineer
 - **Based in**: Egypt (UTC+2)
 - **Experience**: 4+ years professionally, building software since 2014
-- **Teams**: Saudi Arabia, the UAE, Qatar, India and Egypt (remote and hybrid)
+- **Teams I've worked with**: Saudi Arabia, the UAE, Qatar, India and Egypt (remote and hybrid)
 - **Core stack**: React, Next.js, TypeScript, Tailwind CSS, Node.js
+- **Languages**: Arabic, English
 - **Community**: 43K+ LinkedIn followers, YouTube educator, frontend instructor, open-source contributor
 
+## Journey
+
+Born in 2001. Building software before 2014. Releasing software since 2017.
+
+### How it started
+
+From making games as a child to working as a software engineer.
+
+#### Story (in Ahmed's own words)
+
+I've been building software from an early age. Although much of my earliest work was created locally and is no longer available, my verifiable online journey dates back to 2014, when I created my developer account on Kongregate, at just 13 years old. By then, I had already been experimenting with game development for some time.
+
+I began by creating games with Scratch, GameMaker Studio, and Construct 2. In 2017, I published my first online game on Kongregate, built with Construct 2, marking my first public software release.
+
+In 2018, I transitioned from no-code and low-code game development to writing code, learning C++ fundamentals and strengthening my understanding of computer science. By 2020, I had started sharing code publicly on Pastebin, created my GitHub account, and published a mobile application built with Sketchware on itch.io.
+
+In 2021, I expanded into web development by building my first full-stack web application, a Google Forms clone built with native PHP, MySQL, and vanilla JavaScript, and deployed to Heroku, followed by an anonymous messaging platform inspired by Sarahah. These projects marked the beginning of my journey into modern web development.
+
+In 2022, while still a university student, I began working as a full-time frontend developer, turning a lifelong passion into a profession.
+
+I graduated in 2023 with a Bachelor's degree in Physics from the Faculty of Science, Kafr El-Sheikh University. My journey from game development to software engineering has shaped my approach to continuous learning, problem-solving, and building products that create real value.
+
+The journey continues, but I just wanted to share how it started!
+
+### Timeline
+
+9 milestones, from before 2014 to the present.
+
+- Pre-2014, Early Beginnings: Started building software locally, experimenting with game development using Scratch, GameMaker Studio, and Construct 2.
+- 2014, First Online Presence: Created developer account on Kongregate at age 13, marking the start of a verifiable online journey.
+- 2017, First Public Release: Published first online game on Kongregate, built with Construct 2 — the first public software release.
+- 2018, Transition to Code: Moved from no-code/low-code game development to writing actual code, learning C++ and computer science fundamentals.
+- 2020, Open Source & Mobile: Started sharing code on Pastebin, created GitHub account, and published a mobile app built with Sketchware on itch.io.
+- 2021, Web Development: Built first full-stack web application — a Google Forms clone with PHP, MySQL, and vanilla JavaScript, deployed on Heroku.
+- 2022, Professional Career: Began working as a full-time frontend developer while still a university student, turning passion into profession.
+- 2023, Graduation: Graduated with a Bachelor's degree in Physics from Kafr El-Sheikh University.
+- Present, The Journey Continues: The journey continues, but I just wanted to share how it started!
+
+### References
+
+Public profiles and repositories that date the early years.
+
+- My Profile on Kongregate in 2014 (2014): https://www.kongregate.com/en/accounts/asaber33
+- My Profile on Construct in 2020 (2020): https://www.construct.net/en/users/729901/ahmed0saber
+- My Profile on Itch.io in 2020 (2020): https://itch.io/profile/ahmed0saber0
+- My Profile on Pastebin in 2020 (2020): https://pastebin.com/u/ahmed0saber
+- My Profile on SoloLearn in 2020 (2020): https://www.sololearn.com/en/profile/16660838
+- My First Repository on GitHub in 2020 (2020): https://github.com/ahmed0saber/ehrth
+- My First Full Stack Web App in 2021 (2021): https://github.com/ahmed0saber/ask-bin
+
 ## Skills
+
 - **Front-End**: JavaScript, TypeScript, React, Next.js, HTML, CSS, Tailwind CSS, Redux, TanStack Query, React Router, Zustand, React Native, Expo, Web Accessibility, Sass, Vite, Material UI, Internationalization (i18n), Bootstrap, jQuery, SWR, NextAuth, Formik, Yup, PWA, Web Components, Web Workers
 - **Back-End**: Node.js, Python, Express.js, Next.js, PostgreSQL, MongoDB, GraphQL, Redis, Flask, Socket.IO, Deno, Hono
 - **Testing**: Jest, Cypress
@@ -26,74 +79,129 @@ Open to new opportunities and collaborations, remote or in Egypt.
 - **Practices**: System Design, Software Architecture, Design Patterns, Web Security, Performance Optimization, Clean Code, Code Review, Working with Legacy Code, Technical SEO, Requirements Engineering, Mentoring
 
 ## Experience
+
 ### Frontend Engineer at V For Technology
-- **Period**: November 2025 - Present
-- **Type**: Full-time · Remote (Saudi Arabia)
-- **Summary**: Engineer SaaS products and client projects at a Saudi-based product company and software house, together with the backend, mobile, DevOps, UI/UX, QA and project management teams.
-- **Responsibilities**:
-  - Engineer production web apps with Next.js and TypeScript
-  - Led a product from kickoff to release: customer meetings, code reviews and testing, with Jira and estimates coordinated with the project manager
-  - Turn stakeholder requirements into Jira tasks and subtasks with the project manager
-  - Contribute to system-wide technical decisions, and work with mobile engineers when needed for a consistent experience
-  - Improve security, technical SEO, accessibility and performance through audits, refactoring and testing
-  - Use AI agents to build, review and test code, analyze requirements, and write docs, reports and audits
-- **Technologies**: Next.js, TypeScript, React TanStack Query, TailwindCSS, Zustand, SocketIO, Next-Intl, Next-Auth, Formik, Yup, SWR, React.js, Axios, JavaScript, Jira, AI Agents
+November 2025 - Present; Full-time; Remote (Saudi Arabia)
+
+Engineer SaaS products and client projects at a Saudi-based product company and software house, together with the backend, mobile, DevOps, UI/UX, QA and project management teams.
+
+Responsibilities:
+- Engineer production web apps with Next.js and TypeScript
+- Led a product from kickoff to release: customer meetings, code reviews and testing, with Jira and estimates coordinated with the project manager
+- Turn stakeholder requirements into Jira tasks and subtasks with the project manager
+- Contribute to system-wide technical decisions, and work with mobile engineers when needed for a consistent experience
+- Improve security, technical SEO, accessibility and performance through audits, refactoring and testing
+- Use AI agents to build, review and test code, analyze requirements, and write docs, reports and audits
+
+Technologies: Next.js, TypeScript, React TanStack Query, TailwindCSS, Zustand, SocketIO, Next-Intl, Next-Auth, Formik, Yup, SWR, React.js, Axios, JavaScript, Jira, AI Agents
 
 ### Frontend Instructor at EraaSoft
-- **Period**: March 2023 - July 2024 & September 2025 - June 2026
-- **Type**: Part-time · Hybrid (Cairo, Egypt)
-- **Summary**: Led frontend development training for aspiring developers, focusing on practical skills and real-world applications.
-- **Responsibilities**:
-  - Conduct two weekly online meetings with each student group
-  - Equip students with the necessary skills for frontend developer roles
-  - Convene in-person in Cairo for semi-final and graduation project discussions
-  - Provide feedback and engage in discourse with the students
-- **Technologies**: HTML & CSS, JavaScript, Bootstrap, React.js, Redux, Git & GitHub, Figma
+March 2023 - July 2024 & September 2025 - June 2026; Part-time; Hybrid (Cairo, Egypt)
+
+Led frontend development training for aspiring developers, focusing on practical skills and real-world applications.
+
+Responsibilities:
+- Conduct two weekly online meetings with each student group
+- Equip students with the necessary skills for frontend developer roles
+- Convene in-person in Cairo for semi-final and graduation project discussions
+- Provide feedback and engage in discourse with the students
+
+Technologies: HTML & CSS, JavaScript, Bootstrap, React.js, Redux, Git & GitHub, Figma
 
 ### Mid-Level Frontend Developer at Valinteca
-- **Period**: April 2022 - July 2024
-- **Type**: Full-time · Remote (Dubai, UAE)
-- **Summary**: Developed and maintained web applications with a focus on performance and user experience, collaborating with cross-functional teams.
-- **Responsibilities**:
-  - Mentor and manage a group of junior and intern frontend developers
-  - Design and implement user interfaces using React.js and JavaScript
-  - Participate in code reviews and refactoring to maintain clean and reusable code
-  - Optimize performance and ensure cross-browser compatibility
-  - Collaborate with backend developers to integrate APIs
-  - Maintain legacy code and implement new features
-  - Work closely with the design team to ensure UI/UX consistency
-  - Contribute to the development of internal tools and libraries
-- **Technologies**: HTML & CSS, JavaScript, Bootstrap, Sass, jQuery, Gulp.js, React.js, Git & GitHub, Figma, ClickUp, CI/CD, Twig.js, Blade Templating
+April 2022 - July 2024; Full-time; Remote (Dubai, UAE)
+
+Developed and maintained web applications with a focus on performance and user experience, collaborating with cross-functional teams.
+
+Responsibilities:
+- Mentor and manage a group of junior and intern frontend developers
+- Design and implement user interfaces using React.js and JavaScript
+- Participate in code reviews and refactoring to maintain clean and reusable code
+- Optimize performance and ensure cross-browser compatibility
+- Collaborate with backend developers to integrate APIs
+- Maintain legacy code and implement new features
+- Work closely with the design team to ensure UI/UX consistency
+- Contribute to the development of internal tools and libraries
+
+Technologies: HTML & CSS, JavaScript, Bootstrap, Sass, jQuery, Gulp.js, React.js, Git & GitHub, Figma, ClickUp, CI/CD, Twig.js, Blade Templating
 
 ### Frontend Developer at Orizon PR & Marketing
-- **Period**: January 2023 - July 2023
-- **Type**: Freelance · Remote (Doha, Qatar)
-- **Summary**: Developed responsive and user-friendly web applications, focusing on E-commerce solutions and landing pages.
-- **Responsibilities**:
-  - Partner with a cross-functional team to develop a range of notable projects
-  - Build and maintain E-commerce websites and landing pages
-  - Contribute to project planning, design discussions and time estimation
-- **Technologies**: HTML & CSS, JavaScript, Tailwind CSS, React.js, Redux, Next.js, Git & GitHub, Figma, Trello
+January 2023 - July 2023; Freelance; Remote (Doha, Qatar)
+
+Developed responsive and user-friendly web applications, focusing on E-commerce solutions and landing pages.
+
+Responsibilities:
+- Partner with a cross-functional team to develop a range of notable projects
+- Build and maintain E-commerce websites and landing pages
+- Contribute to project planning, design discussions and time estimation
+
+Technologies: HTML & CSS, JavaScript, Tailwind CSS, React.js, Redux, Next.js, Git & GitHub, Figma, Trello
 
 ### React JS Developer at Across The Globe (ATG)
-- **Period**: April 2022 - May 2022
-- **Type**: Internship · Remote (Bengaluru, India)
-- **Summary**: Gained hands-on experience in developing web applications using React.js and contributed to various projects.
-- **Responsibilities**:
-  - Collaborate with multinational teams to build web applications with React.js
-  - Fix non-urgent bugs in mobile applications built with React Native and Expo
-  - Contribute to the development of a simpler websites built with JavaScript
-- **Technologies**: HTML & CSS, JavaScript, React.js, Redux, React Native, Git & GitHub, Figma
+April 2022 - May 2022; Internship; Remote (Bengaluru, India)
+
+Gained hands-on experience in developing web applications using React.js and contributed to various projects.
+
+Responsibilities:
+- Collaborate with multinational teams to build web applications with React.js
+- Fix non-urgent bugs in mobile applications built with React Native and Expo
+- Contribute to the development of a simpler websites built with JavaScript
+
+Technologies: HTML & CSS, JavaScript, React.js, Redux, React Native, Git & GitHub, Figma
+
+## Education
+
+### Master of Science in Software Engineering
+May 2026 - Sep 2027
+
+Quantic School of Business and Technology (Online)
+
+- Began the foundation coursework on 23 May 2026 as part of the admissions process. Following admission approval, submission of the required documents, academic credential verification, and completion of the enrolment requirements, I officially enrolled in the program on 20 July 2026.
+
+### Bachelor of Science in Physics
+2019 - 2023
+
+Kafr El-Sheikh University (Kafr El-Sheikh, Egypt)
+
+- Our graduation project focuses on the development of a laser-controlled alert circuit, and studying some of its applications, including security systems, and measuring the level of wheat stored in silos, and by adjusting the sensitivity of the device to detect the absence of natural light, it can be used to turn on the street lamps automatically when it becomes dark outside.
+
+### Specialization Diploma in Software Engineering
+2024 - 2025
+
+Coursera (Online)
+
+- IBM's Applied Software Engineering Fundamentals - Specialization
+- The Hong Kong University of Science and Technology's Software Engineering - Specialization
+- IBM's Introduction to DevOps - Course
+
+## Certifications
+
+- [Certified Front-End Developer (React)](https://www.hackerrank.com/certificates/f61306392d7e) (01 January, 2024): Issued by HackerRank
+- [Certified Software Engineer](https://www.hackerrank.com/certificates/6b5ffb36bfb2) (08 January, 2024): Issued by HackerRank
+- [Certified GraphQL Developer - Associate](https://www.apollographql.com/tutorials/certifications/5327ae60-dfe7-4806-91ae-3406fe7adb80) (04 November, 2024): Issued by Apollo GraphQL
+- [Certified Redis Developer](https://www.credential.net/00896d45-9c22-4b22-841f-86c5566011f4#acc.6bJwcRey) (09 April, 2024): Issued by Redis University
+- [Certified Cypress Professional](https://www.testmuai.com/certifications/testmuai-certified/C101-9SXI76.png) (04 September, 2025): Issued by LambdaTest
+- [GitHub Foundations Certificate Exam](https://learn.microsoft.com/en-gb/users/ahmedsaber-5944/credentials/bc7f1872efdd0aae) (23 June, 2026): Issued by Microsoft
+- [Certified English Proficiency (B2 Upper Intermediate)](https://cert.efset.org/en/9ZFJSA) (16 January, 2026): Issued by EF SET
+- [Client Needs and Software Requirements](https://www.coursera.org/account/accomplishments/verify/J251BDS6VRCJ) (28 November, 2026): Issued by University of Alberta
 
 ## Projects
+
 ### Intern2Grow
+
+A free virtual internship platform where students and junior developers get work experience by doing real tasks, and earn a certificate when they finish.
+
 Intern2Grow is a free virtual internship platform for students and junior developers. Learners pick one of 18 programs across development, design, data and AI, then work through tasks that mirror real work. In the professional programs, they fix bugs and add features in real codebases, such as a React e-commerce app. Each finished program comes with a certificate.
 
 Around the internships, the platform has 30 timed skill tests with instant results, 72 coding problems that run in the browser, frontend and backend project challenges, and interactive certificate courses. Over 7,441 learners have used it.
 
 I built it as a static Next.js site with React and Tailwind CSS. Code runs in Web Workers, test coverage is measured with Acorn, and progress is saved in the browser, so learners can practice without an account.
-- Tech: Next.js, React.js, Tailwind CSS, Web Workers, Acorn, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
-- Link: [intern2grow.pages.dev](https://intern2grow.pages.dev)
+
+Tech: Next.js, React.js, Tailwind CSS, Web Workers, Acorn, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
+
+Demo: https://intern2grow.pages.dev
+
+#### Story (in Ahmed's own words)
 
 On September 2022, I first conceived of the idea for Intern2Grow. Validating the idea and checking similar platforms took me months until I brought the Intern2Grow website online on March 2023.
 
@@ -114,13 +222,20 @@ Despite working with Deno and Hono, I preferred to build small services in Node.
 I enjoyed handling redirects from domain to another and migrating from tech stack to another.
 
 ### ContentAt
+
+A free browser tool for making social media post thumbnails and carousel PDFs, with a live preview and no account needed.
+
 ContentAt is a free web app for making thumbnails for social media posts and YouTube videos, plus PDFs that can be posted as carousels. Users stack lines of text, each with its own size and colour. The background can be a solid colour, a two-colour gradient in 8 directions, or an uploaded photo under an adjustable colour layer. There are 7 fonts and 7 size presets for platforms such as LinkedIn, Instagram, X and YouTube, or a custom size from 100 to 1600 pixels. A live preview updates with every change.
 
 When a design is ready, users can download it as a PNG or PDF, or copy a link that rebuilds the design for someone else. If the text colour is hard to read against the background, the app warns before exporting. Designs can be saved in the browser and reopened later, and a usage meter shows how much of the 4MB storage limit is used. A separate tool combines several images into one PDF carousel, with arrows to reorder the slides and a button to reverse their order.
 
 I built it with Next.js 14 (App Router), React, TypeScript and Tailwind CSS. A single API route renders the final image on the server with next/og, and jsPDF builds the PDFs in the browser. Saved designs live in localStorage, with versioned migrations that upgrade older saves. Large uploads are compressed on a canvas before they are stored, so it all works without a database or an account.
-- Tech: Next.js, React.js, TypeScript, Tailwind CSS, next/og, jsPDF, localStorage, Canvas API, Vercel
-- Link: [content-at.vercel.app](https://content-at.vercel.app)
+
+Tech: Next.js, React.js, TypeScript, Tailwind CSS, next/og, jsPDF, localStorage, Canvas API, Vercel
+
+Demo: https://content-at.vercel.app
+
+#### Story (in Ahmed's own words)
 
 As a content creator, I've always wanted an easy way to design high-quality covers and thumbnails for my social media posts and blogs. Most existing tools were either too complicated or lacked the features I needed, so I decided to build my own.
 
@@ -133,6 +248,9 @@ Building this tool was a rewarding experience. I tackled several interesting cha
 My hope is that ContentAt empowers other content creators to craft high-quality visuals quickly and effortlessly.
 
 ### QGame
+
+A free browser game platform with 11 educational games in math, vocabulary, memory and puzzles. Nothing to install and no sign-up.
+
 QGame is a free platform of educational games that you play in the browser. It has 11 games in four subjects: Mathematics, Vocabulary, Memory and Puzzle. They range from Math Challenge, Tech Scramble and Simon to Sudoku, 2048, Connect 4 and Card Battle. Each game has its own rules and scoring:
 
 Math Challenge gives timed equations, with levels and answer streaks.
@@ -142,8 +260,13 @@ Card Battle is a turn-based fight with elemental cards, gold, experience and lev
 The layout adapts to any screen, so the games work on desktop, tablet and phone.
 
 I built it as a micro-frontend architecture on a static site with plain HTML, CSS and JavaScript. There is no framework and no build step. Each game lives in its own repository and is published separately to GitHub Pages as a Web Component, with its styles kept in Shadow DOM. When you open a game, the platform loads that game's script based on the URL. The catalog is generated from a single JSON file, so adding a game only takes a new entry and a thumbnail. The site is hosted on Cloudflare Pages.
-- Tech: Web Components, Micro-Frontends, JavaScript, HTML & CSS, Shadow DOM, GitHub Pages, Cloudflare Pages
-- Link: [qgame.pages.dev](https://qgame.pages.dev)
+
+Tech: Web Components, Micro-Frontends, JavaScript, HTML & CSS, Shadow DOM, GitHub Pages, Cloudflare Pages
+
+Demo: https://qgame.pages.dev
+GitHub: https://github.com/ahmed0saber/qgame
+
+#### Story (in Ahmed's own words)
 
 As a software developer passionate about gaming, I've always wanted to build something that blends entertainment with technical depth. After reading the book: "Micro Frontends In Action", I became inspired to apply the concept in a real-world project, and that's how QGame was born.
 
@@ -156,13 +279,20 @@ Building QGame was a technically enriching experience. I explored various microf
 QGame isn't just a playground for users, it's also a playground for architectural experimentation. My hope is that it brings joy to players while inspiring developers to explore modular frontend systems in practice.
 
 ### Gym Tracker
+
+A free gym tracker that works offline: log your workouts set by set, track your body and strength over time, and keep all your data on your own phone, with no account.
+
 GymTracker is a free workout tracker you install to your phone from the browser. You build your own exercises and workout days, then log each session set by set. While you train, every exercise shows your last session, your best set, your estimated one-rep max and your goal. A rest timer runs between sets, and new personal records are flagged as soon as you save them. A library of 1,500 exercises, each with an animated demonstration and step-by-step instructions, can be filtered by body part, muscle and equipment.
 
 Around the log, the dashboard charts training volume, body composition and the progress of each lift. Body reports track weight, muscle and body fat between check-ins. You can also set goals per exercise, keep a list of best records to download as an image, and unlock 23 achievements. Two analysis tools show which muscles get the most work and compare any two periods side by side. The whole interface works in English and Arabic (right to left), in light or dark theme.
 
 I built it as a progressive web app with React, TypeScript, Vite and Tailwind CSS, and no backend. State lives in Zustand stores saved to the browser's storage, and a backup file moves it to another device. A Workbox service worker caches the app so it works offline. The exercise library is pulled from AscendAPI by a sync script into a bundled JSON file, so the app never calls the API itself.
-- Tech: React.js, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, PWA, Workbox, AscendAPI, Cloudflare
-- Link: [my-gym-tracker.pages.dev](https://my-gym-tracker.pages.dev)
+
+Tech: React.js, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, PWA, Workbox, AscendAPI, Cloudflare
+
+Demo: https://my-gym-tracker.pages.dev
+
+#### Story (in Ahmed's own words)
 
 Every time I stepped into the gym, I realized I had a problem. Between figuring out what exercises to do, trying to remember the exact weights I lifted last week, and keeping track of when my subscription was due, my workouts were getting bogged down in mental math. I also wanted to keep tabs on my body composition—like muscle mass and fat percentages—to make sure my efforts were actually paying off.
 
@@ -180,99 +310,356 @@ Oh, and a fun fact: a massive chunk of this project was coded with the help of A
 
 If you're someone who hates losing track of their gym progress, give it a try. If it saves you time and hassle, I'd be absolutely thrilled to hear your feedback!
 
-## Education
-- **Master of Science in Software Engineering**, Quantic School of Business and Technology (May 2026 - Sep 2027)
-  - Began the foundation coursework on 23 May 2026 as part of the admissions process. Following admission approval, submission of the required documents, academic credential verification, and completion of the enrolment requirements, I officially enrolled in the program on 20 July 2026.
-- **Bachelor of Science in Physics**, Kafr El-Sheikh University (2019 - 2023)
-  - Our graduation project focuses on the development of a laser-controlled alert circuit, and studying some of its applications, including security systems, and measuring the level of wheat stored in silos, and by adjusting the sensitivity of the device to detect the absence of natural light, it can be used to turn on the street lamps automatically when it becomes dark outside.
-- **Specialization Diploma in Software Engineering**, Coursera (2024 - 2025)
-  - IBM's Applied Software Engineering Fundamentals - Specialization
-  - The Hong Kong University of Science and Technology's Software Engineering - Specialization
-  - IBM's Introduction to DevOps - Course
+## Games
 
-## Certifications
-- [Certified Front-End Developer (React)](https://www.hackerrank.com/certificates/f61306392d7e), HackerRank (01 January, 2024)
-- [Certified Software Engineer](https://www.hackerrank.com/certificates/6b5ffb36bfb2), HackerRank (08 January, 2024)
-- [Certified GraphQL Developer - Associate](https://www.apollographql.com/tutorials/certifications/5327ae60-dfe7-4806-91ae-3406fe7adb80), Apollo GraphQL (04 November, 2024)
-- [Certified Redis Developer](https://www.credential.net/00896d45-9c22-4b22-841f-86c5566011f4#acc.6bJwcRey), Redis University (09 April, 2024)
-- [Certified Cypress Professional](https://www.testmuai.com/certifications/testmuai-certified/C101-9SXI76.png), LambdaTest (04 September, 2025)
-- [GitHub Foundations Certificate Exam](https://learn.microsoft.com/en-gb/users/ahmedsaber-5944/credentials/bc7f1872efdd0aae), Microsoft (23 June, 2026)
-- [Certified English Proficiency (B2 Upper Intermediate)](https://cert.efset.org/en/9ZFJSA), EF SET (16 January, 2026)
-- [Client Needs and Software Requirements](https://www.coursera.org/account/accomplishments/verify/J251BDS6VRCJ), University of Alberta (28 November, 2026)
+Small browser games built over weekends, just for fun.
+
+### Eggplant Intelligence
+
+A deduction puzzle: find every hidden eggplant using logic alone.
+
+Eggplant Intelligence is a browser puzzle in the spirit of Sudoku and logic grids. Each level hides eggplants on a colored board, and nothing is shown at the start. You find them by deduction, not by guessing.
+
+There are four levels, from a 5×5 warm-up to an 8×8 expert board, and each has exactly one valid solution. Finishing a level unlocks the next, and progress is saved in the browser.
+
+It is plain HTML, CSS and JavaScript, with no build step and no libraries. The eggplant and heart drawings are embedded as SVG, so the game looks the same on every device.
+
+How to play:
+- Every row, every column and every colored region has exactly one eggplant.
+- Eggplants never touch, not even diagonally.
+- Click or tap once to mark a cell with ×. It's only a note and costs nothing.
+- Double-click or double-tap to uncover a cell. An eggplant scores a point; an empty cell costs one of your 3 lives.
+
+Tech: JavaScript, HTML, CSS, SVG, localStorage
+
+Demo: https://ahmed0saber.github.io/eggplant-intelligence/
+GitHub: https://github.com/ahmed0saber/eggplant-intelligence
+
+### Dev Duel
+
+A card battle against an AI, where machines fight and software concepts are the traps.
+
+Dev Duel is a human vs AI card battle. Machines are the bodies on the field, and software engineering concepts are the traps: Git Merge fuses two machines, Git Conflict answers it, and Rate Limiter, Firewall and Deadlock hold your opponent back.
+
+The interface never decides the rules. You and the AI both send actions to the same game engine, which updates the state that the screen draws.
+
+The AI plays by looking ahead: it lists every legal move, simulates each one on a copy of the game, scores the result and picks the best. An AI Debugger tab in the sidebar shows the moves it weighed, their scores and why it chose one.
+
+How to play:
+- Each turn runs Draw, Main, Battle and End phases.
+- In the Main phase, summon a machine and set traps from your hand.
+- Fuse compatible machines into stronger frames from the Extra Pool.
+- Attack in the Battle phase and bring the AI's 8000 HP down to zero.
+
+Tech: JavaScript, ES Modules, Game AI, HTML, CSS
+
+Demo: https://dev-duel.pages.dev/
+GitHub: https://github.com/ahmed0saber/dev-duel
+
+### Air Steering Wheel
+
+An arcade racer you steer by holding an imaginary wheel up to your webcam.
+
+Air Steering Wheel is a browser arcade racer with no controller. Hold your hands up as if gripping a steering wheel, and the webcam turns the tilt between your palms into steering. Dodge traffic, collect coins and chase your best score.
+
+Hand tracking runs in the browser with MediaPipe, and the video never leaves your device. A short calibration learns where "straight" is, and smoothing plus a dead zone keep the car from jittering.
+
+The road, cars and coins are drawn on a canvas, and every sound effect is synthesized with the Web Audio API, so there are no image or audio files. No camera? The keyboard works too, and touch screens get on-screen buttons.
+
+How to play:
+- Choose Play with camera, allow access and show both palms to the camera.
+- Hold the imaginary wheel straight for a second to calibrate, and the race starts.
+- Turn the wheel left or right to steer.
+- Or use the keyboard: A/D or arrows to steer, W to speed up, S to brake, Space to pause.
+
+Tech: JavaScript, MediaPipe, Computer Vision, Canvas, Web Audio API
+
+Demo: https://webcam-controlled-racing-game.pages.dev/
+GitHub: https://github.com/ahmed0saber/webcam-controlled-racing-game
 
 ## Open Source
-- [Glide.js](https://github.com/glidejs/glide) (contributor): A dependency-free JavaScript ES6 slider and carousel. It's lightweight, flexible and fast. Designed to slide. No less, no more.
-- [TheAlgorithms](https://github.com/TheAlgorithms/website) (contributor): The Algorithms website providing GitHub's largest open-source algorithm library.
-- [Quran Mailer](https://github.com/ahmed0saber/quran_mailer) (maintainer): Quran Mailer is an open-source Quran mailing free service, where you can subscribe with your email address to receive a Quranic verse daily.
-- [Saber-Toast.js](https://github.com/ahmed0saber/saber-toast) (maintainer): Saber-Toast.js is an open-source JavaScript library built to handle all your toasts simply.
 
-## Writing & Teaching
-### YouTube (@ahmed0saber, 1.86K subscribers, 86 videos)
-- [Figma for Developers](https://youtube.com/playlist?list=PLNknCqb-phEgnGemDwYNK-9jN1iCT7Xej&si=Vu8W3GMcbJogaTgu): Learn how to use Figma as a frontend developer, from navigating designs and extracting assets to understanding responsive layouts, and more.
-- [Web Accessibility 101](https://youtube.com/playlist?list=PLNknCqb-phEjLVnCbtVTJnWYml0zRvt5Y&si=7_lqFSygZEMsTxxG): In this course, Ahmed Saber explains the importance of web accessibility, explores different types of disabilities that can impact user experiences, and demonstrates practical techniques to build inclusive websites.
-- [Contributing to Open Source Projects](https://youtube.com/playlist?list=PLNknCqb-phEjNHT607vp-4e4o3wgK9SoN&si=sd6GpwX2bJ_2RdV9): Complete guide to contributing to open source projects, including finding projects, making pull requests, and collaborating with other developers.
-- [Frontend Features to include in your Next Website](https://youtube.com/playlist?list=PLNknCqb-phEid1ReB-C51t4f_XP0uANES&si=gYuTISAlRXSvsclV): Explore various frontend features and techniques to enhance user experience and performance in your web applications.
-- [Podcast for Software Developers](https://youtube.com/playlist?list=PLNknCqb-phEjGKheIyrNwECpeE1C65nff&si=kdhxkoPypJ-ZNz01): Join us for insightful discussions on software development, industry trends, and career advice for developers.
+### Glide.js
+contributor; 7628 stars; 780 forks
 
-### Articles
-- [Multi-Threading With The Single-Threaded JavaScript](https://eqraatech.com/multi-threading-with-the-single-threaded-javascript/) (EqraaTech, 28 Mar, 2024): Exploring how JavaScript handles multi-threading using Web Workers, with practical examples and performance considerations.
-- [Cross-Tab Communication with Broadcast Channel API](https://eqraatech.com/cross-tab-communication-with-broadcast-channel-api/) (EqraaTech, 27 Feb, 2025): Exploring the Broadcast Channel API for seamless communication between browser tabs, with practical examples and use cases.
-- [CSS Sprites](https://eqraatech.com/css-sprites/) (EqraaTech, 5 Mar, 2024): Comprehensive guide to CSS sprites, covering techniques, benefits, and implementation strategies.
-- [Flexbox vs. Grid in CSS](https://eqraatech.com/flexbox-vs-grid-in-css/) (EqraaTech, 9 Dec, 2024): Comparative analysis of Flexbox and Grid layout systems in CSS, with practical examples and use cases.
-- [How to write better Git commit messages](https://dev.to/ahmed0saber/how-to-write-better-git-commit-messages--40al) (Dev.to, Mar 26, 2023): Comprehensive guide to writing effective Git commit messages, covering best practices and common pitfalls.
-- [How to gain experience without work](https://ahmed0saber.medium.com/how-to-gain-experience-without-work-4dc954627a45) (Medium, Mar 23, 2023): Practical strategies for gaining experience and building skills without traditional employment.
+A dependency-free JavaScript ES6 slider and carousel. It's lightweight, flexible and fast. Designed to slide. No less, no more.
 
-## Journey
-Born in 2001. Building software before 2014. Releasing software since 2017.
+Ahmed's contribution: Refactored the entire codebase efficiently.
 
-I've been building software from an early age. Although much of my earliest work was created locally and is no longer available, my verifiable online journey dates back to 2014, when I created my developer account on Kongregate, at just 13 years old. By then, I had already been experimenting with game development for some time.
+Tech: JavaScript, Refactoring
 
-I began by creating games with Scratch, GameMaker Studio, and Construct 2. In 2017, I published my first online game on Kongregate, built with Construct 2, marking my first public software release.
+Link: https://github.com/glidejs/glide
 
-In 2018, I transitioned from no-code and low-code game development to writing code, learning C++ fundamentals and strengthening my understanding of computer science. By 2020, I had started sharing code publicly on Pastebin, created my GitHub account, and published a mobile application built with Sketchware on itch.io.
+### TheAlgorithms
+contributor; 936 stars; 202 forks
 
-In 2021, I expanded into web development by building my first full-stack web application, a Google Forms clone built with native PHP, MySQL, and vanilla JavaScript, and deployed to Heroku, followed by an anonymous messaging platform inspired by Sarahah. These projects marked the beginning of my journey into modern web development.
+The Algorithms website providing GitHub's largest open-source algorithm library.
 
-In 2022, while still a university student, I began working as a full-time frontend developer, turning a lifelong passion into a profession.
+Ahmed's contribution: Improved the website's accessibility and readability for Arabic-speaking users. Configured all external links to open in a new tab to preserve the integrity of the SPA routing. Standardized the height of algorithm cards within each row for a consistent layout.
 
-I graduated in 2023 with a Bachelor's degree in Physics from the Faculty of Science, Kafr El-Sheikh University. My journey from game development to software engineering has shaped my approach to continuous learning, problem-solving, and building products that create real value.
+Tech: Next.js, Material UI, i18n, React.js
 
-The journey continues, but I just wanted to share how it started!
+Link: https://github.com/TheAlgorithms/website
 
-- **Pre-2014 — Early Beginnings**: Started building software locally, experimenting with game development using Scratch, GameMaker Studio, and Construct 2.
-- **2014 — First Online Presence**: Created developer account on Kongregate at age 13, marking the start of a verifiable online journey.
-- **2017 — First Public Release**: Published first online game on Kongregate, built with Construct 2 — the first public software release.
-- **2018 — Transition to Code**: Moved from no-code/low-code game development to writing actual code, learning C++ and computer science fundamentals.
-- **2020 — Open Source & Mobile**: Started sharing code on Pastebin, created GitHub account, and published a mobile app built with Sketchware on itch.io.
-- **2021 — Web Development**: Built first full-stack web application — a Google Forms clone with PHP, MySQL, and vanilla JavaScript, deployed on Heroku.
-- **2022 — Professional Career**: Began working as a full-time frontend developer while still a university student, turning passion into profession.
-- **2023 — Graduation**: Graduated with a Bachelor's degree in Physics from Kafr El-Sheikh University.
-- **Present — The Journey Continues**: The journey continues, but I just wanted to share how it started!
+### Quran Mailer
+maintainer; 8 stars; 12 forks
+
+Quran Mailer is an open-source Quran mailing free service, where you can subscribe with your email address to receive a Quranic verse daily.
+
+Highlight: In April 12, 2024: Quran Mailer has been accepted as an open-source project in JetBrains program.
+
+Tech: Next.js, Jest, MongoDB, Node.js, Logging, Cron Jobs, React.js
+
+Link: https://github.com/ahmed0saber/quran_mailer
+
+### Saber-Toast.js
+maintainer; 23 stars; 4 forks
+
+Saber-Toast.js is an open-source JavaScript library built to handle all your toasts simply.
+
+Highlight: In December 22, 2022: Saber-Toast.js has been recognized by CSS Script as a "Stylish Toast Notification Library" that supports RTL languages.
+
+Tech: HTML & CSS, JavaScript
+
+Link: https://github.com/ahmed0saber/saber-toast
+
+## Build Your Own X
+
+Hands-on projects where Ahmed rebuilds popular tools and systems from scratch.
+
+### Redis Clone
+
+A lightweight, in-memory data structure store for Node.js inspired by Redis
+
+GitHub: https://github.com/ahmed0saber/build-your-own-redis
+
+### Template Engine
+
+A minimal template engine built with JavaScript and Node.js
+
+GitHub: https://github.com/ahmed0saber/build-your-own-template-engine
+
+### CLI Tool
+
+A simple, lightweight static blog generator that converts Markdown files into a styled HTML blog
+
+GitHub: https://github.com/ahmed0saber/build-your-own-cli-tool--markdown-blog-generator
+
+### NPM Library
+
+A light-weight JavaScript library providing essential color manipulation utilities
+
+GitHub: https://github.com/ahmed0saber/saber-colors
+
+### Scratch Clone
+
+A Scratch-inspired visual block programming engine built with vanilla JavaScript, featuring drag-and-drop blocks that snap together and an interpreter that builds an AST and highlights blocks as they run
+
+Demo: https://ahmed0saber.github.io/scratch-clone--block-programming-engine/
+GitHub: https://github.com/ahmed0saber/scratch-clone--block-programming-engine
+
+## Books
+
+A curated selection of books Ahmed enjoyed, not every book he has read.
+
+### Clean Architecture
+by Robert C. Martin; rated 4.9/5
+
+Designing flexible, scalable software with independent, maintainable architecture. It explains SOLID, component principles and the dependency rule, showing how to keep business rules independent of frameworks, databases and the UI.
+
+### Micro Frontends in Action
+by Michael Geers; rated 4.9/5
+
+Build scalable frontend applications using independent, modular micro frontends. It covers splitting a frontend by team ownership, server- and client-side composition, routing, communication between parts, and keeping performance and design consistent.
+
+### Dive Into Design Patterns
+by Alexander Shvets; rated 4.9/5
+
+Learn practical design patterns with clear examples and illustrations. It walks through the classic creational, structural and behavioral patterns, with the OOP and SOLID basics behind them and guidance on when each one fits.
+
+### Grokking Algorithms
+by Aditya Bhargava; rated 4.9/5
+
+Understand common algorithms through visual explanations and practical examples. Binary search, recursion, quicksort, hash tables, graph search, Dijkstra's algorithm and dynamic programming are explained with friendly drawings instead of heavy math.
+
+### Eloquent JavaScript
+by Marijn Haverbeke; rated 4.9/5
+
+Comprehensive guide to modern JavaScript, programming, and web development. It goes from values and functions to higher-order functions, objects, asynchronous code, the DOM and Node.js, with exercises and small projects along the way.
+
+### Architecting Accessibility
+by Christopher Porter; rated 4.8/5
+
+Learn practical web accessibility through real-world scenarios and examples. It shows how to build accessibility into everyday work, from semantic markup and keyboard support to screen readers, instead of treating it as a final checklist.
+
+### Working Effectively With Legacy Code
+by Michael C. Feathers; rated 4.6/5
+
+Safely modify, test, and improve existing legacy codebases. It treats legacy code as code without tests and gives concrete techniques, like seams and characterization tests, for breaking dependencies and getting it under test before changing it.
+
+### Web Security for Developers
+by Malcolm McDonald; rated 4.6/5
+
+Protect web applications from common vulnerabilities and security threats. It explains attacks such as XSS, CSRF, SQL injection and session hijacking in plain language, along with the practical defenses developers should build in.
+
+### Grokking Data Structures
+by Marcello La Rocca; rated 4.5/5
+
+Learn essential data structures with intuitive explanations and visuals. Arrays, linked lists, stacks, queues, hash tables, trees, heaps and graphs are compared by their trade-offs, so it's clear which one to reach for.
+
+### Clean Code
+by Robert C. Martin; rated 4.4/5
+
+Writing readable, maintainable, and professional code through best practices. It covers meaningful names, small functions, comments, formatting, error handling and unit tests, with case studies that refactor messy code step by step.
+
+### Data Structures and Algorithms with JavaScript
+by Michael McMillan; rated 4.2/5
+
+Master DSA concepts using JavaScript implementations and exercises. It implements lists, stacks, queues, linked lists, dictionaries, hashing, sets, binary trees and graphs, then covers sorting and searching algorithms.
+
+### You Don't Know JS
+by Kyle Simpson; rated 4/5
+
+Deep dive into JavaScript's core concepts and hidden behaviors. The series digs into scope and closures, this and prototypes, types and coercion, and async patterns, explaining how the language really works rather than just how to use it.
+
+## YouTube
+
+Channel @ahmed0saber: 1.86K subscribers, 29.5K views, 86 videos.
+
+### Figma for Developers
+March 1, 2026; 01:24:11; 1.2K views
+
+Learn how to use Figma as a frontend developer, from navigating designs and extracting assets to understanding responsive layouts, and more.
+
+Topics: Figma, UI/UX, Responsive Design, Frontend
+
+Link: https://youtube.com/playlist?list=PLNknCqb-phEgnGemDwYNK-9jN1iCT7Xej&si=Vu8W3GMcbJogaTgu
+
+### Web Accessibility 101
+August 21, 2025; 02:24:37; 1.6K views
+
+In this course, Ahmed Saber explains the importance of web accessibility, explores different types of disabilities that can impact user experiences, and demonstrates practical techniques to build inclusive websites.
+
+Topics: Web Accessibility, UI/UX, Frontend
+
+Link: https://youtube.com/playlist?list=PLNknCqb-phEjLVnCbtVTJnWYml0zRvt5Y&si=7_lqFSygZEMsTxxG
+
+### Contributing to Open Source Projects
+July 26, 2023; 01:52:13; 5.0K views
+
+Complete guide to contributing to open source projects, including finding projects, making pull requests, and collaborating with other developers.
+
+Topics: Git, GitHub, Open Source
+
+Link: https://youtube.com/playlist?list=PLNknCqb-phEjNHT607vp-4e4o3wgK9SoN&si=sd6GpwX2bJ_2RdV9
+
+### Frontend Features to include in your Next Website
+November 17, 2023; 01:06:15; 1.7K views
+
+Explore various frontend features and techniques to enhance user experience and performance in your web applications.
+
+Topics: HTML & CSS, JavaScript, Front-End
+
+Link: https://youtube.com/playlist?list=PLNknCqb-phEid1ReB-C51t4f_XP0uANES&si=gYuTISAlRXSvsclV
+
+### Podcast for Software Developers
+November 15, 2023; 03:54:01; 2.2K views
+
+Join us for insightful discussions on software development, industry trends, and career advice for developers.
+
+Topics: Tutorial Hell, Responsive Design, Tech Stack, Project Ideas, Software Development, Career Advice
+
+Link: https://youtube.com/playlist?list=PLNknCqb-phEjGKheIyrNwECpeE1C65nff&si=kdhxkoPypJ-ZNz01
+
+## Articles
+
+### Multi-Threading With The Single-Threaded JavaScript
+EqraaTech; 28 Mar, 2024; 2 min read
+
+Exploring how JavaScript handles multi-threading using Web Workers, with practical examples and performance considerations.
+
+Topics: JavaScript, Multi-Threading, Web Workers
+
+Link: https://eqraatech.com/multi-threading-with-the-single-threaded-javascript/
+
+### Cross-Tab Communication with Broadcast Channel API
+EqraaTech; 27 Feb, 2025; 5 min read
+
+Exploring the Broadcast Channel API for seamless communication between browser tabs, with practical examples and use cases.
+
+Topics: JavaScript, Web APIs, Broadcast Channel
+
+Link: https://eqraatech.com/cross-tab-communication-with-broadcast-channel-api/
+
+### CSS Sprites
+EqraaTech; 5 Mar, 2024; 3 min read
+
+Comprehensive guide to CSS sprites, covering techniques, benefits, and implementation strategies.
+
+Topics: CSS, Web Design, Performance
+
+Link: https://eqraatech.com/css-sprites/
+
+### Flexbox vs. Grid in CSS
+EqraaTech; 9 Dec, 2024; 5 min read
+
+Comparative analysis of Flexbox and Grid layout systems in CSS, with practical examples and use cases.
+
+Topics: CSS, Web Design
+
+Link: https://eqraatech.com/flexbox-vs-grid-in-css/
+
+### How to write better Git commit messages
+Dev.to; Mar 26, 2023; 2 min read
+
+Comprehensive guide to writing effective Git commit messages, covering best practices and common pitfalls.
+
+Topics: Git, Version Control
+
+Link: https://dev.to/ahmed0saber/how-to-write-better-git-commit-messages--40al
+
+### How to gain experience without work
+Medium; Mar 23, 2023; 2 min read
+
+Practical strategies for gaining experience and building skills without traditional employment.
+
+Topics: Career Development, Experience
+
+Link: https://ahmed0saber.medium.com/how-to-gain-experience-without-work-4dc954627a45
 
 ## FAQ
+
 ### What does Ahmed Saber specialize in?
+
 Ahmed Saber is a front-end software engineer specializing in React, Next.js and TypeScript, with 4+ years of professional experience. The work centers on fast, accessible and maintainable user interfaces, from component architecture and state management to performance, internationalization and micro-frontends.
 
 ### Where is Ahmed Saber based, and which international teams has Ahmed worked with?
+
 Ahmed Saber is based in Egypt (UTC+2). Ahmed has worked remotely with product teams in Saudi Arabia (V For Technology), the UAE (Valinteca, Dubai), Qatar (Orizon PR & Marketing, Doha) and India (Across The Globe, Bengaluru), and in a hybrid setup with EraaSoft in Cairo.
 
 ### What kind of products has Ahmed Saber built?
+
 E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends) and Gym Tracker (an offline-first progressive web app).
 
 ### How does Ahmed Saber approach performance and accessibility?
+
 Performance is treated as a product feature. On Intern2Grow, Ahmed moved the site to static site generation, migrated hosting to Cloudflare before hitting Vercel's serverless limits (98,000 of 100,000 monthly invocations), and split the backend into a Hono and Deno API with Deno KV caching. Accessibility is part of the same standard, and Ahmed teaches it in the Web Accessibility 101 series on YouTube.
 
 ### Does Ahmed Saber teach or mentor developers?
+
 Yes. Ahmed has been a frontend instructor at EraaSoft, mentored junior and intern developers at Valinteca, publishes programming tutorials on YouTube (@ahmed0saber), and writes articles on EqraaTech, dev.to and Medium.
 
 ### What is the best way to reach Ahmed Saber?
+
 By email at ahmed0saber33@gmail.com or on LinkedIn (linkedin.com/in/ahmed0saber). All channels are listed in the Let's Connect section.
 
 ## Links & Contact
-- [GitHub](https://github.com/ahmed0saber)
-- [LinkedIn](https://www.linkedin.com/in/ahmed0saber/)
-- [YouTube](https://youtube.com/@ahmed0saber)
-- [Telegram](https://t.me/ahmed0saber_channel)
-- [Facebook](https://www.facebook.com/profile.php?id=100092736532709)
-- [Email](mailto:ahmed0saber33@gmail.com)
-- [Portfolio](https://ahmed0saber.pages.dev/)
+
+- [GitHub](https://github.com/ahmed0saber) (@ahmed0saber; 345 followers): Follow my open source work and code repositories
+- [LinkedIn](https://www.linkedin.com/in/ahmed0saber/) (/in/ahmed0saber; 43K followers): Connect professionally and see my career journey
+- [YouTube](https://youtube.com/@ahmed0saber) (@ahmed0saber; 1.86K followers): Subscribe for programming tutorials and tech content
+- [Telegram](https://t.me/ahmed0saber_channel) (@ahmed0saber_channel; 4.2K followers): Join my channel for quick tips and updates
+- [Facebook](https://www.facebook.com/profile.php?id=100092736532709) (@Ahmed Saber; 9.8K followers): Connect with me on Facebook for updates and discussions
+- [Email](mailto:ahmed0saber33@gmail.com) (ahmed0saber33@gmail.com): Contact me for collaborations or inquiries
+- [dev.to](https://dev.to/ahmed0saber) (@ahmed0saber): Technical articles on dev.to
+- [Medium](https://ahmed0saber.medium.com) (@ahmed0saber): Articles on Medium

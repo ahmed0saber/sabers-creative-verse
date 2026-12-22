@@ -1,17 +1,85 @@
 "use client";
 
-import articles from "@/data/articles";
 import developerDetails from "@/data/developer-details";
-import education from "@/data/education";
-import experience from "@/data/experience";
-import openSourceProjects from "@/data/opensource-projects";
-import projects from "@/data/projects";
 import journey from "@/data/journey";
-import certifications from "@/data/certifications";
-import skillsCategories from "@/data/skills";
-import socialPlatforms from "@/data/social-platforms";
-import youtubeContent from "@/data/youtube-content";
+import {
+  allSections,
+  itemToMarkdown,
+  sections,
+  slugify,
+  type PortfolioSection,
+  type SectionKey,
+} from "@/lib/portfolio";
 import { useState, useRef, useEffect } from "react";
+
+// Sections with an `ls` command, and what `help` says about each.
+const listed: [SectionKey, string][] = [
+  ["skills", "List technical skills"],
+  ["experience", "List work experience"],
+  ["education", "List educational background"],
+  ["certifications", "List certifications"],
+  ["projects", "List projects"],
+  ["games", "List games"],
+  ["open-source", "List open source contributions"],
+  ["build-your-own-x", "List tools rebuilt from scratch"],
+  ["books", "List recommended books"],
+  ["youtube", "List YouTube playlists"],
+  ["articles", "List published articles"],
+];
+
+const helpLine = (command: string, description: string) =>
+  `  ${command.padEnd(21)}- ${description}`;
+
+/** A section as a tree: one branch per item, its details indented below. */
+const listSection = (section: PortfolioSection) => [
+  `${section.title}:`,
+  ...(section.note ? [section.note] : []),
+  "",
+  ...section.items.flatMap((item, i) => {
+    const last = i === section.items.length - 1;
+    const indent = last ? "    " : "│   ";
+    return [
+      `${last ? "└──" : "├──"} ${item.title}`,
+      ...[item.meta, item.summary, item.url]
+        .filter(Boolean)
+        .map((line) => `${indent}${line}`),
+    ];
+  }),
+  "",
+];
+
+const catItems = allSections
+  .filter((section) => section.key !== "quick-facts")
+  .flatMap((section) => section.items);
+
+/** Prints any item by title, id ("books/clean-code") or part of its title. */
+const cat = (name: string) => {
+  const section = allSections.find((s) => s.key === name.replace(/\/$/, ""));
+  if (section) {
+    const command = listed.some(([key]) => key === section.key)
+      ? `ls ${section.key}`
+      : "help";
+    return [`cat: ${name}: Is a directory. Try "${command}"`, ""];
+  }
+
+  const slug = slugify(name);
+  const exact = catItems.filter(
+    (item) => item.id === name || slugify(item.title) === slug,
+  );
+  const matches = exact.length
+    ? exact
+    : catItems.filter((item) => slug && slugify(item.title).includes(slug));
+
+  if (matches.length === 1) return [itemToMarkdown(matches[0]), ""];
+  if (matches.length > 1) {
+    return [
+      `cat: ${name}: matches ${matches.length} files:`,
+      ...matches.map((item) => `  cat ${item.id}`),
+      "",
+    ];
+  }
+  return [`cat: ${name}: No such file or directory`, ""];
+};
 
 const HackerMode = () => {
   const [input, setInput] = useState("");
@@ -26,26 +94,21 @@ const HackerMode = () => {
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const commands = {
+  const commands: Record<string, () => string[]> = {
     help: () => [
       "Available commands:",
-      "  whoami             - About Ahmed Saber",
-      "  ls skills          - List technical skills",
-      "  ls experience      - List work experience",
-      "  ls education       - List educational background",
-      "  ls certifications  - List certifications",
-      "  ls projects        - List projects",
-      "  cat <project>      - View project details",
-      "  ls open-source     - List open source contributions",
-      "  ls youtube         - List YouTube videos",
-      "  ls articles        - List published articles",
-      "  journey            - View programming journey",
-      "  contact            - Get contact information",
-      "  clear              - Clear terminal",
-      "  history            - Show command history",
-      "  pwd                - Show current directory",
-      "  date               - Show current date",
-      "  uname              - System information",
+      helpLine("whoami", "About Ahmed Saber"),
+      helpLine("facts", "Quick facts"),
+      ...listed.map(([key, description]) => helpLine(`ls ${key}`, description)),
+      helpLine("cat <name>", "View any item in detail, e.g. cat dev duel"),
+      helpLine("journey", "View programming journey"),
+      helpLine("faq", "Frequently asked questions"),
+      helpLine("contact", "Get contact information"),
+      helpLine("clear", "Clear terminal"),
+      helpLine("history", "Show command history"),
+      helpLine("pwd", "Show current directory"),
+      helpLine("date", "Show current date"),
+      helpLine("uname", "System information"),
       "",
     ],
     whoami: () => [
@@ -55,100 +118,19 @@ const HackerMode = () => {
       developerDetails.description,
       "",
     ],
-    "ls skills": () => [
-      "Technical Skills:",
-      skillsCategories
-        .map((category, i) => [
-          `${i === skillsCategories.length - 1 ? "└──" : "├──"} ${category.name}:\n`,
-          ...category.skills
-            .map((skill, j) => [
-              `${j === category.skills.length - 1 ? "    └──" : "    ├──"} ${skill.name}\n`,
-            ])
-            .flat(),
-        ])
-        .flat(),
-      "",
-    ],
-    "ls experience": () => [
-      "Experience:",
-      ...experience
-        .map((exp, i) => [
-          `${i === experience.length - 1 ? "└──" : "├──"} ${exp.company} (${exp.title})`,
-          `    Duration: ${exp.period.join(" & ")}`,
-          `    Description: ${exp.description}`,
-        ])
-        .flat(),
-      "",
-    ],
-    "ls education": () => [
-      "Education:",
-      ...education
-        .map((edu, i) => [
-          `${i === education.length - 1 ? "└──" : "├──"} ${edu.institution} (${edu.degree})`,
-          `    Duration: ${edu.period}`,
-        ])
-        .flat(),
-      "",
-    ],
-    "ls certifications": () => [
-      "Certifications:",
-      ...certifications
-        .map((cert, i) => [
-          `${i === certifications.length - 1 ? "└──" : "├──"} ${cert.title}`,
-          `    Organization: ${cert.organization} (${cert.date})`,
-          `    Verify: ${cert.verifyUrl}`,
-        ])
-        .flat(),
-      "",
-    ],
-    "ls projects": () => [
-      "Projects:",
-      ...projects.map(
-        (project, i) =>
-          `${i === projects.length - 1 ? "└──" : "├──"} ${project.title}/`,
-      ),
-      "",
-      'Use "cat <project-name>" for details',
-      "",
-    ],
-    "ls open-source": () => [
-      "Open Source Contributions:",
-      ...openSourceProjects.map(
-        (project, i) =>
-          `${i === openSourceProjects.length - 1 ? "└──" : "├──"} ${project.title} (${project.githubUrl})`,
-      ),
-      "",
-    ],
-    "ls youtube": () => [
-      "YouTube Content:",
-      `📺 Channel: ${youtubeContent.channelStats.handle}`,
-      "📊 Channel Stats:",
-      `  Subscribers: ${youtubeContent.channelStats.subscribers}`,
-      `  Total Views: ${youtubeContent.channelStats.totalViews}`,
-      `  Videos: ${youtubeContent.channelStats.videosCount}`,
-      "",
-      "Recent Videos:",
-      ...youtubeContent.videos
-        .map((video, i) => [
-          `${i === youtubeContent.videos.length - 1 ? "└──" : "├──"} ${video.title}`,
-          `    Views: ${video.views} | Duration: ${video.duration}`,
-          `    Published: ${video.publishedAt}`,
-        ])
-        .flat(),
-      "",
-    ],
-    "ls articles": () => [
-      "Published Articles:",
-      ...articles
-        .map((article, i) => [
-          `${i === articles.length - 1 ? "└──" : "├──"} ${article.title}`,
-          `    Platform: ${article.platform}`,
-          `    Date: ${article.publishedAt}`,
-          `    URL: ${article.url}`,
-        ])
-        .flat(),
-      "",
-    ],
+    facts: () => listSection(sections["quick-facts"]),
+    faq: () => listSection(sections.faq),
+    ...Object.fromEntries(
+      listed.map(([key]) => [
+        `ls ${key}`,
+        () => [
+          ...listSection(sections[key]),
+          ...(sections[key].items.some((item) => item.body)
+            ? ['Use "cat <name>" for details', ""]
+            : []),
+        ],
+      ]),
+    ),
     journey: () => [
       journey.headline,
       "",
@@ -167,23 +149,16 @@ const HackerMode = () => {
       ),
       "",
     ],
-    contact: () => [
-      "Contact Information:",
-      ...socialPlatforms.map(
-        (platform, i) =>
-          `${i === socialPlatforms.length - 1 ? "└──" : "├──"} ${platform.name}: ${platform.url} (${platform.handle})`,
-      ),
-      "",
-    ],
+    contact: () => listSection(sections.connect),
     clear: () => {
       setOutput([]);
       return [];
     },
     history: () => [
       "Command History:",
-      history.length > 0
+      ...(history.length > 0
         ? history.map((cmd, i) => `  ${i + 1}. ${cmd}`)
-        : "  No commands executed yet.",
+        : ["  No commands executed yet."]),
       "",
     ],
     pwd: () => ["/home/ahmed/portfolio", ""],
@@ -191,40 +166,15 @@ const HackerMode = () => {
     uname: () => ["Ahmed Saber Portfolio Terminal v1.0.0 (Linux x86_64)", ""],
   };
 
-  // Handle cat command for project details
-  const handleCatCommand = (projectName: string) => {
-    const project = projects.find(
-      (p) =>
-        p.title.toLowerCase() === projectName ||
-        p.title.toLowerCase().includes(projectName),
-    );
-    if (project) {
-      return [
-        `# ${project.title}`,
-        "",
-        `Description: ${project.details ?? project.description}`,
-        `Technologies: ${project.tags.join(", ")}`,
-        "",
-        `GitHub: ${project.githubUrl}`,
-        `Demo: ${project.demoUrl}`,
-        "\n",
-        `Project Story:\n${project.story}`,
-        "",
-      ];
-    }
-    return [`cat: ${projectName}: No such file or directory`, ""];
-  };
-
   const executeCommand = (cmd: string) => {
     const trimmedCmd = cmd.trim().toLowerCase();
 
     // Handle cat command
     if (trimmedCmd.startsWith("cat ")) {
-      const projectName = trimmedCmd.substring(4).trim();
-      const result = handleCatCommand(projectName);
+      const result = cat(trimmedCmd.substring(4).trim());
       setOutput((prev) => [...prev, `$ ${cmd}`, ...result]);
-    } else if (commands[trimmedCmd as keyof typeof commands]) {
-      const result = commands[trimmedCmd as keyof typeof commands]();
+    } else if (Object.hasOwn(commands, trimmedCmd)) {
+      const result = commands[trimmedCmd]();
       setOutput((prev) => [...prev, `$ ${cmd}`, ...result]);
     } else if (trimmedCmd === "") {
       setOutput((prev) => [...prev, "$"]);
@@ -254,9 +204,13 @@ const HackerMode = () => {
     if (e.key === "Tab" && input.trim()) {
       e.preventDefault();
       const lowerCaseInput = input.trim().toLowerCase();
-      const matchingCommands = Object.keys(commands).filter((cmd) =>
-        cmd.startsWith(lowerCaseInput),
-      );
+      // After "cat ", complete item ids; matching any part of the id lets
+      // "cat duel" find "games/dev-duel".
+      const matchingCommands = lowerCaseInput.startsWith("cat ")
+        ? catItems
+            .filter((item) => item.id.includes(slugify(lowerCaseInput.slice(4))) || item.id.startsWith(lowerCaseInput.slice(4)))
+            .map((item) => `cat ${item.id}`)
+        : Object.keys(commands).filter((cmd) => cmd.startsWith(lowerCaseInput));
       if (matchingCommands.length === 1) {
         setInput(matchingCommands[0]);
       } else if (matchingCommands.length > 1) {
@@ -313,7 +267,7 @@ const HackerMode = () => {
           className="flex-1 overflow-y-auto mb-4 leading-relaxed"
         >
           {output.map((line, index) => (
-            <div key={index} className="whitespace-pre-wrap">
+            <div key={index} className="whitespace-pre-wrap [overflow-wrap:anywhere]">
               {line}
             </div>
           ))}

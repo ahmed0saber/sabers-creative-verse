@@ -20,7 +20,7 @@ export const siteUrl = (
 // Bump this when the content changes. It drives the sitemap's lastModified,
 // the navbar's "Last updated", the footer year and the years of experience.
 // A fixed string (not `new Date()`) keeps every route fully static.
-export const lastUpdated = "2026-12-20";
+export const lastUpdated = "2026-12-22";
 
 // First full-time frontend role (Across The Globe, April 2022).
 const careerStart = "2022-04-01";
@@ -89,6 +89,23 @@ export const profile = {
   languages: ["Arabic", "English"],
 };
 
+// Profiles without a card in the Connect section. Used in JSON-LD and in
+// every text version of the portfolio.
+export const otherProfiles = [
+  {
+    name: "dev.to",
+    handle: "@ahmed0saber",
+    url: "https://dev.to/ahmed0saber",
+    description: "Technical articles on dev.to",
+  },
+  {
+    name: "Medium",
+    handle: "@ahmed0saber",
+    url: "https://ahmed0saber.medium.com",
+    description: "Articles on Medium",
+  },
+];
+
 export const seo = {
   title: `${profile.name} — ${profile.jobTitle} | Egypt & Remote`,
   // Max 160 characters (checked on prebuild by scripts/generate-llms.ts).
@@ -136,6 +153,7 @@ export const quickFacts: QuickFact[] = [
     label: "Core stack",
     value: "React, Next.js, TypeScript, Tailwind CSS, Node.js",
   },
+  { label: "Languages", value: profile.languages.join(", ") },
   {
     label: "Community",
     value: "43K+ LinkedIn followers, YouTube educator, frontend instructor, open-source contributor",

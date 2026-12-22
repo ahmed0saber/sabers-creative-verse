@@ -2,7 +2,7 @@ import certifications from "@/data/certifications";
 import education from "@/data/education";
 import experience from "@/data/experience";
 import socialPlatforms from "@/data/social-platforms";
-import { faqs, lastUpdated, profile, seo, siteUrl } from "@/data/profile";
+import { faqs, lastUpdated, otherProfiles, profile, seo, siteUrl } from "@/data/profile";
 
 const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
@@ -10,8 +10,7 @@ const websiteId = `${siteUrl}/#website`;
 // Profiles that describe the same person, for entity disambiguation.
 const sameAs = [
   ...socialPlatforms.filter((p) => !p.url.startsWith("mailto:")).map((p) => p.url),
-  "https://dev.to/ahmed0saber",
-  "https://ahmed0saber.medium.com",
+  ...otherProfiles.map((p) => p.url),
 ];
 
 const currentEmployer = experience.find((job) =>
