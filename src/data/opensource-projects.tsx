@@ -9,6 +9,7 @@ const openSourceProjects: OpenSourceProject[] = [
         githubUrl: 'https://github.com/glidejs/glide',
         role: 'contributor',
         contributions: 'Refactored the entire codebase efficiently.',
+        pullRequestsUrl: 'https://github.com/glidejs/glide/pulls?q=is%3Apr+state%3Aclosed+author%3Aahmed0saber',
         stars: 7628,
         forks: 780
     },
@@ -20,6 +21,7 @@ const openSourceProjects: OpenSourceProject[] = [
         githubUrl: 'https://github.com/TheAlgorithms/website',
         role: 'contributor',
         contributions: 'Improved the website\'s accessibility and readability for Arabic-speaking users. Configured all external links to open in a new tab to preserve the integrity of the SPA routing. Standardized the height of algorithm cards within each row for a consistent layout.',
+        pullRequestsUrl: 'https://github.com/TheAlgorithms/website/pulls?q=is%3Apr+state%3Aclosed+author%3Aahmed0saber',
         stars: 936,
         forks: 202
     },

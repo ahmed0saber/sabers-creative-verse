@@ -386,9 +386,9 @@ A dependency-free JavaScript ES6 slider and carousel. It's lightweight, flexible
 
 Ahmed's contribution: Refactored the entire codebase efficiently.
 
-Tech: JavaScript, Refactoring
+Ahmed's pull requests: https://github.com/glidejs/glide/pulls?q=is%3Apr+state%3Aclosed+author%3Aahmed0saber
 
-Link: https://github.com/glidejs/glide
+Tech: JavaScript, Refactoring
 
 ### TheAlgorithms
 contributor; 936 stars; 202 forks
@@ -397,9 +397,9 @@ The Algorithms website providing GitHub's largest open-source algorithm library.
 
 Ahmed's contribution: Improved the website's accessibility and readability for Arabic-speaking users. Configured all external links to open in a new tab to preserve the integrity of the SPA routing. Standardized the height of algorithm cards within each row for a consistent layout.
 
-Tech: Next.js, Material UI, i18n, React.js
+Ahmed's pull requests: https://github.com/TheAlgorithms/website/pulls?q=is%3Apr+state%3Aclosed+author%3Aahmed0saber
 
-Link: https://github.com/TheAlgorithms/website
+Tech: Next.js, Material UI, i18n, React.js
 
 ### Quran Mailer
 maintainer; 8 stars; 12 forks

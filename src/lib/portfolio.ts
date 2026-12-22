@@ -242,6 +242,7 @@ export const sections: Record<SectionKey, PortfolioSection> = {
       summary: project.description,
       body: blocks(
         `${project.role === "maintainer" ? "Highlight" : "Ahmed's contribution"}: ${project.contributions}`,
+        project.pullRequestsUrl && `Ahmed's pull requests: ${project.pullRequestsUrl}`,
         `Tech: ${project.tags.join(", ")}`,
       ),
       url: project.githubUrl,

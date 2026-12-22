@@ -8,6 +8,8 @@ interface OpenSourceProject {
     forks: number;
     role: 'maintainer' | 'contributor';
     contributions: string;
+    /** My pull requests, on projects I contribute to. */
+    pullRequestsUrl?: string;
 }
 
 export type { OpenSourceProject };
