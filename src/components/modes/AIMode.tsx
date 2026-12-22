@@ -9,7 +9,8 @@ import {
 } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Send, Loader2, MessageCircle } from "lucide-react";
+import Markdown from "@/components/Markdown";
+import { ChevronDown, Send, Loader2, MessageCircle } from "lucide-react";
 import { quickQuestions } from "@/utils/quickQuestions";
 import {
   AIProxyError,
@@ -73,21 +74,12 @@ const createExchange = (question: string): [ChatMessage, ChatMessage] => {
   ];
 };
 
-/** Writes straight to the page, so streaming doesn't re-render the chat. */
-const showText = (messageId: string, text: string) => {
-  const messageElement = document.getElementById(`msg-${messageId}`);
-  const contentElement = messageElement?.querySelector(".message-content");
-  if (!messageElement || !contentElement) return;
-  contentElement.textContent = text;
-  if (text.trim() !== "") messageElement.classList.remove("hidden");
-};
-
 /** Types out a ready answer, faster for long ones (about 3 seconds at most). */
-const typeOut = async (messageId: string, text: string) => {
+const typeOut = async (text: string, show: (text: string) => void) => {
   const step = Math.max(3, Math.ceil(text.length / 200));
   for (let end = step; end < text.length + step; end += step) {
     await new Promise((resolve) => setTimeout(resolve, 15));
-    showText(messageId, text.slice(0, end));
+    show(text.slice(0, end));
   }
 };
 
@@ -100,8 +92,12 @@ const AIMode = () => {
       timestamp: new Date(),
     },
   ]);
+  // The answer being written. Kept apart from `messages` so that only its own
+  // bubble re-renders, and the chat doesn't scroll, on every piece of text.
+  const [draft, setDraft] = useState<{ id: string; text: string } | null>(null);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [questionsOpen, setQuestionsOpen] = useState(false);
   // Short pause after every answer; blocks typed and quick questions.
   const [cooldown, setCooldown] = useCountdown();
   // The proxy's "retry after" wait when it is rate limiting. Only typed
@@ -128,7 +124,7 @@ const AIMode = () => {
     if (scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages]);
+  }, [messages, questionsOpen]);
 
   const startCooldown = useCallback(
     (seconds = DEFAULT_COOLDOWN) => setCooldown(clampCooldown(seconds)),
@@ -153,7 +149,9 @@ const AIMode = () => {
       const cached = cacheRef.current.get(cacheKey);
 
       if (cached) {
-        await typeOut(assistantMessageId, cached.answer);
+        await typeOut(cached.answer, (text) =>
+          setDraft({ id: assistantMessageId, text }),
+        );
 
         setMessages((prev) =>
           prev.map((msg) =>
@@ -175,7 +173,7 @@ const AIMode = () => {
           signal: controller.signal,
           onDelta: (text) => {
             fullResponse += text;
-            showText(assistantMessageId, fullResponse.trimStart());
+            setDraft({ id: assistantMessageId, text: fullResponse.trimStart() });
           },
         });
 
@@ -211,8 +209,6 @@ const AIMode = () => {
         console.error("Error generating response:", error);
       }
 
-      showText(assistantMessageId, errorMessage);
-
       setMessages((prev) =>
         prev.map((msg) =>
           msg.id === assistantMessageId
@@ -222,6 +218,7 @@ const AIMode = () => {
       );
     } finally {
       abortRef.current = null;
+      setDraft(null);
       setIsLoading(false);
       if (!rateLimited) startCooldown();
     }
@@ -234,12 +231,15 @@ const AIMode = () => {
     const exchange = createExchange(questionText);
     const assistantMessageId = exchange[1].id;
 
+    setQuestionsOpen(false);
     setMessages((prev) => [...prev, ...exchange]);
     setIsLoading(true);
 
     try {
       const answer = getAnswerFn();
-      await typeOut(assistantMessageId, answer);
+      await typeOut(answer, (text) =>
+        setDraft({ id: assistantMessageId, text }),
+      );
 
       setMessages((prev) =>
         prev.map((msg) =>
@@ -251,6 +251,7 @@ const AIMode = () => {
     } catch (error) {
       console.error("Error streaming predefined answer:", error);
     } finally {
+      setDraft(null);
       setIsLoading(false);
       startCooldown();
     }
@@ -261,36 +262,42 @@ const AIMode = () => {
       <div className="h-full flex-1 max-w-2xl mx-auto w-full flex flex-col p-4">
         <ScrollArea className="flex-1 mb-4 border rounded-lg p-4 bg-muted/30">
           <div className="space-y-4">
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                id={`msg-${message.id}`}
-                className={`flex ${message.content === "" ? "hidden" : ""} ${
-                  message.role === "user" ? "justify-end" : "justify-start"
-                }`}
-              >
+            {messages.map((message) => {
+              const text = draft?.id === message.id ? draft.text : message.content;
+              return (
                 <div
-                  className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
-                    message.role === "user"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-foreground border border-border"
+                  key={message.id}
+                  className={`flex ${text === "" ? "hidden" : ""} ${
+                    message.role === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
-                  <p className="text-sm whitespace-pre-wrap break-words message-content">
-                    {message.content}
-                  </p>
-                  <p
-                    className={`text-xs mt-2 ${
+                  <div
+                    className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
                       message.role === "user"
-                        ? "text-primary-foreground/70"
-                        : "text-muted-foreground"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted text-foreground border border-border"
                     }`}
                   >
-                    {mounted ? message.timestamp.toLocaleTimeString() : "\u00a0"}
-                  </p>
+                    {message.role === "user" ? (
+                      <p className="text-sm whitespace-pre-wrap break-words message-content">
+                        {text}
+                      </p>
+                    ) : (
+                      <Markdown text={text} className="text-sm message-content" />
+                    )}
+                    <p
+                      className={`text-xs mt-2 ${
+                        message.role === "user"
+                          ? "text-primary-foreground/70"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      {mounted ? message.timestamp.toLocaleTimeString() : "\u00a0"}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             {isLoading && (
               <div className="flex justify-start">
@@ -304,21 +311,36 @@ const AIMode = () => {
             )}
 
             <div className="flex flex-col gap-2 mt-4 items-start animate-in fade-in slide-in-from-bottom-2">
-              <p className="text-sm text-muted-foreground ml-2">
-                Or pick a quick question:
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {quickQuestions.map(({ label, question, getAnswer }) => (
-                  <Button
-                    key={label}
-                    variant="outline"
-                    size="sm"
-                    disabled={cooldown > 0 || isLoading}
-                    onClick={() => handlePredefinedQuestion(question, getAnswer)}
-                  >
-                    {label}
-                  </Button>
-                ))}
+              <Button
+                variant="ghost"
+                size="sm"
+                className="gap-2 text-muted-foreground"
+                aria-expanded={questionsOpen}
+                aria-controls="quick-questions"
+                onClick={() => setQuestionsOpen((open) => !open)}
+              >
+                Or pick a quick question
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    questionsOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </Button>
+              <div id="quick-questions" className="flex flex-wrap gap-2">
+                {questionsOpen &&
+                  quickQuestions.map(({ label, question, getAnswer }) => (
+                    <Button
+                      key={label}
+                      variant="outline"
+                      size="sm"
+                      disabled={cooldown > 0 || isLoading}
+                      onClick={() =>
+                        handlePredefinedQuestion(question, getAnswer)
+                      }
+                    >
+                      {label}
+                    </Button>
+                  ))}
               </div>
             </div>
 

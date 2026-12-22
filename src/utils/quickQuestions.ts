@@ -3,7 +3,7 @@ import { sections, type SectionKey } from "@/lib/portfolio";
 export interface QuickQuestion {
   label: string;
   question: string;
-  /** Plain text, built from local data without calling the model. */
+  /** Markdown, built from local data without calling the model. */
   getAnswer: () => string;
 }
 
@@ -12,9 +12,9 @@ const answer = (intro: string, keys: SectionKey[], withSummary: boolean, outro: 
     const section = sections[key];
     const items = section.items.map(
       (item) =>
-        `- ${item.title}${item.meta ? ` (${item.meta})` : ""}${withSummary ? `: ${item.summary}` : ""}`,
+        `- **${item.title}**${item.meta ? ` (${item.meta})` : ""}${withSummary ? `: ${item.summary}` : ""}`,
     );
-    return `${keys.length > 1 ? `${section.title}:\n` : ""}${items.join("\n")}`;
+    return `${keys.length > 1 ? `**${section.title}**\n` : ""}${items.join("\n")}`;
   });
   return [intro, ...lists, outro].join("\n\n");
 };
