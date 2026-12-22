@@ -74,7 +74,7 @@ const SkillTile = ({ skill, className, asHeading = false }: { skill: Skill; clas
       <img
         src={`/images/skills/${skill.icon}`}
         alt=""
-        className="inline-block h-10 sm:h-12"
+        className="inline-block h-12"
         width={48}
         height={48}
         loading="lazy"
