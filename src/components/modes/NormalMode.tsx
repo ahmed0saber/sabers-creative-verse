@@ -25,16 +25,16 @@ const NormalMode = () => {
       <div className="pt-[90px]">
         <HeroSection />
         <QuickFactsSection />
-        <JourneySection />
-        <SkillsSection />
         <ExperienceSection />
         <EducationSection />
+        <SkillsSection />
         <CertificationsSection />
         <ProjectsSection />
-        <GamesSection />
         <OpenSourceSection />
         <BuildYourOwnXSection />
         <BooksSection />
+        <GamesSection />
+        <JourneySection />
         <YouTubeSection />
         <ArticlesSection />
         <FAQSection />
