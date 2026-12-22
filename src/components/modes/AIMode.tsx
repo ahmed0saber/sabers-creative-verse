@@ -375,7 +375,7 @@ const AIMode = () => {
               ) : (
                 <>
                   <Send className="h-4 w-4" />
-                  <span className="hidden sm:inline">Send</span>
+                  <span className="sr-only sm:not-sr-only">Send</span>
                 </>
               )}
             </Button>
