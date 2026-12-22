@@ -87,7 +87,7 @@ Engineer SaaS products and client projects at a Saudi-based product company and 
 
 Responsibilities:
 - Engineer production web apps with Next.js and TypeScript
-- Led a product from kickoff to release: customer meetings, code reviews and testing, with Jira and estimates coordinated with the project manager
+- Led one of our products from kickoff to release over more than 12 months: customer meetings, code reviews and testing, with Jira and estimates coordinated with the project manager
 - Turn stakeholder requirements into Jira tasks and subtasks with the project manager
 - Contribute to system-wide technical decisions, and work with mobile engineers when needed for a consistent experience
 - Improve security, technical SEO, accessibility and performance through audits, refactoring and testing
