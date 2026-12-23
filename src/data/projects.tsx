@@ -1,3 +1,4 @@
+import { productionUrl } from "@/data/profile";
 import { Project } from "@/types/Project";
 
 const projects: Project[] = [
@@ -193,6 +194,40 @@ Because privacy is a huge deal to me, your data never touches a server—everyth
 Oh, and a fun fact: a massive chunk of this project was coded with the help of AI. It's amazing how that's just becoming the new normal for developers.
 
 If you're someone who hates losing track of their gym progress, give it a try. If it saves you time and hassle, I'd be absolutely thrilled to hear your feedback!`,
+  },
+  {
+    id: "5",
+    title: "Developer Portfolio",
+    description:
+      "This portfolio website, with four ways to explore it: a regular page, a VS Code-style workspace, a terminal, and an AI assistant.",
+    details: `This portfolio is a project of its own, and its code is open source. The same content can be explored in four modes. Normal mode is a regular page with sections for experience, skills, projects, games, books and more. Dev mode looks like VS Code, with every project as a folder and every section as a JSON file. Hacker mode is a terminal with commands such as "ls projects" and "cat qgame", tab completion and command history. AI mode is a chat that answers questions about me and my work.
+
+All the content lives in typed data files that feed a single catalog. The four modes read from it, and so do the text files written for AI assistants (llms.txt and llms-full.txt), so new content shows up everywhere without being copied. The site also has light and dark themes, a narrated version of my journey with synced captions, and structured data for search engines.
+
+I built it with Next.js, React, TypeScript and Tailwind CSS, exported as a fully static site hosted on Cloudflare Pages. The AI mode uses retrieval-augmented generation (RAG): a separate Express server searches Pinecone for the passages related to each question, then streams an answer from a model running on Groq. This also keeps the API keys out of the browser.`,
+    tags: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "Static Export (SSG)",
+      "RAG",
+      "Express.js",
+      "Pinecone",
+      "Groq",
+      "Cloudflare Pages",
+    ],
+    images: [
+      "portfolio/01-overview.webp",
+      "portfolio/02-dev-mode.webp",
+      "portfolio/03-hacker-mode.webp",
+      "portfolio/04-ai-mode.webp",
+      "portfolio/05-how-its-built.webp",
+    ],
+    demoUrl: productionUrl,
+    githubUrl: "https://github.com/ahmed0saber/sabers-creative-verse",
+    isCurrentSite: true,
   },
 ];
 

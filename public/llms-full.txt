@@ -8,7 +8,7 @@ Open to new opportunities and collaborations, remote or in Egypt.
 
 - [Portfolio](https://ahmed0saber.pages.dev/)
 - [Short profile](https://ahmed0saber.pages.dev/llms.txt)
-- Last updated: 2026-12-22
+- Last updated: 2026-12-23
 
 ## Quick Facts
 
@@ -309,6 +309,21 @@ Because privacy is a huge deal to me, your data never touches a server—everyth
 Oh, and a fun fact: a massive chunk of this project was coded with the help of AI. It's amazing how that's just becoming the new normal for developers.
 
 If you're someone who hates losing track of their gym progress, give it a try. If it saves you time and hassle, I'd be absolutely thrilled to hear your feedback!
+
+### Developer Portfolio
+
+This portfolio website, with four ways to explore it: a regular page, a VS Code-style workspace, a terminal, and an AI assistant.
+
+This portfolio is a project of its own, and its code is open source. The same content can be explored in four modes. Normal mode is a regular page with sections for experience, skills, projects, games, books and more. Dev mode looks like VS Code, with every project as a folder and every section as a JSON file. Hacker mode is a terminal with commands such as "ls projects" and "cat qgame", tab completion and command history. AI mode is a chat that answers questions about me and my work.
+
+All the content lives in typed data files that feed a single catalog. The four modes read from it, and so do the text files written for AI assistants (llms.txt and llms-full.txt), so new content shows up everywhere without being copied. The site also has light and dark themes, a narrated version of my journey with synced captions, and structured data for search engines.
+
+I built it with Next.js, React, TypeScript and Tailwind CSS, exported as a fully static site hosted on Cloudflare Pages. The AI mode uses retrieval-augmented generation (RAG): a separate Express server searches Pinecone for the passages related to each question, then streams an answer from a model running on Groq. This also keeps the API keys out of the browser.
+
+Tech: Next.js, React.js, TypeScript, Tailwind CSS, Radix UI, Static Export (SSG), RAG, Express.js, Pinecone, Groq, Cloudflare Pages
+
+Demo: https://ahmed0saber.pages.dev
+GitHub: https://github.com/ahmed0saber/sabers-creative-verse
 
 ## Games
 
@@ -639,7 +654,7 @@ Ahmed Saber is based in Egypt (UTC+2). Ahmed has worked remotely with product te
 
 ### What kind of products has Ahmed Saber built?
 
-E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends) and Gym Tracker (an offline-first progressive web app).
+E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends), Gym Tracker (an offline-first progressive web app) and this portfolio website, which can be explored as a page, a code editor, a terminal or an AI chat.
 
 ### How does Ahmed Saber approach performance and accessibility?
 

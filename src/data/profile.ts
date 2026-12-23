@@ -20,7 +20,7 @@ export const siteUrl = (
 // Bump this when the content changes. It drives the sitemap's lastModified,
 // the navbar's "Last updated", the footer year and the years of experience.
 // A fixed string (not `new Date()`) keeps every route fully static.
-export const lastUpdated = "2026-12-22";
+export const lastUpdated = "2026-12-23";
 
 // First full-time frontend role (Across The Globe, April 2022).
 const careerStart = "2022-04-01";
@@ -180,7 +180,7 @@ export const faqs: Faq[] = [
   {
     question: "What kind of products has Ahmed Saber built?",
     answer:
-      "E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends) and Gym Tracker (an offline-first progressive web app).",
+      "E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends), Gym Tracker (an offline-first progressive web app) and this portfolio website, which can be explored as a page, a code editor, a terminal or an AI chat.",
   },
   {
     question: "How does Ahmed Saber approach performance and accessibility?",

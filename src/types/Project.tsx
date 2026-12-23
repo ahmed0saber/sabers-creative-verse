@@ -9,6 +9,8 @@ interface Project {
     images: string[];
     githubUrl?: string;
     demoUrl: string;
+    /** This website itself: cards say "You're already here" instead of linking to it. */
+    isCurrentSite?: boolean;
     story?: string;
 }
 

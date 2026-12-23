@@ -75,6 +75,7 @@ const displayOnly = new Set([
   "audioStart",
   "color",
   "bgGradient",
+  "isCurrentSite",
 ]);
 
 const clean = (data: unknown): unknown =>

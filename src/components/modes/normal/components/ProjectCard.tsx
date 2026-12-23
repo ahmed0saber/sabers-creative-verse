@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Github, MapPin } from "lucide-react";
 import { Card } from "../../../ui/card";
 import { Badge } from "../../../ui/badge";
 import { Button } from "../../../ui/button";
@@ -172,6 +172,14 @@ const ThumbnailSlider = ({
   );
 };
 
+/** Takes the place of the live demo link on the project that is this website. */
+const AlreadyHere = () => (
+  <span className="inline-flex h-9 items-center gap-2 rounded-md border border-dashed border-input px-3 text-sm font-medium text-muted-foreground">
+    <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+    You&apos;re already here
+  </span>
+);
+
 const ProjectLinks = ({ project }: { project: Project }) => (
   <>
     {project.githubUrl && (
@@ -186,7 +194,9 @@ const ProjectLinks = ({ project }: { project: Project }) => (
         </a>
       </Button>
     )}
-    {project.demoUrl && (
+    {project.isCurrentSite ? (
+      <AlreadyHere />
+    ) : project.demoUrl && (
       <Button variant="ghost" size="sm" asChild className="p-2">
         <a
           href={project.demoUrl}
@@ -293,7 +303,9 @@ export default function ProjectCard({
 
                 {(project.githubUrl || project.demoUrl) && (
                   <div className="flex flex-wrap gap-2">
-                    {project.demoUrl && (
+                    {project.isCurrentSite ? (
+                      <AlreadyHere />
+                    ) : project.demoUrl && (
                       <Button variant="outline" size="sm" asChild>
                         <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
