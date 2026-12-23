@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,27 +9,26 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Menu, Terminal, Code, User, Briefcase, Sparkles, Sun, Moon } from "lucide-react";
+import { BookOpen, Briefcase, ChevronDown, Code, Menu, Moon, Sparkles, Sun, Terminal, User } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { lastUpdatedMonthYear } from "@/data/profile";
 import BackToNormalBar from "@/components/layout/BackToNormalBar";
 
 const modes = [
-  { path: "/", label: "Normal", icon: User },
-  { path: "/recruiter", label: "Recruiter", icon: Briefcase },
-  { path: "/dev", label: "Dev", icon: Code },
-  { path: "/hacker", label: "Hacker", icon: Terminal },
-  { path: "/ai", label: "AI", icon: Sparkles },
+  { path: "/", label: "Normal", description: "The full portfolio on one page", icon: User },
+  { path: "/recruiter", label: "Recruiter", description: "A short résumé", icon: Briefcase },
+  { path: "/story", label: "Story", description: "My portfolio in short slides", icon: BookOpen },
+  { path: "/dev", label: "Dev", description: "A code editor workspace", icon: Code },
+  { path: "/hacker", label: "Hacker", description: "A terminal with commands", icon: Terminal },
+  { path: "/ai", label: "AI", description: "A chat that answers questions about me", icon: Sparkles },
 ];
 
 const Navbar = () => {
   const pathname = usePathname();
   // trailingSlash is on, so routes arrive as "/dev/"; normalize before matching.
   const currentPath = pathname.replace(/(.)\/$/, "$1");
-  const isAlternativeMode = modes.some(
-    ({ path }) => path !== "/" && path === currentPath,
-  );
-  const [isOpen, setIsOpen] = useState(false);
+  const currentMode = modes.find(({ path }) => path === currentPath);
+  const CurrentIcon = currentMode?.icon ?? Menu;
   const { theme, toggleTheme } = useTheme();
 
   return (
@@ -43,42 +41,7 @@ const Navbar = () => {
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center space-x-4">
-            <div className="flex items-center space-x-2">
-              {modes.map(({ path, label, icon: Icon }) => (
-                <Button
-                  key={path}
-                  variant={currentPath === path ? "default" : "ghost"}
-                  size="sm"
-                  className="transition-fast"
-                  asChild
-                >
-                  <Link href={path}>
-                    <Icon className="h-4 w-4 mr-2" />
-                    {label}
-                  </Link>
-                </Button>
-              ))}
-            </div>
-
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              className="transition-fast ml-2 relative overflow-hidden"
-            >
-              <span key={theme} className="theme-toggle-icon inline-flex">
-                {/* Both icons render; CSS shows the right one before hydration */}
-                <Sun className="h-4 w-4 light:hidden" />
-                <Moon className="h-4 w-4 hidden light:block" />
-              </span>
-            </Button>
-          </div>
-
-          <div className="md:hidden flex items-center space-x-2">
-            {/* Theme Toggle - Mobile */}
+          <div className="flex items-center space-x-2">
             <Button
               variant="ghost"
               size="sm"
@@ -93,21 +56,37 @@ const Navbar = () => {
               </span>
             </Button>
 
-            <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+            <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" aria-label="Open menu">
-                  <Menu className="h-5 w-5" />
+                <Button variant="outline" size="sm" className="group transition-fast">
+                  <CurrentIcon aria-hidden="true" />
+                  {currentMode ? (
+                    <span>
+                      {currentMode.label}
+                      <span className="sr-only sm:not-sr-only"> mode</span>
+                    </span>
+                  ) : (
+                    "Modes"
+                  )}
+                  <ChevronDown
+                    className="text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180"
+                    aria-hidden="true"
+                  />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                {modes.map(({ path, label, icon: Icon }) => (
+              <DropdownMenuContent align="end" className="w-72">
+                {modes.map(({ path, label, description, icon: Icon }) => (
                   <DropdownMenuItem key={path} asChild>
                     <Link
                       href={path}
-                      className={currentPath === path ? "font-bold" : ""}
+                      aria-current={path === currentMode?.path ? "page" : undefined}
+                      className="cursor-pointer gap-3 py-2 aria-[current=page]:bg-accent"
                     >
-                      <Icon className="h-4 w-4 mr-2" />
-                      {label} Mode
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>
+                        <span className="block font-medium">{label}</span>
+                        <span className="block text-xs text-muted-foreground">{description}</span>
+                      </span>
                     </Link>
                   </DropdownMenuItem>
                 ))}
@@ -120,7 +99,7 @@ const Navbar = () => {
         <span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
         Last updated: {lastUpdatedMonthYear}
       </div>
-      {isAlternativeMode && <BackToNormalBar />}
+      {currentMode && currentMode.path !== "/" && <BackToNormalBar />}
     </nav>
   );
 };

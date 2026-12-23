@@ -19,6 +19,7 @@ import projects from "@/data/projects";
 import skillsCategories from "@/data/skills";
 import socialPlatforms from "@/data/social-platforms";
 import youtubeContent from "@/data/youtube-content";
+import { slugify } from "@/lib/slugify";
 
 export type SectionKey =
   | "quick-facts"
@@ -81,12 +82,7 @@ const displayOnly = new Set([
 const clean = (data: unknown): unknown =>
   JSON.parse(JSON.stringify(data, (key, value) => (displayOnly.has(key) ? undefined : value)));
 
-export const slugify = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+export { slugify };
 
 const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 

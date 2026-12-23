@@ -5,7 +5,7 @@ The portfolio has Normal, Dev, Hacker and AI modes. This plan adds four more, on
 | Order | Mode      | Route         | For                                      | Size            | Status      |
 | ----- | --------- | ------------- | ---------------------------------------- | --------------- | ----------- |
 | 1     | Recruiter | `/recruiter/` | Hiring managers with 30 seconds          | Small           | Built       |
-| 2     | Story     | `/story/`     | Mobile visitors and people sharing a link | Medium          | Not started |
+| 2     | Story     | `/story/`     | Mobile visitors and people sharing a link | Medium          | Built       |
 | 3     | Desktop   | `/desktop/`   | Developers; a showpiece                  | Medium to large | Not started |
 | 4     | Game      | `/game/`      | Visitors who like to explore             | Large           | Not started |
 
@@ -29,7 +29,7 @@ Desktop comes before Game because it is smaller and shows every section. Game is
 5. `pnpm lint` and `pnpm build`. The build also regenerates `llms.txt`, `llms-full.txt` and `knowledge.json`.
 6. After deploying, copy the new knowledge to the AI proxy's index: `npm run seed` in the proxy.
 
-**Navbar space:** five modes fit in a row. When Story is added, move the modes into a dropdown on desktop too, with the current mode as its label.
+**Navbar space:** the modes are in one dropdown on every screen size, labelled with the current mode, so more can be added.
 
 ## Phase 1: Recruiter mode
 
@@ -52,16 +52,18 @@ The page is a server component, so all the text is in the HTML.
 
 ## Phase 2: Story mode
 
-Full-screen slides that tell the journey, in the style of social media stories.
+The whole portfolio as full-screen slides, in the style of social media stories.
 
-- **Slides:** an intro, one per milestone in `src/data/journey.tsx`, then a closing slide with contact links.
+- **Slides:** an intro, at least one slide for every section, one per project, then a closing slide with contact links. They are listed in `src/components/modes/story/slides.tsx`. The FAQ has no slide, because it repeats the others.
+- **Length:** each slide is a summary that fits one screen without scrolling, on phones too. If one still doesn't fit, it is scaled down.
+- **Display only:** nothing inside a slide is clickable, so a tap always moves the story.
 - **Controls:** tap or click the left and right sides, swipe, arrow keys, Space to pause, and progress bars at the top.
-- **Sound:** off by default. With sound on, `/audio/intro.mp3` plays and each milestone's `audioStart` moves the slides. Reuse the `useNarration` hook and captions from Normal mode's journey section.
-- **Sharing:** `/story/#2017` opens that slide.
+- **Sound:** none. The recorded narration only covers the journey, so it stays in Normal mode.
+- **Sharing:** `/story/#skills` opens that slide.
 - **Reduced motion:** no autoplay and no slide animation.
-- **Navbar:** move the modes into a dropdown in this phase.
+- **Navbar:** the modes move into a dropdown in this phase, each with a one-line description.
 
-**Done when:** the whole story works with touch, mouse and keyboard, with sound on and off, and captions match the audio.
+**Done when:** every section has a slide, every slide fits one screen, and it works with touch, mouse and keyboard on phones and desktop.
 
 ## Phase 3: Desktop mode
 

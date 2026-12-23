@@ -436,3 +436,36 @@
     transition: none !important;
   }
 }
+
+/* ---------- Story mode ---------- */
+@keyframes story-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.story-progress {
+  animation: story-progress linear both;
+}
+/* Phones on their side: keep only the top bar, so the slide has room. */
+@media (max-height: 480px) {
+  html:has(.story-page) nav > :not(:first-child) {
+    display: none;
+  }
+  .story-page {
+    padding-top: 65px;
+  }
+  .story-controls > div {
+    padding-block: 0.25rem;
+  }
+  .story-slide :is(h1, h2) {
+    margin-bottom: 0.75rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+  .story-project {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* It would cover the slides, and the last one has the same address. */
+html:has(.story-page) .linkedin-banner {
+  display: none;
+}
