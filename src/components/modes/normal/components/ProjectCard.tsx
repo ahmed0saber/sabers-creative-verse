@@ -176,7 +176,10 @@ const ThumbnailSlider = ({
 const AlreadyHere = () => (
   <span className="inline-flex h-9 items-center gap-2 rounded-md border border-dashed border-input px-3 text-sm font-medium text-muted-foreground">
     <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-    You&apos;re already here
+    {/* Shorter on narrow phones, where the full text doesn't fit on one line. */}
+    <span>
+      You&apos;re <span className="max-[374px]:hidden">already </span>here
+    </span>
   </span>
 );
 
