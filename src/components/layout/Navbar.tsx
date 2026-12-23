@@ -10,16 +10,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Menu, Terminal, Code, User, Zap, Sun, Moon } from "lucide-react";
+import { Menu, Terminal, Code, User, Briefcase, Sparkles, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { lastUpdatedMonthYear } from "@/data/profile";
 import BackToNormalBar from "@/components/layout/BackToNormalBar";
 
 const modes = [
   { path: "/", label: "Normal", icon: User },
+  { path: "/recruiter", label: "Recruiter", icon: Briefcase },
   { path: "/dev", label: "Dev", icon: Code },
   { path: "/hacker", label: "Hacker", icon: Terminal },
-  { path: "/ai", label: "AI", icon: Zap },
+  { path: "/ai", label: "AI", icon: Sparkles },
 ];
 
 const Navbar = () => {

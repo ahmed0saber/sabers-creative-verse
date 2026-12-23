@@ -18,7 +18,7 @@ A fast, modern, and customizable developer portfolio built with Next.js (static 
 
 ## Features
 
-- **Multiple display modes**: `NormalMode`, `DevMode`, `HackerMode`, and `AIMode`
+- **Multiple display modes**: `NormalMode`, `RecruiterMode`, `DevMode`, `HackerMode`, and `AIMode`
 - **Typed content sources** under `src/data` with dedicated `src/types`
 - **Responsive, accessible UI** using Radix primitives and Tailwind
 - **Pretty animations** configured in `tailwind.config.ts`
@@ -57,7 +57,7 @@ AI mode sends questions to the AI proxy , deployed at https://portfolio-ai-proxy
 │  ├─ app/               # Next.js App Router: layout, one page per mode, 404
 │  ├─ components/
 │  │  ├─ layout/          # Navbar, Footer
-│  │  ├─ modes/           # DevMode, HackerMode, NormalMode (+ sections)
+│  │  ├─ modes/           # NormalMode (+ sections), RecruiterMode, DevMode, HackerMode, AIMode
 │  │  └─ ui/              # Reusable UI components (Radix-based)
 │  ├─ contexts/           # React context (ThemeContext)
 │  ├─ data/               # Portfolio content (projects, skills, etc.)
