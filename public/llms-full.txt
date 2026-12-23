@@ -145,7 +145,7 @@ Gained hands-on experience in developing web applications using React.js and con
 Responsibilities:
 - Collaborate with multinational teams to build web applications with React.js
 - Fix non-urgent bugs in mobile applications built with React Native and Expo
-- Contribute to the development of a simpler websites built with JavaScript
+- Contribute to the development of simpler websites built with JavaScript
 
 Technologies: HTML & CSS, JavaScript, React.js, Redux, React Native, Git & GitHub, Figma
 

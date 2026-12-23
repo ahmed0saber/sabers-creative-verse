@@ -128,7 +128,7 @@ const experience = [
     responsibilities: [
       "Collaborate with multinational teams to build web applications with React.js",
       "Fix non-urgent bugs in mobile applications built with React Native and Expo",
-      "Contribute to the development of a simpler websites built with JavaScript",
+      "Contribute to the development of simpler websites built with JavaScript",
     ],
     technologies: [
       "HTML & CSS",
