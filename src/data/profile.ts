@@ -180,7 +180,7 @@ export const faqs: Faq[] = [
   {
     question: "What kind of products has Ahmed Saber built?",
     answer:
-      "E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends), Gym Tracker (an offline-first progressive web app) and this portfolio website, which can be explored as a page, a code editor, a terminal or an AI chat.",
+      "E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends), Gym Tracker (an offline-first progressive web app) and this portfolio website, which can be explored as a page, a short résumé, a slide story, a desktop with windows, a small game, a code editor, a terminal or an AI chat.",
   },
   {
     question: "How does Ahmed Saber approach performance and accessibility?",

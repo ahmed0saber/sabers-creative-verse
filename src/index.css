@@ -416,3 +416,70 @@
 @media (prefers-reduced-motion: reduce) {
   .games-marquee-item { animation: none; }
 }
+
+/* ---------- Recruiter mode: print ---------- */
+/* Prints as a plain résumé from either theme, without the site around it. */
+@media print {
+  html:has(.recruiter-page) {
+    font-size: 14px; /* everything is in rem, so this fits the résumé on two pages */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --muted-foreground: 0 0% 30%;
+    --border: 0 0% 75%;
+  }
+  html:has(.recruiter-page) :is(nav, .linkedin-banner) {
+    display: none;
+  }
+  html:has(.recruiter-page) * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Story mode ---------- */
+@keyframes story-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.story-progress {
+  animation: story-progress linear both;
+}
+/* Phones on their side: keep only the top bar, so the content has room. */
+@media (max-height: 480px) {
+  html:has(.story-page, .desktop-page, .game-page) nav > :not(:first-child) {
+    display: none;
+  }
+  .story-page,
+  .desktop-page,
+  .game-page {
+    padding-top: 65px;
+  }
+  .story-controls > div {
+    padding-block: 0.25rem;
+  }
+  .story-slide :is(h1, h2) {
+    margin-bottom: 0.75rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+  .story-project {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* It would cover the slides, and the last one has the same address. */
+html:has(.story-page) .linkedin-banner {
+  display: none;
+}
+
+/* ---------- Desktop mode ---------- */
+.desktop-wallpaper {
+  background:
+    radial-gradient(50rem 30rem at 85% 100%, hsl(var(--purple) / 0.22), transparent),
+    radial-gradient(45rem 28rem at 15% 0%, hsl(var(--blue) / 0.18), transparent),
+    hsl(var(--background));
+}
+/* It would cover the windows and the game, and Links & Contact has the same link. */
+html:has(.desktop-page, .game-page) .linkedin-banner {
+  display: none;
+}
