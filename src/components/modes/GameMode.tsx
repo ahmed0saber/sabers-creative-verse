@@ -37,6 +37,8 @@ const moveKeys: Record<string, [number, number]> = {
 const GameMode = () => {
   const visited = useVisited();
   const [near, setNear] = useState<SectionKey | null>(null);
+  // For the key listeners: adding them again would lose track of the held keys.
+  const nearRef = useRef<SectionKey | null>(null);
   // The view stays set while the dialog fades out.
   const [dialog, setDialog] = useState<{ open: boolean; view: "list" | SectionKey }>({ open: false, view: "list" });
 
@@ -57,7 +59,10 @@ const GameMode = () => {
         canvas: canvasRef.current!,
         labels: labelsRef.current!,
         direction: direction.current,
-        onNear: setNear,
+        onNear: (key) => {
+          nearRef.current = key;
+          setNear(key);
+        },
         onEnter: enter,
       }),
     [],
@@ -80,9 +85,9 @@ const GameMode = () => {
         if (event.repeat) return;
         held.add(event.code);
         update();
-      } else if ((event.key === "Enter" || event.key === " ") && near && !target.closest("a, button")) {
+      } else if ((event.key === "Enter" || event.key === " ") && nearRef.current && !target.closest("a, button")) {
         event.preventDefault();
-        if (!event.repeat) enter(near);
+        if (!event.repeat) enter(nearRef.current);
       }
     };
     const onKeyUp = (event: KeyboardEvent) => {
@@ -100,7 +105,7 @@ const GameMode = () => {
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", stop);
     };
-  }, [dialog.open, near]);
+  }, [dialog.open]);
 
   // Stand still while reading.
   useEffect(() => {
