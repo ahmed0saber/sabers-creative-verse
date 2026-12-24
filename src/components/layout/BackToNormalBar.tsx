@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 // Global "Back to Normal Mode" bar. The Navbar shows it under the header on
-// every alternative mode (Recruiter, Story, Desktop, Dev, Hacker, AI), so it looks and sits the same
+// every alternative mode (Recruiter, Story, Desktop, Game, Dev, Hacker, AI), so it looks and sits the same
 // everywhere. Mode pages offset their content by pt-[122px]: the 90px header
 // plus this bar's 32px (h-8).
 const BackToNormalBar = () => (

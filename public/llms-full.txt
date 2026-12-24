@@ -312,11 +312,11 @@ If you're someone who hates losing track of their gym progress, give it a try. I
 
 ### Developer Portfolio
 
-This portfolio website, with seven ways to explore it: a regular page, a short résumé, a slide story, a desktop with windows, a VS Code-style workspace, a terminal, and an AI assistant.
+This portfolio website, with eight ways to explore it: a regular page, a short résumé, a slide story, a desktop with windows, a small game, a VS Code-style workspace, a terminal, and an AI assistant.
 
-This portfolio is a project of its own, and its code is open source. The same content can be explored in seven modes. Normal mode is a regular page with sections for experience, skills, projects, games, books and more. Recruiter mode is a short résumé for a quick overview. Story mode presents the portfolio as full-screen slides that play on their own, like social media stories. Desktop mode is a small operating system where every section is an app, with windows to move and resize. Dev mode looks like VS Code, with every project as a folder and every section as a JSON file. Hacker mode is a terminal with commands such as "ls projects" and "cat qgame", tab completion and command history. AI mode is a chat that answers questions about me and my work.
+This portfolio is a project of its own, and its code is open source. The same content can be explored in eight modes. Normal mode is a regular page with sections for experience, skills, projects, games, books and more. Recruiter mode is a short résumé for a quick overview. Story mode presents the portfolio as full-screen slides that play on their own, like social media stories. Desktop mode is a small operating system where every section is an app, with windows to move and resize. Game mode is a pixel town where every building is a section to walk into. Dev mode looks like VS Code, with every project as a folder and every section as a JSON file. Hacker mode is a terminal with commands such as "ls projects" and "cat qgame", tab completion and command history. AI mode is a chat that answers questions about me and my work.
 
-All the content lives in typed data files that feed a single catalog. The seven modes read from it, and so do the text files written for AI assistants (llms.txt and llms-full.txt), so new content shows up everywhere without being copied. The site also has light and dark themes, a narrated version of my journey with synced captions, and structured data for search engines.
+All the content lives in typed data files that feed a single catalog. The eight modes read from it, and so do the text files written for AI assistants (llms.txt and llms-full.txt), so new content shows up everywhere without being copied. The site also has light and dark themes, a narrated version of my journey with synced captions, and structured data for search engines.
 
 I built it with Next.js, React, TypeScript and Tailwind CSS, exported as a fully static site hosted on Cloudflare Pages. The AI mode uses retrieval-augmented generation (RAG): a separate Express server searches Pinecone for the passages related to each question, then streams an answer from a model running on Groq. This also keeps the API keys out of the browser.
 
@@ -654,7 +654,7 @@ Ahmed Saber is based in Egypt (UTC+2). Ahmed has worked remotely with product te
 
 ### What kind of products has Ahmed Saber built?
 
-E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends), Gym Tracker (an offline-first progressive web app) and this portfolio website, which can be explored as a page, a short résumé, a slide story, a desktop with windows, a code editor, a terminal or an AI chat.
+E-commerce websites and landing pages, web applications with real-time and multilingual features, Intern2Grow (a virtual internship platform), ContentAt (a content creation tool for covers, thumbnails and PDF carousels), QGame (a game platform built with Web Components and micro-frontends), Gym Tracker (an offline-first progressive web app) and this portfolio website, which can be explored as a page, a short résumé, a slide story, a desktop with windows, a small game, a code editor, a terminal or an AI chat.
 
 ### How does Ahmed Saber approach performance and accessibility?
 

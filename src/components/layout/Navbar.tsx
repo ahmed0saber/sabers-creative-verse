@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { AppWindow, BookOpen, Briefcase, ChevronDown, Code, Menu, Moon, Sparkles, Sun, Terminal, User } from "lucide-react";
+import { AppWindow, BookOpen, Briefcase, ChevronDown, Code, Gamepad2, Menu, Moon, Sparkles, Sun, Terminal, User } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { lastUpdatedMonthYear } from "@/data/profile";
 import BackToNormalBar from "@/components/layout/BackToNormalBar";
@@ -19,6 +19,7 @@ const modes = [
   { path: "/recruiter", label: "Recruiter", description: "A short résumé", icon: Briefcase },
   { path: "/story", label: "Story", description: "My portfolio in short slides", icon: BookOpen },
   { path: "/desktop", label: "Desktop", description: "An operating system with apps", icon: AppWindow },
+  { path: "/game", label: "Game", description: "A pixel town to walk around", icon: Gamepad2 },
   { path: "/dev", label: "Dev", description: "A code editor workspace", icon: Code },
   { path: "/hacker", label: "Hacker", description: "A terminal with commands", icon: Terminal },
   { path: "/ai", label: "AI", description: "A chat that answers questions about me", icon: Sparkles },

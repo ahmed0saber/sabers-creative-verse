@@ -1,51 +1,25 @@
+import { BODY, LEGS_A, LEGS_B, MOUTH_A, MOUTH_B, PIXEL_COLORS } from "@/lib/avatar-pixels";
+
 /**
  * A 12×16 pixel-art narrator (glasses, primary-colored shirt) drawn as SVG
  * rects. It has two leg frames (walking) and two mouth frames (talking);
  * the `.journey-avatar` styles in index.css switch between them.
  */
 
-// One character per pixel; "." is transparent.
-const BODY = [
-  "....HHHH....",
-  "...HHHHHH...",
-  "..HHHHHHHH..",
-  "..HSSSSSSH..",
-  "..GGGSSGGG..",
-  "..GEGSSGEG..",
-  "..SSSSSSSS..",
-  "..SSSSSSSS..",
-  "...SSSSSS...",
-  "..TTTTTTTT..",
-  ".TTTTTTTTTT.",
-  ".STTTTTTTTS.",
-  "..TTTTTTTT..",
-];
-
-// Rows 13–15: standing, then mid-stride.
-const LEGS_A = ["..PPP..PPP..", "..PPP..PPP..", "..BBB..BBB.."];
-const LEGS_B = ["...PPPPPP...", "..PP....PP..", ".BBB....BBB."];
-
-// Mouth: closed (one row), then open (two rows).
-const MOUTH_A = ["....MM......"];
-const MOUTH_B = ["....MM......", "....MM......"];
-
-const fills: Record<string, { fill?: string; className?: string }> = {
-  H: { fill: "#4a3427" },
-  S: { fill: "#e3b08c" },
-  G: { fill: "#1d1d22" },
-  E: { fill: "#dbe8f5" },
-  M: { fill: "#8a3b2e" },
-  T: { className: "fill-primary" },
-  P: { fill: "#3a4660" },
-  B: { fill: "#22262e" },
-};
-
 const Pixels = ({ rows, top = 0 }: { rows: string[]; top?: number }) => (
   <>
     {rows.flatMap((row, y) =>
       [...row].map((char, x) =>
         char === "." ? null : (
-          <rect key={`${x}-${y}`} x={x} y={top + y} width={1.02} height={1.02} {...fills[char]} />
+          <rect
+            key={`${x}-${y}`}
+            x={x}
+            y={top + y}
+            width={1.02}
+            height={1.02}
+            // The shirt follows the theme.
+            {...(char === "T" ? { className: "fill-primary" } : { fill: PIXEL_COLORS[char] })}
+          />
         ),
       ),
     )}

@@ -447,11 +447,12 @@
 }
 /* Phones on their side: keep only the top bar, so the content has room. */
 @media (max-height: 480px) {
-  html:has(.story-page, .desktop-page) nav > :not(:first-child) {
+  html:has(.story-page, .desktop-page, .game-page) nav > :not(:first-child) {
     display: none;
   }
   .story-page,
-  .desktop-page {
+  .desktop-page,
+  .game-page {
     padding-top: 65px;
   }
   .story-controls > div {
@@ -478,7 +479,7 @@ html:has(.story-page) .linkedin-banner {
     radial-gradient(45rem 28rem at 15% 0%, hsl(var(--blue) / 0.18), transparent),
     hsl(var(--background));
 }
-/* It would cover the windows, and the Links & Contact app has the same link. */
-html:has(.desktop-page) .linkedin-banner {
+/* It would cover the windows and the game, and Links & Contact has the same link. */
+html:has(.desktop-page, .game-page) .linkedin-banner {
   display: none;
 }

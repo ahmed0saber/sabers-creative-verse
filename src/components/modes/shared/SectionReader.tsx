@@ -4,14 +4,7 @@ import Markdown from "@/components/Markdown";
 import { Button } from "@/components/ui/button";
 import type { PortfolioItem, PortfolioSection } from "@/lib/portfolio";
 import { cn } from "@/lib/utils";
-
-interface SectionAppProps {
-  section: PortfolioSection;
-  /** Images of the item at the same index, as paths under /public. */
-  images?: string[][];
-  /** Shape of the images in the list. */
-  thumbnailClassName?: string;
-}
+import { sectionImages } from "./section-visuals";
 
 const linkClass = "underline underline-offset-4 hover:no-underline";
 
@@ -95,7 +88,8 @@ const ItemDetails = ({ item, images, onBack }: { item: PortfolioItem; images: st
  * Shows any section of the catalog: a list of its items, and a page for each
  * item that has more to say than fits in the list.
  */
-const SectionApp = ({ section, images = [], thumbnailClassName }: SectionAppProps) => {
+const SectionReader = ({ section }: { section: PortfolioSection }) => {
+  const { images = [], thumbnailClassName } = sectionImages[section.key] ?? {};
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   // Where to return to when coming back from an item.
@@ -172,4 +166,4 @@ const SectionApp = ({ section, images = [], thumbnailClassName }: SectionAppProp
   );
 };
 
-export default SectionApp;
+export default SectionReader;

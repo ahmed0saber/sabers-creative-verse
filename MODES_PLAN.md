@@ -7,7 +7,7 @@ The portfolio has Normal, Dev, Hacker and AI modes. This plan adds four more, on
 | 1     | Recruiter | `/recruiter/` | Hiring managers with 30 seconds          | Small           | Built       |
 | 2     | Story     | `/story/`     | Mobile visitors and people sharing a link | Medium          | Built       |
 | 3     | Desktop   | `/desktop/`   | Developers; a showpiece                  | Medium to large | Built       |
-| 4     | Game      | `/game/`      | Visitors who like to explore             | Large           | Not started |
+| 4     | Game      | `/game/`      | Visitors who like to explore             | Large           | Built       |
 
 Desktop comes before Game because it is smaller and shows every section. Game is last because it is the riskiest.
 
@@ -81,8 +81,7 @@ A small operating system in the browser. Each section is an app.
 
 A small top-down pixel world. Each building is a section, and walking up to it opens its content.
 
-- **Prototype first:** one map, a walking character, collisions and one building. Decide after that whether to continue.
-- **Engine:** plain `<canvas>` with a fixed-step loop. A game library is only worth its size if the prototype proves too limited.
+- **Engine:** plain `<canvas>` with no game library. Movement follows the time between frames, so it is smooth at any refresh rate.
 - **World:** a tile map in a typed data file, with buildings linked to catalog section keys. The avatar can start from the journey's pixel character.
 - **Content:** opens in a normal HTML dialog above the canvas, so text stays readable, selectable and accessible.
 - **Controls:** arrow keys or WASD and Enter; an on-screen pad on touch devices.
