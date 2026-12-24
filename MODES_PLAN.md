@@ -6,7 +6,7 @@ The portfolio has Normal, Dev, Hacker and AI modes. This plan adds four more, on
 | ----- | --------- | ------------- | ---------------------------------------- | --------------- | ----------- |
 | 1     | Recruiter | `/recruiter/` | Hiring managers with 30 seconds          | Small           | Built       |
 | 2     | Story     | `/story/`     | Mobile visitors and people sharing a link | Medium          | Built       |
-| 3     | Desktop   | `/desktop/`   | Developers; a showpiece                  | Medium to large | Not started |
+| 3     | Desktop   | `/desktop/`   | Developers; a showpiece                  | Medium to large | Built       |
 | 4     | Game      | `/game/`      | Visitors who like to explore             | Large           | Not started |
 
 Desktop comes before Game because it is smaller and shows every section. Game is last because it is the riskiest.
@@ -71,7 +71,7 @@ A small operating system in the browser. Each section is an app.
 
 - **Shell:** wallpaper, desktop icons, a taskbar with open windows, a start menu and a clock.
 - **Windows:** open, focus, drag, resize, minimize, maximize and close. Built with pointer events and one reducer that holds position, size, order and state.
-- **Apps:** a generic reader that renders any catalog section, so new sections show up on their own. Then special ones: Projects (image gallery), Terminal and Code (links to Hacker and Dev modes), Music (the journey narration) and Contact.
+- **Apps:** a generic reader that renders any catalog section, so new sections show up on their own. Then special ones: Projects (image gallery), Music (the journey narration) and About me, which is open on arrival.
 - **Mobile:** a phone-style home screen where apps open full screen. No dragging.
 - **Accessibility:** windows are labelled regions, focus moves into a window when it opens and back when it closes, and everything a drag does also has a button or key.
 

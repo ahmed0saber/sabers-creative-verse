@@ -1,4 +1,4 @@
-// Every piece of portfolio content as one catalog. Dev, Hacker and AI modes,
+// Every piece of portfolio content as one catalog. Desktop, Dev, Hacker and AI modes,
 // llms.txt, llms-full.txt and knowledge.json (the AI's data) all read from
 // here, so content added to src/data shows up everywhere.
 //

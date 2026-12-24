@@ -445,12 +445,13 @@
 .story-progress {
   animation: story-progress linear both;
 }
-/* Phones on their side: keep only the top bar, so the slide has room. */
+/* Phones on their side: keep only the top bar, so the content has room. */
 @media (max-height: 480px) {
-  html:has(.story-page) nav > :not(:first-child) {
+  html:has(.story-page, .desktop-page) nav > :not(:first-child) {
     display: none;
   }
-  .story-page {
+  .story-page,
+  .desktop-page {
     padding-top: 65px;
   }
   .story-controls > div {
@@ -467,5 +468,17 @@
 }
 /* It would cover the slides, and the last one has the same address. */
 html:has(.story-page) .linkedin-banner {
+  display: none;
+}
+
+/* ---------- Desktop mode ---------- */
+.desktop-wallpaper {
+  background:
+    radial-gradient(50rem 30rem at 85% 100%, hsl(var(--purple) / 0.22), transparent),
+    radial-gradient(45rem 28rem at 15% 0%, hsl(var(--blue) / 0.18), transparent),
+    hsl(var(--background));
+}
+/* It would cover the windows, and the Links & Contact app has the same link. */
+html:has(.desktop-page) .linkedin-banner {
   display: none;
 }

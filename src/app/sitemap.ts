@@ -5,7 +5,7 @@ import { lastUpdated, profile, siteUrl } from "@/data/profile";
 export const dynamic = "force-static";
 
 // Only the homepage, the main page to rank. /dev/ is an alternate view, and /ai/,
-// /hacker/, /recruiter/ and /story/ are noindex, so listing them would send mixed signals.
+// /desktop/, /hacker/, /recruiter/ and /story/ are noindex, so listing them would send mixed signals.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
