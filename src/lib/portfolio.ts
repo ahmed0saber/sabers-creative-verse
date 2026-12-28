@@ -203,7 +203,12 @@ export const sections: Record<SectionKey, PortfolioSection> = {
       id: `projects/${slugify(project.title)}`,
       title: project.title,
       summary: project.description,
-      body: blocks(project.details?.trim(), `Tech: ${project.tags.join(", ")}`, links(project)),
+      body: blocks(
+        project.details?.trim(),
+        `Highlights: ${project.highlights.join(", ")}`,
+        `Tech: ${project.tags.join(", ")}`,
+        links(project),
+      ),
       story: project.story?.trim(),
       url: project.demoUrl || project.githubUrl,
     })),

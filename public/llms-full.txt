@@ -199,7 +199,9 @@ A free Android app brings the courses and skill tests to the phone. Learners can
 
 I built the website as a static Next.js site with React and Tailwind CSS. Code runs in Web Workers, test coverage is measured with Acorn, and progress is saved in the browser, so learners can practice without an account. The website and the app share the same courses and tests: a script writes them as static files before each website build, and the app ships with its own copy.
 
-Tech: Next.js, React.js, Tailwind CSS, Web Workers, Acorn, React Native, Expo, Android, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
+Highlights: Android App, 7400+ Learners
+
+Tech: Next.js, React Native, MongoDB, Tailwind CSS, React.js, Web Workers, Acorn, Expo, Android, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
 
 Demo: https://intern2grow.pages.dev
 
@@ -233,6 +235,8 @@ When a design is ready, users can download it as a PNG or PDF, or copy a link th
 
 I built it with Next.js 14 (App Router), React, TypeScript and Tailwind CSS. A single API route renders the final image on the server with next/og, and jsPDF builds the PDFs in the browser. Saved designs live in localStorage, with versioned migrations that upgrade older saves. Large uploads are compressed on a canvas before they are stored, so it all works without a database or an account.
 
+Highlights: localStorage, 2+ Tools
+
 Tech: Next.js, React.js, TypeScript, Tailwind CSS, next/og, jsPDF, localStorage, Canvas API, Vercel
 
 Demo: https://content-at.vercel.app
@@ -263,6 +267,8 @@ The layout adapts to any screen, so the games work on desktop, tablet and phone.
 
 I built it as a micro-frontend architecture on a static site with plain HTML, CSS and JavaScript. There is no framework and no build step. Each game lives in its own repository and is published separately to GitHub Pages as a Web Component, with its styles kept in Shadow DOM. When you open a game, the platform loads that game's script based on the URL. The catalog is generated from a single JSON file, so adding a game only takes a new entry and a thumbnail. The site is hosted on Cloudflare Pages.
 
+Highlights: Micro-Frontends, 11+ Games
+
 Tech: Web Components, Micro-Frontends, JavaScript, HTML & CSS, Shadow DOM, GitHub Pages, Cloudflare Pages
 
 Demo: https://qgame.pages.dev
@@ -289,6 +295,8 @@ GymTracker is a free workout tracker you install to your phone from the browser.
 Around the log, the dashboard charts training volume, body composition and the progress of each lift. Body reports track weight, muscle and body fat between check-ins. You can also set goals per exercise, keep a list of best records to download as an image, and unlock 23 achievements. Two analysis tools show which muscles get the most work and compare any two periods side by side. The whole interface works in English and Arabic (right to left), in light or dark theme.
 
 I built it as a progressive web app with React, TypeScript, Vite and Tailwind CSS, and no backend. State lives in Zustand stores saved to the browser's storage, and a backup file moves it to another device. A Workbox service worker caches the app so it works offline. The exercise library is pulled from AscendAPI by a sync script into a bundled JSON file, so the app never calls the API itself.
+
+Highlights: PWA, 1500+ Exercises
 
 Tech: React.js, TypeScript, Vite, Tailwind CSS, Zustand, Recharts, PWA, Workbox, AscendAPI, Cloudflare
 
@@ -321,6 +329,8 @@ This portfolio is a project of its own, and its code is open source. The same co
 All the content lives in typed data files that feed a single catalog. The eight modes read from it, and so do the text files written for AI assistants (llms.txt and llms-full.txt), so new content shows up everywhere without being copied. The site also has light and dark themes, a narrated version of my journey with synced captions, and structured data for search engines.
 
 I built it with Next.js, React, TypeScript and Tailwind CSS, exported as a fully static site hosted on Cloudflare Pages. The AI mode uses retrieval-augmented generation (RAG): a separate Express server searches Pinecone for the passages related to each question, then streams an answer from a model running on Groq. This also keeps the API keys out of the browser.
+
+Highlights: RAG, 8+ Modes
 
 Tech: Next.js, React.js, TypeScript, Tailwind CSS, Radix UI, Static Export (SSG), RAG, Express.js, Pinecone, Groq, Cloudflare Pages
 
