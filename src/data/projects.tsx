@@ -5,6 +5,7 @@ const projects: Project[] = [
   {
     id: "1",
     title: "Intern2Grow",
+    highlights: ["Android App", "7400+ Learners"],
     description:
       "A free virtual internship platform where students and junior developers get work experience by doing real tasks, and earn a certificate when they finish. It also has an Android app that works offline.",
     details: `Intern2Grow is a free virtual internship platform for students and junior developers. Learners pick one of 18 programs across development, design, data and AI, then work through tasks that mirror real work. In the professional programs, they fix bugs and add features in real codebases, such as a React e-commerce app. Each finished program comes with a certificate.
@@ -16,14 +17,14 @@ A free Android app brings the courses and skill tests to the phone. Learners can
 I built the website as a static Next.js site with React and Tailwind CSS. Code runs in Web Workers, test coverage is measured with Acorn, and progress is saved in the browser, so learners can practice without an account. The website and the app share the same courses and tests: a script writes them as static files before each website build, and the app ships with its own copy.`,
     tags: [
       "Next.js",
-      "React.js",
+      "React Native",
+      "MongoDB",
       "Tailwind CSS",
+      "React.js",
       "Web Workers",
       "Acorn",
-      "React Native",
       "Expo",
       "Android",
-      "MongoDB",
       "Deno KV",
       "YouTube API",
       "Deno Runtime",
@@ -75,6 +76,7 @@ I enjoyed handling redirects from domain to another and migrating from tech stac
   {
     id: "2",
     title: "ContentAt",
+    highlights: ["localStorage", "2+ Tools"],
     description:
       "A free browser tool for making social media post thumbnails and carousel PDFs, with a live preview and no account needed.",
     details: `ContentAt is a free web app for making thumbnails for social media posts and YouTube videos, plus PDFs that can be posted as carousels. Users stack lines of text, each with its own size and colour. The background can be a solid colour, a two-colour gradient in 8 directions, or an uploaded photo under an adjustable colour layer. There are 7 fonts and 7 size presets for platforms such as LinkedIn, Instagram, X and YouTube, or a custom size from 100 to 1600 pixels. A live preview updates with every change.
@@ -115,6 +117,7 @@ My hope is that ContentAt empowers other content creators to craft high-quality 
   {
     id: "3",
     title: "QGame",
+    highlights: ["Micro-Frontends", "11+ Games"],
     description:
       "A free browser game platform with 11 educational games in math, vocabulary, memory and puzzles. Nothing to install and no sign-up.",
     details: `QGame is a free platform of educational games that you play in the browser. It has 11 games in four subjects: Mathematics, Vocabulary, Memory and Puzzle. They range from Math Challenge, Tech Scramble and Simon to Sudoku, 2048, Connect 4 and Card Battle. Each game has its own rules and scoring:
@@ -157,6 +160,7 @@ QGame isn't just a playground for users, it's also a playground for architectura
   {
     id: "4",
     title: "Gym Tracker",
+    highlights: ["PWA", "1500+ Exercises"],
     description:
       "A free gym tracker that works offline: log your workouts set by set, track your body and strength over time, and keep all your data on your own phone, with no account.",
     details: `GymTracker is a free workout tracker you install to your phone from the browser. You build your own exercises and workout days, then log each session set by set. While you train, every exercise shows your last session, your best set, your estimated one-rep max and your goal. A rest timer runs between sets, and new personal records are flagged as soon as you save them. A library of 1,500 exercises, each with an animated demonstration and step-by-step instructions, can be filtered by body part, muscle and equipment.
@@ -209,6 +213,7 @@ If you're someone who hates losing track of their gym progress, give it a try. I
   {
     id: "5",
     title: "Developer Portfolio",
+    highlights: ["RAG", "8+ Modes"],
     description:
       "This portfolio website, with eight ways to explore it: a regular page, a short résumé, a slide story, a desktop with windows, a small game, a VS Code-style workspace, a terminal, and an AI assistant.",
     details: `This portfolio is a project of its own, and its code is open source. The same content can be explored in eight modes. Normal mode is a regular page with sections for experience, skills, projects, games, books and more. Recruiter mode is a short résumé for a quick overview. Story mode presents the portfolio as full-screen slides that play on their own, like social media stories. Desktop mode is a small operating system where every section is an app, with windows to move and resize. Game mode is a pixel town where every building is a section to walk into. Dev mode looks like VS Code, with every project as a folder and every section as a JSON file. Hacker mode is a terminal with commands such as "ls projects" and "cat qgame", tab completion and command history. AI mode is a chat that answers questions about me and my work.

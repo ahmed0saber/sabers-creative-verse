@@ -172,6 +172,25 @@ const ThumbnailSlider = ({
   );
 };
 
+/** The one or two labels that set a project apart, on the card image and in the details view. */
+const ProjectHighlights = ({
+  project,
+  className,
+  badgeClassName = "hover:bg-primary",
+}: {
+  project: Project;
+  className?: string;
+  badgeClassName?: string;
+}) => (
+  <ul aria-label="Highlights" className={cn("flex flex-wrap gap-1.5", className)}>
+    {project.highlights.map((highlight) => (
+      <li key={highlight} className="flex">
+        <Badge className={cn("text-xs", badgeClassName)}>{highlight}</Badge>
+      </li>
+    ))}
+  </ul>
+);
+
 /** Takes the place of the live demo link on the project that is this website. */
 const AlreadyHere = () => (
   <span className="inline-flex h-9 items-center gap-2 rounded-md border border-dashed border-input px-3 text-sm font-medium text-muted-foreground">
@@ -230,12 +249,20 @@ export default function ProjectCard({
       className="bg-card border-border transition-fast shadow-sm animate-fade-up flex flex-col"
       style={{ animationDelay: `${index * 0.1}s` }}
     >
-      <ImageSlider
-        project={project}
-        index={currentImageIndex}
-        onChange={setCurrentImageIndex}
-        className="rounded-t-lg"
-      />
+      <div className="relative">
+        <ImageSlider
+          project={project}
+          index={currentImageIndex}
+          onChange={setCurrentImageIndex}
+          className="rounded-t-lg"
+        />
+        {/* Dark in both themes, because the screenshots are mostly light. */}
+        <ProjectHighlights
+          project={project}
+          className="pointer-events-none absolute right-2 top-2 justify-end"
+          badgeClassName="bg-black/80 text-white"
+        />
+      </div>
 
       <div className="p-4 sm:p-5 w-auto flex-1 flex flex-col">
         <h3 className="text-lg font-semibold mb-2">{project.title}</h3>
@@ -292,6 +319,7 @@ export default function ProjectCard({
               </div>
 
               <div className="space-y-6 lg:order-1">
+                <ProjectHighlights project={project} />
                 <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
                   {project.details ?? project.description}
                 </p>
