@@ -189,15 +189,17 @@ Coursera (Online)
 
 ### Intern2Grow
 
-A free virtual internship platform where students and junior developers get work experience by doing real tasks, and earn a certificate when they finish.
+A free virtual internship platform where students and junior developers get work experience by doing real tasks, and earn a certificate when they finish. It also has an Android app that works offline.
 
 Intern2Grow is a free virtual internship platform for students and junior developers. Learners pick one of 18 programs across development, design, data and AI, then work through tasks that mirror real work. In the professional programs, they fix bugs and add features in real codebases, such as a React e-commerce app. Each finished program comes with a certificate.
 
-Around the internships, the platform has 30 timed skill tests with instant results, 72 coding problems that run in the browser, frontend and backend project challenges, and interactive certificate courses. Over 7,441 learners have used it.
+Around the internships, the platform has 30 timed skill tests with instant results, 72 coding problems that run in the browser, frontend and backend project challenges, and 36 certificate courses. Over 7,441 learners have used it.
 
-I built it as a static Next.js site with React and Tailwind CSS. Code runs in Web Workers, test coverage is measured with Acorn, and progress is saved in the browser, so learners can practice without an account.
+A free Android app brings the courses and skill tests to the phone. Learners can pick up where they left off, take lessons and timed tests without a connection, and save or share the certificates and badges they earn. Only the video courses need the internet.
 
-Tech: Next.js, React.js, Tailwind CSS, Web Workers, Acorn, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
+I built the website as a static Next.js site with React and Tailwind CSS. Code runs in Web Workers, test coverage is measured with Acorn, and progress is saved in the browser, so learners can practice without an account. The website and the app share the same courses and tests: a script writes them as static files before each website build, and the app ships with its own copy.
+
+Tech: Next.js, React.js, Tailwind CSS, Web Workers, Acorn, React Native, Expo, Android, MongoDB, Deno KV, YouTube API, Deno Runtime, Deno Deploy, Vercel, Cloudflare
 
 Demo: https://intern2grow.pages.dev
 
