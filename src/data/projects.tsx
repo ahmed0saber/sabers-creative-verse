@@ -41,6 +41,12 @@ I built it as a static Next.js site with React and Tailwind CSS. Code runs in We
       "intern2grow/12-content-management.webp",
       "intern2grow/13-activity-logs.webp",
       "intern2grow/14-analytics.webp",
+      "intern2grow/15-mobile-overview.webp",
+      "intern2grow/16-mobile-courses.webp",
+      "intern2grow/17-mobile-lessons.webp",
+      "intern2grow/18-mobile-skill-tests.webp",
+      "intern2grow/19-mobile-certificates.webp",
+      "intern2grow/20-mobile-offline.webp",
     ],
     demoUrl: "https://intern2grow.pages.dev",
     story: `On September 2022, I first conceived of the idea for Intern2Grow. Validating the idea and checking similar platforms took me months until I brought the Intern2Grow website online on March 2023.
