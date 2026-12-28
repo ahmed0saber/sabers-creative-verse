@@ -24,7 +24,7 @@ Desktop comes before Game because it is smaller and shows every section. Game is
 
 1. `src/app/<mode>/page.tsx`: metadata with a self-canonical URL and `robots: { index: false, follow: true }`. The homepage stays the one page to rank, so the sitemap does not change.
 2. `src/components/modes/<Mode>Mode.tsx`: the UI. Offset the content by `pt-[122px]` for the fixed header.
-3. `src/components/layout/Navbar.tsx`: one entry in `modes`. The "Back to Normal Mode" bar then appears on its own.
+3. `src/data/modes.ts`: one entry. The navbar menu, the modes section in Normal mode and the "Back to Normal Mode" bar then pick it up. Add its previews, 640x400, as `public/images/modes/<id>-light.webp` and `<id>-dark.webp`.
 4. Copy that lists the modes: `src/data/projects/developer-portfolio.ts`, the products answer in `src/data/profile.ts`, and `README.md`.
 5. `pnpm lint` and `pnpm build`. The build also regenerates `llms.txt`, `llms-full.txt` and `knowledge.json`.
 6. After deploying, copy the new knowledge to the AI proxy's index: `npm run seed` in the proxy.

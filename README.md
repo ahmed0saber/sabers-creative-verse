@@ -99,6 +99,7 @@ Most content lives in `src/data/` and is strongly typed via `src/types/`.
 - **Books**: `src/data/books.tsx`
 - **Certifications**: `src/data/certifications.tsx`
 - **Journey**: `src/data/journey.tsx`
+- **Modes**: `src/data/modes.ts`, with a light and a dark preview of each in `public/images/modes/`
 - **Quick facts, FAQ, SEO**: `src/data/profile.ts`
 
 `src/lib/portfolio.ts` turns all of it into one catalog that Dev, Hacker and AI modes, `llms.txt`, `llms-full.txt` and `knowledge.json` read from. New items appear everywhere on their own; a new section needs an entry there.
