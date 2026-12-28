@@ -89,7 +89,7 @@ Most content lives in `src/data/` and is strongly typed via `src/types/`.
 - **Experience**: `src/data/experience.tsx`
 - **Education**: `src/data/education.tsx`
 - **Skills**: `src/data/skills.tsx`
-- **Projects**: `src/data/projects.tsx`
+- **Projects**: one file each in `src/data/projects/`, listed in order in `src/data/projects.tsx`
 - **Open Source**: `src/data/opensource-projects.tsx`
 - **Articles**: `src/data/articles.tsx`
 - **YouTube**: `src/data/youtube-content.tsx`
