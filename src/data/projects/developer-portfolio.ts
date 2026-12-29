@@ -2,7 +2,7 @@ import { productionUrl } from "@/data/profile";
 import type { Project } from "@/types/Project";
 
 const developerPortfolio: Project = {
-  id: "3",
+  id: "4",
   title: "Developer Portfolio",
   highlights: ["RAG", "8+ Modes"],
   description:

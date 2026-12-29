@@ -1,7 +1,7 @@
 import type { Project } from "@/types/Project";
 
 const qgame: Project = {
-  id: "5",
+  id: "6",
   title: "QGame",
   highlights: ["Micro-Frontends", "11+ Games"],
   description:
