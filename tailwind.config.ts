@@ -48,7 +48,7 @@ export default {
 				}
 			},
 			fontFamily: {
-				sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+				sans: ['var(--font-figtree)', '"Figtree Latin Fallback"', 'var(--font-vazirmatn)', 'system-ui', 'sans-serif'],
 				mono: ['var(--font-jetbrains-mono)', 'Fira Code', 'Consolas', 'monospace'],
 			},
 			colors: {

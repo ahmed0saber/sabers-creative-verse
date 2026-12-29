@@ -77,7 +77,7 @@ export default async function BlogPostPage({ params }: Props) {
         </Link>
 
         <header className="mb-10">
-          <h1 dir="auto" className="mb-4 text-3xl font-bold leading-tight md:text-5xl">{post.title}</h1>
+          <h1 dir="auto" className="mb-4 text-3xl font-bold leading-snug md:text-5xl md:leading-snug">{post.title}</h1>
           <p className="text-sm text-muted-foreground">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.readTime}
           </p>

@@ -1,17 +1,29 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import { Figtree, JetBrains_Mono, Vazirmatn } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { profile, seo, siteUrl } from "@/data/profile";
 import "@/index.css";
 import "@/globals.css";
 
-const outfit = Outfit({
+// The generated fallbacks are Arial, which has Arabic letters of its own and would
+// win over Vazirmatn. globals.css has a Latin-only fallback for Figtree instead.
+const figtree = Figtree({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-outfit",
+  adjustFontFallback: false,
+  variable: "--font-figtree",
+});
+
+// Arabic text. Not preloaded, so pages without Arabic never download it.
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic"],
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  variable: "--font-vazirmatn",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -111,7 +123,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${jetbrainsMono.variable}`}
+      className={`${figtree.variable} ${vazirmatn.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
