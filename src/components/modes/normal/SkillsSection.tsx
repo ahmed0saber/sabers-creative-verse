@@ -11,8 +11,8 @@ import type { Skill } from '@/types/Skill';
 
 // Skills without an icon tile, ordered from most to least asked for.
 const additionalSkills = [
-  'REST APIs', 'Webpack', 'MySQL', 'Styled Components', 'Framer Motion',
-  'Chart.js', 'D3.js', 'Three.js', 'GSAP', 'SQLite', 'ElectronJS', 'Sanity',
+  'REST APIs', 'Go', 'Webpack', 'MySQL', 'Styled Components', 'Framer Motion',
+  'Chart.js', 'D3.js', 'Three.js', 'GSAP', 'SQLite', 'ElectronJS', 'Sanity', 'Pages CMS',
   'Deno Deploy',
 ];
 
