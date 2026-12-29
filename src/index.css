@@ -190,125 +190,54 @@
   }
 }
 
-/* LinkedIn floating banner */
-@keyframes linkedin-slide-in {
-  0% {
-    opacity: 0;
-    transform: translateX(100%) scale(0.95);
-  }
-  60% {
-    opacity: 1;
-    transform: translateX(-4%) scale(1.01);
-  }
-  80% {
-    transform: translateX(1%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
+/* ---------- Update marquee (strip under the header) ---------- */
+/* clip, not hidden: focusing the link must not scroll the strip. */
+.update-marquee {
+  overflow: clip;
 }
-
-.linkedin-banner {
-  position: fixed;
-  bottom: 6rem;
-  right: 1.25rem;
-  z-index: 50;
+.update-marquee-track {
   display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  max-width: 22rem;
-  padding: 0.625rem 0.875rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: linear-gradient(135deg, #ffffff, #eef4fb);
-  color: #1a1a1a;
-  text-decoration: none;
-  cursor: pointer;
-  animation: linkedin-slide-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 2s both;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  width: max-content;
+  height: 100%;
+  animation: update-marquee 100s linear infinite;
 }
-
-.linkedin-banner:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px -4px rgba(10, 102, 194, 0.4);
-}
-
-.linkedin-banner-icon {
+.update-marquee-half {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 9999px;
-  background: #0a66c2;
-  color: #ffffff;
+  flex: none;
+  justify-content: space-around;
+  min-width: 100vw;
 }
-
-.linkedin-banner-text {
-  font-size: 0.8125rem;
-  line-height: 1.35;
-  flex: 1;
-  color: #2d2d2d;
-}
-
-.linkedin-banner-close {
+/* Spacing as padding, not gap, so the two halves are exactly equal. */
+.update-marquee-item {
   display: flex;
+  flex: none;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border-radius: 9999px;
-  border: none;
-  background: transparent;
-  color: #888;
-  cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
-  padding: 4px;
+  gap: 3rem;
+  padding-inline: 1.5rem;
+  white-space: nowrap;
 }
-
-.linkedin-banner-close:hover {
-  color: #333;
-  background: rgba(0, 0, 0, 0.08);
+.update-marquee:hover .update-marquee-track {
+  animation-play-state: paused;
 }
-
-@media (max-width: 639px) {
-  .linkedin-banner {
-    right: 0.75rem;
-    left: 0.75rem;
-    max-width: none;
-    bottom: 6rem;
+/* Keyboard focus returns to the start, where the focusable copy is. */
+.update-marquee:has(:focus-visible) .update-marquee-track {
+  animation: none;
+}
+@keyframes update-marquee {
+  to { transform: translateX(-50%); }
+}
+/* No motion: one centered copy, scrollable by hand where it doesn't fit. */
+@media (prefers-reduced-motion: reduce) {
+  .update-marquee {
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-}
-
-/* Light mode LinkedIn banner overrides */
-.light .linkedin-banner {
-  background: linear-gradient(135deg, #1D2770, #2837AA);
-  border: 1px solid rgba(29, 39, 112, 0.3);
-  color: #ffffff;
-  animation: linkedin-slide-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 2s both;
-}
-
-.light .linkedin-banner:hover {
-  box-shadow: 0 6px 24px -4px rgba(29, 39, 112, 0.4);
-}
-
-.light .linkedin-banner-icon {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-}
-
-.light .linkedin-banner-text {
-  color: rgba(255, 255, 255, 0.95);
-}
-
-.light .linkedin-banner-close {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.light .linkedin-banner-close:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.15);
+  .update-marquee-track {
+    margin-inline: auto;
+    animation: none;
+  }
+  .update-marquee-half { min-width: 0; }
+  .update-marquee-item[aria-hidden] { display: none; }
 }
 
 /* Light mode scrollbar overrides */
@@ -429,7 +358,7 @@
     --muted-foreground: 0 0% 30%;
     --border: 0 0% 75%;
   }
-  html:has(.recruiter-page) :is(nav, .linkedin-banner) {
+  html:has(.recruiter-page) nav {
     display: none;
   }
   html:has(.recruiter-page) * {
@@ -467,10 +396,6 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-/* It would cover the slides, and the last one has the same address. */
-html:has(.story-page) .linkedin-banner {
-  display: none;
-}
 
 /* ---------- Desktop mode ---------- */
 .desktop-wallpaper {
@@ -478,8 +403,4 @@ html:has(.story-page) .linkedin-banner {
     radial-gradient(50rem 30rem at 85% 100%, hsl(var(--purple) / 0.22), transparent),
     radial-gradient(45rem 28rem at 15% 0%, hsl(var(--blue) / 0.18), transparent),
     hsl(var(--background));
-}
-/* It would cover the windows and the game, and Links & Contact has the same link. */
-html:has(.desktop-page, .game-page) .linkedin-banner {
-  display: none;
 }

@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { Outfit, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
-import LinkedInBanner from "@/components/layout/LinkedInBanner";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { profile, seo, siteUrl } from "@/data/profile";
 import "@/index.css";
@@ -122,7 +121,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeProvider>
           <Navbar />
           <main className="transition-smooth">{children}</main>
-          <LinkedInBanner />
         </ThemeProvider>
         <Script id="clarity-lazy" strategy="afterInteractive">
           {clarityScript}
