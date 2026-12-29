@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import BlogList from "@/components/blog/BlogList";
 import Footer from "@/components/layout/Footer";
-import { Badge } from "@/components/ui/badge";
 import { profile } from "@/data/profile";
 import { formatPostDate, getPosts } from "@/lib/blog";
 
@@ -26,35 +25,22 @@ export default function BlogPage() {
   return (
     <div className="pt-[90px]">
       <div className="container mx-auto min-h-[70vh] max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-        <h1 className="mb-10 text-3xl font-bold md:text-5xl">Blog</h1>
+        <h1 className="mb-8 text-3xl font-bold md:text-5xl">Blog</h1>
 
         {posts.length === 0 ? (
           <p className="text-muted-foreground">No posts yet.</p>
         ) : (
-          <ul className="divide-y divide-border">
-            {posts.map((post) => (
-              <li key={post.slug} className="py-8 first:pt-0">
-                <p className="mb-2 text-sm text-muted-foreground">
-                  <time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.readTime}
-                </p>
-                <h2 dir="auto" className="mb-2 text-xl font-semibold md:text-2xl">
-                  <Link href={`/blog/${post.slug}/`} className="underline-offset-4 hover:underline">
-                    {post.title}
-                  </Link>
-                </h2>
-                <p dir="auto" className="leading-relaxed text-muted-foreground">{post.description}</p>
-                {post.tags.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {post.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary" className="text-xs">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+          <BlogList
+            posts={posts.map(({ slug, title, description, date, readTime, tags }) => ({
+              slug,
+              title,
+              description,
+              date,
+              dateLabel: formatPostDate(date),
+              readTime,
+              tags,
+            }))}
+          />
         )}
       </div>
       <Footer />
