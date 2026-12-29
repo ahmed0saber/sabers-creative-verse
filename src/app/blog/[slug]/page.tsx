@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { MarkAsReadButton, ReadLabel } from "@/components/blog/ReadStatus";
 import Footer from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/badge";
 import { profile, siteUrl } from "@/data/profile";
@@ -80,6 +81,7 @@ export default async function BlogPostPage({ params }: Props) {
           <h1 dir="auto" className="mb-4 text-3xl font-bold leading-snug md:text-5xl md:leading-snug">{post.title}</h1>
           <p className="text-sm text-muted-foreground">
             <time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.readTime}
+            <ReadLabel slug={post.slug} />
           </p>
           {post.tags.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
@@ -94,6 +96,7 @@ export default async function BlogPostPage({ params }: Props) {
         </header>
 
         <div dir="auto" className="prose max-w-none" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <MarkAsReadButton slug={post.slug} />
       </article>
       <Footer />
     </div>

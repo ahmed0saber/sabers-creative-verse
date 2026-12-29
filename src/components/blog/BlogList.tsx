@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ReadLabel } from "@/components/blog/ReadStatus";
 import { badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -225,6 +226,7 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
           >
             <p className="mb-2 text-sm text-muted-foreground">
               <time dateTime={post.date}>{post.dateLabel}</time> · {post.readTime}
+              <ReadLabel slug={post.slug} />
             </p>
             <h2 dir="auto" className="mb-2 text-xl font-semibold md:text-2xl">
               <Link href={`/blog/${post.slug}/`} className="underline-offset-4 hover:underline">
