@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import typography from "@tailwindcss/typography";
 import tailwindcssAnimate from "tailwindcss-animate";
 import plugin from "tailwindcss/plugin";
 
@@ -20,6 +21,32 @@ export default {
 			}
 		},
 		extend: {
+			// Blog post bodies (`prose`), in the site's own theme colors.
+			typography: {
+				DEFAULT: {
+					css: {
+						'--tw-prose-body': 'hsl(var(--foreground))',
+						'--tw-prose-headings': 'hsl(var(--foreground))',
+						'--tw-prose-lead': 'hsl(var(--muted-foreground))',
+						'--tw-prose-links': 'hsl(var(--foreground))',
+						'--tw-prose-bold': 'hsl(var(--foreground))',
+						'--tw-prose-counters': 'hsl(var(--muted-foreground))',
+						'--tw-prose-bullets': 'hsl(var(--muted-foreground))',
+						'--tw-prose-hr': 'hsl(var(--border))',
+						'--tw-prose-quotes': 'hsl(var(--foreground))',
+						'--tw-prose-quote-borders': 'hsl(var(--border))',
+						'--tw-prose-captions': 'hsl(var(--muted-foreground))',
+						'--tw-prose-code': 'hsl(var(--foreground))',
+						'--tw-prose-pre-code': 'hsl(var(--foreground))',
+						'--tw-prose-pre-bg': 'hsl(var(--muted))',
+						'--tw-prose-th-borders': 'hsl(var(--border))',
+						'--tw-prose-td-borders': 'hsl(var(--border))',
+						// No literal backticks around inline code.
+						'code::before': { content: 'none' },
+						'code::after': { content: 'none' }
+					}
+				}
+			},
 			fontFamily: {
 				sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
 				mono: ['var(--font-jetbrains-mono)', 'Fira Code', 'Consolas', 'monospace'],
@@ -125,6 +152,7 @@ export default {
 	},
 	plugins: [
 		tailwindcssAnimate,
+		typography,
 		// `light:` styles apply under <html class="light">. Use it instead of
 		// branching on the theme in JS: pages are pre-rendered before the theme is
 		// known, so JS-picked classes show the wrong theme until hydration.

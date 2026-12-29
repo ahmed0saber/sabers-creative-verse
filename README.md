@@ -91,7 +91,8 @@ Most content lives in `src/data/` and is strongly typed via `src/types/`.
 - **Skills**: `src/data/skills.tsx`
 - **Projects**: one file each in `src/data/projects/`, listed in order in `src/data/projects.tsx`
 - **Open Source**: `src/data/opensource-projects.tsx`
-- **Articles**: `src/data/articles.tsx`
+- **Articles**: `src/data/articles.tsx` (published on other sites)
+- **Blog**: one Markdown file per post in `content/blog/`, see [Blog](#blog)
 - **YouTube**: `src/data/youtube-content.tsx`
 - **Socials**: `src/data/social-platforms.tsx`
 - **Games**: `src/data/games.tsx`
@@ -107,6 +108,14 @@ Most content lives in `src/data/` and is strongly typed via `src/types/`.
 `public/knowledge.json` is what the AI proxy answers from. After deploying a content change, run `npm run seed` in the proxy so its search index matches.
 
 Update these files to instantly reflect changes across the portfolio. Types under `src/types/` guide the shape of each dataset.
+
+---
+
+## Blog
+
+Posts are Markdown files in `content/blog/`, rendered at build time to `/blog/` and `/blog/<file name>/`.
+
+To write from a dashboard, sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub, install its GitHub App on this repository and open it. `.pages.yml` defines the form. Saving a post commits it, and the site shows it after the next build. New posts start as drafts; turn **Draft** off to publish. Drafts are left out of the site but are visible in the repository.
 
 ---
 

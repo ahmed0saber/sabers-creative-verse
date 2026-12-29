@@ -12,7 +12,7 @@ import {
 import { ChevronDown, Menu, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import modes from "@/data/modes";
-import { lastUpdatedMonthYear } from "@/data/profile";
+import { lastUpdatedMonthYear, profile } from "@/data/profile";
 import BackToNormalBar from "@/components/layout/BackToNormalBar";
 
 const Navbar = () => {
@@ -28,12 +28,25 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
-            <Link href="/" className="text-xl font-bold text-foreground">
-              Ahmed Saber
+            <Link href="/" className="flex shrink-0 items-center gap-2.5 text-xl font-bold text-foreground">
+              <img
+                src={profile.image}
+                alt=""
+                width={36}
+                height={36}
+                className="h-9 w-9 rounded-full border border-border object-cover"
+              />
+              {/* Phones show only the picture; the name stays as the link's label. */}
+              <span className="sr-only sm:not-sr-only">{profile.name}</span>
             </Link>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-1 sm:space-x-2">
+            <Button variant="ghost" size="sm" asChild className="transition-fast px-2 sm:px-3">
+              <Link href="/blog/" aria-current={currentPath === "/blog" ? "page" : undefined}>
+                Blog
+              </Link>
+            </Button>
             <Button
               variant="ghost"
               size="sm"

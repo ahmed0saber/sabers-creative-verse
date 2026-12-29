@@ -1,0 +1,56 @@
+# Blog dashboard: https://app.pagescms.org (sign in with GitHub).
+# Every save is a commit; the site shows it after the next build.
+# The fields here must match src/lib/blog.ts.
+media:
+  input: public/images/blog
+  output: /images/blog
+  categories: [image]
+  rename: safe
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: content/blog
+    subfolders: false
+    # The file name is the post's URL. Editors can change it when creating a post.
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, description, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        description: One or two sentences, shown in the post list and in search results.
+        type: text
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: draft
+        label: Draft
+        description: Drafts stay off the site. Turn this off to publish.
+        type: boolean
+        default: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: cover
+        label: Cover image
+        type: image
+      - name: body
+        label: Body
+        type: rich-text
