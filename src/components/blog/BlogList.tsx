@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { ReadLabel } from "@/components/blog/ReadStatus";
 import { badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useReadPosts } from "@/hooks/use-read-posts";
 import { cn } from "@/lib/utils";
 
 const POSTS_PER_PAGE = 6;
@@ -15,6 +16,12 @@ const URL_DELAY_MS = 300;
 const LANGUAGES = [
   { value: "ar", label: "العربية" },
   { value: "en", label: "English" },
+] as const;
+
+const READ_FILTERS = [
+  { value: "", label: "All articles" },
+  { value: "unread", label: "Not read" },
+  { value: "read", label: "Read" },
 ] as const;
 
 export interface BlogListPost {
@@ -31,10 +38,12 @@ interface Filters {
   q: string;
   tag: string;
   lang: string;
+  /** "read", "unread" or empty for all. */
+  status: string;
   page: number;
 }
 
-const NO_FILTERS: Filters = { q: "", tag: "", lang: "", page: 1 };
+const NO_FILTERS: Filters = { q: "", tag: "", lang: "", status: "", page: 1 };
 
 /** Folds case, accents and Arabic spelling variants (أ/ا, ى/ي, ة/ه), so "إزاي" finds "ازاى". */
 const normalize = (text: string) =>
@@ -57,27 +66,33 @@ const BlogList = ({ posts }: { posts: BlogListPost[] }) => (
 
 const BlogListFromUrl = ({ posts }: { posts: BlogListPost[] }) => {
   const params = useSearchParams();
+  const status = params.get("status") ?? "";
   const filters: Filters = {
     q: params.get("q") ?? "",
     tag: params.get("tag") ?? "",
     lang: params.get("lang") ?? "",
+    status: READ_FILTERS.some(({ value }) => value === status) ? status : "",
     page: Math.max(1, Math.floor(Number(params.get("page"))) || 1),
   };
   return <BlogListView posts={posts} filters={filters} />;
 };
 
-const writeUrl = ({ q, tag, lang, page }: Filters, method: "pushState" | "replaceState") => {
+const writeUrl = ({ q, tag, lang, status, page }: Filters, method: "pushState" | "replaceState") => {
   const params = new URLSearchParams();
   if (q) params.set("q", q);
   if (tag) params.set("tag", tag);
   if (lang) params.set("lang", lang);
+  if (status) params.set("status", status);
   if (page > 1) params.set("page", String(page));
   const search = params.toString();
   window.history[method](null, "", search ? `?${search}` : window.location.pathname);
 };
 
 const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filters }) => {
-  const { q: urlQuery, tag, lang } = filters;
+  const { q: urlQuery, tag, lang, status } = filters;
+  const readPosts = useReadPosts();
+  // Counted from the posts on the site: storage may hold ones that are gone.
+  const readCount = posts.filter((post) => readPosts.has(post.slug)).length;
   // The input filters right away; the URL follows once typing pauses.
   const [query, setQuery] = useState(urlQuery);
   const writtenQuery = useRef(urlQuery);
@@ -95,10 +110,10 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
     if (trimmedQuery === urlQuery) return;
     const timer = setTimeout(() => {
       writtenQuery.current = trimmedQuery;
-      writeUrl({ q: trimmedQuery, tag, lang, page: 1 }, "replaceState");
+      writeUrl({ q: trimmedQuery, tag, lang, status, page: 1 }, "replaceState");
     }, URL_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [trimmedQuery, urlQuery, tag, lang]);
+  }, [trimmedQuery, urlQuery, tag, lang, status]);
 
   const searchTexts = useMemo(
     () => posts.map((post) => normalize([post.title, post.description, ...post.tags].join(" "))),
@@ -127,6 +142,7 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
     (post, index) =>
       (!tag || post.tags.includes(tag)) &&
       (!lang || languageOf(post) === lang) &&
+      (!status || readPosts.has(post.slug) === (status === "read")) &&
       words.every((word) => searchTexts[index].includes(word)),
   );
 
@@ -134,10 +150,10 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
   const page = trimmedQuery === urlQuery ? Math.min(filters.page, pageCount) : 1;
   const visible = matches.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
   const visibleSlugs = new Set(visible.map((post) => post.slug));
-  const isFiltered = Boolean(trimmedQuery || tag || lang);
+  const isFiltered = Boolean(trimmedQuery || tag || lang || status);
 
   const update = (changes: Partial<Filters>) => {
-    const next = { q: trimmedQuery, tag, lang, page: 1, ...changes };
+    const next = { q: trimmedQuery, tag, lang, status, page: 1, ...changes };
     writtenQuery.current = next.q;
     setQuery(next.q);
     writeUrl(next, "pushState");
@@ -166,6 +182,19 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
             aria-label="Search articles"
             className="h-11 w-full rounded-md border border-input bg-card px-10 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <div role="group" aria-label="Filter by read status" className="flex flex-wrap gap-2">
+            {READ_FILTERS.map(({ value, label }) => (
+              <FilterChip key={label} active={status === value} onClick={() => update({ status: value })}>
+                {label}
+              </FilterChip>
+            ))}
+          </div>
+          <p className="text-sm tabular-nums text-muted-foreground">
+            You&apos;ve read {readCount} of {posts.length} {posts.length === 1 ? "article" : "articles"}
+          </p>
         </div>
 
         {hasBothLanguages && (
@@ -214,7 +243,15 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
         )}
       </div>
 
-      {matches.length === 0 && <p className="text-muted-foreground">No articles match your search.</p>}
+      {matches.length === 0 && (
+        <p className="text-muted-foreground">
+          {status === "read" && readCount === 0
+            ? "You haven't marked any articles as read yet."
+            : status === "unread" && readCount === posts.length
+              ? "You've read every article."
+              : "No articles match your search."}
+        </p>
+      )}
 
       {/* Every post stays in the HTML, so crawlers find the links on later pages too. */}
       <ul className="divide-y divide-border">
