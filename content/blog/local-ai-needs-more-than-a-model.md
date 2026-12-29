@@ -3,7 +3,7 @@ title: الـ local AI مش مجرد موديل تشغّله على جهازك
 description: >-
   تجربتي مع تشغيل موديل محلي على لابتوب قديم، وليه الـ LLM لوحده مش كفاية من غير
   harness، وحدود فكرة الـ senior agent والـ junior agent.
-date: 2026-12-29
+date: 2026-12-30
 draft: false
 tags:
   - local AI
