@@ -1,7 +1,7 @@
 import type { Project } from "@/types/Project";
 
 const mentoneers: Project = {
-  id: "6",
+  id: "2",
   title: "Mentoneers",
   highlights: ["Go Backend", "English & Arabic"],
   description:

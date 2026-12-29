@@ -1,7 +1,7 @@
 import type { Project } from "@/types/Project";
 
 const gymTracker: Project = {
-  id: "2",
+  id: "3",
   title: "Gym Tracker",
   highlights: ["PWA", "1500+ Exercises"],
   description:
