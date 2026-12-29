@@ -12,8 +12,9 @@ import {
 import { ChevronDown, Menu, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import modes from "@/data/modes";
-import { lastUpdatedMonthYear, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import BackToNormalBar from "@/components/layout/BackToNormalBar";
+import UpdateMarquee from "@/components/layout/UpdateMarquee";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -100,10 +101,7 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-      <div className="h-[26px] bg-primary/5 border-t border-border text-center text-xs py-1 font-mono text-muted-foreground flex items-center justify-center">
-        <span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
-        Last updated: {lastUpdatedMonthYear}
-      </div>
+      <UpdateMarquee />
       {currentMode && currentMode.path !== "/" && <BackToNormalBar />}
     </nav>
   );
