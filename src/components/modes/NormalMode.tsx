@@ -2,6 +2,7 @@
 
 import HeroSection from "./normal/HeroSection";
 import QuickFactsSection from "./normal/QuickFactsSection";
+import MentorshipBanner from "./normal/MentorshipBanner";
 import ModesSection from "./normal/ModesSection";
 import FAQSection from "./normal/FAQSection";
 import JourneySection from "./normal/JourneySection";
@@ -26,6 +27,7 @@ const NormalMode = () => {
       <div className="pt-[90px]">
         <HeroSection />
         <QuickFactsSection />
+        <MentorshipBanner />
         <ModesSection />
         <ExperienceSection />
         <EducationSection />
