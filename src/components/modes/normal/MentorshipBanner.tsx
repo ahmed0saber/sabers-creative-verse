@@ -9,9 +9,9 @@ const MentorshipBanner = () => (
     >
       <picture>
         {/* Each image has its own size, so the right space is reserved while it loads. */}
-        <source media="(min-width: 640px)" srcSet="/images/banners/mentoneers-desktop.png" width={1940} height={500} />
+        <source media="(min-width: 640px)" srcSet="/images/banners/mentoneers-desktop.webp" width={1940} height={500} />
         <img
-          src="/images/banners/mentoneers-mobile.png"
+          src="/images/banners/mentoneers-mobile.webp"
           alt="Request a free 30-minute session with Ahmed Saber on Mentoneers: 1:1 mentorship, CV/resume review or project review"
           width={900}
           height={750}
