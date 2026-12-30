@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { ArticleImages } from "@/components/blog/ArticleImages";
 import { MarkAsReadButton, ReadLabel } from "@/components/blog/ReadStatus";
 import Footer from "@/components/layout/Footer";
 import { Badge } from "@/components/ui/badge";
@@ -95,7 +96,9 @@ export default async function BlogPostPage({ params }: Props) {
           {post.cover && <img src={post.cover} alt="" className="mt-8 w-full rounded-lg border border-border" />}
         </header>
 
-        <div dir="auto" className="prose max-w-none" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <ArticleImages>
+          <div dir="auto" className="prose max-w-none" dangerouslySetInnerHTML={{ __html: post.html }} />
+        </ArticleImages>
         <MarkAsReadButton slug={post.slug} />
       </article>
       <Footer />
