@@ -1,9 +1,9 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useId, useMemo, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal } from "lucide-react";
 import { ReadLabel } from "@/components/blog/ReadStatus";
 import { badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -151,6 +151,12 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
   const visible = matches.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
   const visibleSlugs = new Set(visible.map((post) => post.slug));
   const isFiltered = Boolean(trimmedQuery || tag || lang || status);
+  // Named next to the result count, since the panel that sets them is usually closed.
+  const activeFilters = [
+    tag,
+    LANGUAGES.find(({ value }) => value === lang)?.label,
+    status && READ_FILTERS.find(({ value }) => value === status)?.label,
+  ].filter(Boolean);
 
   const update = (changes: Partial<Filters>) => {
     const next = { q: trimmedQuery, tag, lang, status, page: 1, ...changes };
@@ -167,8 +173,8 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
 
   return (
     <>
-      <div className="mb-6 space-y-4">
-        <div className="relative">
+      <div className="relative mb-6 flex gap-2">
+        <div className="relative min-w-0 flex-1">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
@@ -184,63 +190,66 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-          <div role="group" aria-label="Filter by read status" className="flex flex-wrap gap-2">
+        <FilterPanel activeCount={activeFilters.length}>
+          <FilterGroup label="Read status">
             {READ_FILTERS.map(({ value, label }) => (
               <FilterChip key={label} active={status === value} onClick={() => update({ status: value })}>
                 {label}
               </FilterChip>
             ))}
-          </div>
-          <p className="text-sm tabular-nums text-muted-foreground">
-            You&apos;ve read {readCount} of {posts.length} {posts.length === 1 ? "article" : "articles"}
-          </p>
-        </div>
+          </FilterGroup>
 
-        {hasBothLanguages && (
-          <div role="group" aria-label="Filter by language" className="flex flex-wrap gap-2">
-            <FilterChip active={!lang} onClick={() => update({ lang: "" })}>
-              All languages
-            </FilterChip>
-            {LANGUAGES.map(({ value, label }) => (
-              <FilterChip key={value} active={lang === value} onClick={() => update({ lang: value })}>
-                <span lang={value}>{label}</span>
+          {hasBothLanguages && (
+            <FilterGroup label="Language">
+              <FilterChip active={!lang} onClick={() => update({ lang: "" })}>
+                All languages
               </FilterChip>
-            ))}
-          </div>
-        )}
+              {LANGUAGES.map(({ value, label }) => (
+                <FilterChip key={value} active={lang === value} onClick={() => update({ lang: value })}>
+                  <span lang={value}>{label}</span>
+                </FilterChip>
+              ))}
+            </FilterGroup>
+          )}
 
-        {tagOptions.length > 0 && (
-          <div role="group" aria-label="Filter by tag" className="flex flex-wrap gap-2">
-            <FilterChip active={!tag} onClick={() => update({ tag: "" })}>
-              All topics
-            </FilterChip>
-            {tagOptions.map((name) => (
-              <FilterChip key={name} active={tag === name} onClick={() => update({ tag: tag === name ? "" : name })}>
-                {name}
+          {tagOptions.length > 0 && (
+            <FilterGroup label="Topic">
+              <FilterChip active={!tag} onClick={() => update({ tag: "" })}>
+                All topics
               </FilterChip>
-            ))}
-          </div>
-        )}
+              {tagOptions.map((name) => (
+                <FilterChip key={name} active={tag === name} onClick={() => update({ tag: tag === name ? "" : name })}>
+                  {name}
+                </FilterChip>
+              ))}
+            </FilterGroup>
+          )}
+        </FilterPanel>
       </div>
 
-      <div className="mb-8 flex min-h-9 items-center justify-between gap-4 border-b border-border pb-3">
-        <p ref={resultsRef} tabIndex={-1} role="status" className="scroll-mt-4 text-sm text-muted-foreground outline-none">
+      <div className="mb-8 flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border pb-3 text-sm text-muted-foreground">
+        <p ref={resultsRef} tabIndex={-1} role="status" className="scroll-mt-4 outline-none">
           {matches.length} {matches.length === 1 ? "article" : "articles"}
+          {activeFilters.map((name) => ` · ${name}`)}
           {pageCount > 1 && ` · page ${page} of ${pageCount}`}
         </p>
-        {isFiltered && (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              update(NO_FILTERS);
-              goToResults();
-            }}
-          >
-            Clear filters
-          </Button>
-        )}
+        <div className="flex min-h-9 items-center gap-2">
+          <p className="tabular-nums">
+            You&apos;ve read {readCount} of {posts.length}
+          </p>
+          {isFiltered && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                update(NO_FILTERS);
+                goToResults();
+              }}
+            >
+              Clear filters
+            </Button>
+          )}
+        </div>
       </div>
 
       {matches.length === 0 && (
@@ -329,6 +338,82 @@ const BlogListView = ({ posts, filters }: { posts: BlogListPost[]; filters: Filt
   );
 };
 
+/** The "Filters" button beside the search and the panel it opens. Stays open while filters are picked. */
+const FilterPanel = ({ activeCount, children }: { activeCount: number; children: ReactNode }) => {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  // Tabbing past the last filter closes the panel, so it never covers the focused element.
+  const onBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  };
+
+  return (
+    // Positioned from sm up only: on phones the panel spans the whole search row.
+    <div ref={wrapperRef} onBlur={onBlur} className="shrink-0 sm:relative">
+      <Button
+        ref={buttonRef}
+        variant="outline"
+        className="h-11 bg-card"
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+        onClick={() => setOpen(!open)}
+      >
+        <SlidersHorizontal aria-hidden="true" />
+        Filters
+        {activeCount > 0 && (
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs tabular-nums text-primary-foreground">
+            {activeCount}
+            <span className="sr-only"> active</span>
+          </span>
+        )}
+      </Button>
+      {open && (
+        <div
+          id={panelId}
+          role="group"
+          aria-label="Filters"
+          className="absolute inset-x-0 top-full z-20 mt-2 space-y-5 rounded-md border border-border bg-popover p-4 text-popover-foreground shadow-lg motion-safe:animate-in motion-safe:fade-in-0 sm:left-auto sm:w-96"
+        >
+          {children}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const FilterGroup = ({ label, children }: { label: string; children: ReactNode }) => {
+  const labelId = useId();
+  return (
+    <div role="group" aria-labelledby={labelId}>
+      <p id={labelId} className="mb-2 text-sm font-medium">
+        {label}
+      </p>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </div>
+  );
+};
+
 const FilterChip = ({
   active,
   onClick,
@@ -336,7 +421,7 @@ const FilterChip = ({
 }: {
   active: boolean;
   onClick: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }) => (
   <button
     type="button"
