@@ -6,12 +6,11 @@ description: >-
 date: 2026-12-29
 draft: false
 tags:
-  - clean code
   - AI
-  - software design
+  - software architecture
   - code review
+  - clean code
   - shotgun surgery
-  - anti-patterns
 ---
 &gt; الـ clean code ملوش لازمة في وجود الـ AI لأن الـ AI هو اللى هيقرأ الكود مش البشر.
 

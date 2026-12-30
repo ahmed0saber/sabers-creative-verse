@@ -8,7 +8,6 @@ draft: false
 tags:
   - communication
   - teaching
-  - programming
 ---
 هو أنا لازم أتعلم الحاجة صح من أول مرة؟
 

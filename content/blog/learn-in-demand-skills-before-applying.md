@@ -6,9 +6,9 @@ description: >-
 date: 2026-12-29
 draft: false
 tags:
+  - career
+  - job market
   - job search
-  - software engineering
-  - career advice
 ---
 أنا مقدر كونك "software engineer" وتقدر تتعلم أي حاجة في أي وقت وتشتغل بأي تكنولوجي. ولكن لو أنت مقدرتش تتعلم الحاجة دي قبل ما تبدأ تقدم على وظيفة، بالذات لو كانت أول وظيفة ليك، فمفيش حاجة تثبت إنك هتقدر تتعلم لما يوظفوك.
 
