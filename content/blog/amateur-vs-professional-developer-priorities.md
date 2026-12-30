@@ -6,9 +6,9 @@ description: >-
 date: 2026-12-29
 draft: false
 tags:
+  - career
   - software engineering
-  - web development
-  - prioritization
+  - trade-offs
 ---
 حد سألني عن نصيحة واحدة أقدر أغير بيها طريقة تفكيره ١٨٠ درجة وتحوله من هاوي إلى محترف. نخش في الملخص على طول.
 

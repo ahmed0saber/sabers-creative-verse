@@ -6,8 +6,9 @@ description: >-
 date: 2026-12-29
 draft: false
 tags:
-  - software development
+  - career
   - job market
+  - tech stack
 ---
 لو أنت بتلعب لعبة معينة وعندك شخصية مُفضَلة بتـ spam بيها كل الـ games، غالبا أنت بتخسر كتير أو بتوصل لحيطة سد في مستوى معين.
 

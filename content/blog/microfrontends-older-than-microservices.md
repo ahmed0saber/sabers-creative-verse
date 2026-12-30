@@ -6,9 +6,10 @@ description: >-
 date: 2026-12-29
 draft: false
 tags:
-  - microfrontends
   - software architecture
   - frontend
+  - microfrontends
+  - microservices
 ---
 أغلبنا بيقولو إن الـ microfrontends ظهرت بعد الـ microservices، ولكن الواقع بيقول العكس.
 

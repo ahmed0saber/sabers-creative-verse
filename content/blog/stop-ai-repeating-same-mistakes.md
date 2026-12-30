@@ -6,9 +6,9 @@ description: >-
 date: 2026-12-29
 draft: false
 tags:
-  - agent skills
-  - prompts
   - AI
+  - prompt engineering
+  - agent skills
 ---
 الـ AI بيغلط نفس الأخطاء كل مرة؟ دا مش غباء منه، ولكن فيه حاجة أنت محتاج تفهمها.
 

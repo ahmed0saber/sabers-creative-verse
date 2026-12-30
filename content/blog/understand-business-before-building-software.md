@@ -6,9 +6,9 @@ description: >-
 date: 2026-12-29
 draft: false
 tags:
-  - requirements engineering
-  - product requirements
   - software engineering
+  - communication
+  - requirements engineering
 ---
 السيستم اللي أنت بتبنيه، أنت بتبنيه عشان تستبدل عملية يدوية كان في حد معتاد إنه يعملها بنفسه.
 

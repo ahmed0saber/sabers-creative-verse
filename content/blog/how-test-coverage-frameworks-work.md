@@ -6,10 +6,9 @@ description: >-
 date: 2026-12-29
 draft: false
 tags:
-  - test coverage
   - testing
+  - test coverage
   - abstract syntax tree
-  - developer tools
   - build your own x
 ---
 من يومين كنت عاوز أفهم ازاى الـ frameworks بتاعة الـ test coverage بتشتغل. فبعتت لـ Claude يعمل plan عشان نبنى فريموورك from scratch، زى ما موجود في الصورة الأولى، بدون أي دوشة من بتاعة الناس اللى بيأفورو في الـ prompt engineering.

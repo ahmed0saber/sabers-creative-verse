@@ -6,11 +6,11 @@ description: >-
 date: 2026-12-30
 draft: false
 tags:
-  - local AI
+  - AI
   - LLM
+  - local AI
   - AI agents
   - agent harness
-  - software development
 ---
 ليه تدفع آلاف على الـ AI لما ممكن "بكل سهولة" تستخدم local AI؟
 

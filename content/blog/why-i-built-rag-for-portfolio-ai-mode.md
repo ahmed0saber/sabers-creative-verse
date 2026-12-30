@@ -6,11 +6,10 @@ description: >-
 date: 2026-12-30
 draft: false
 tags:
+  - AI
+  - LLM
   - RAG
   - vector databases
-  - AI
-  - portfolio
-  - LLM
   - embeddings
 ---
 ليه بنيت RAG للـ AI mode في البورتفوليو بتاعي؟ كان ممكن أبعت بياناتي كلها للـ LLM في الـ context مرة واحدة.
