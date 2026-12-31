@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ArticleImages } from "@/components/blog/ArticleImages";
 import { MarkAsReadButton, ReadLabel } from "@/components/blog/ReadStatus";
+import { RecommendedArticles } from "@/components/blog/RecommendedArticles";
 import Footer from "@/components/layout/Footer";
 import MentorshipBanner from "@/components/layout/MentorshipBanner";
 import { Badge } from "@/components/ui/badge";
@@ -102,6 +103,19 @@ export default async function BlogPostPage({ params }: Props) {
         </ArticleImages>
         <MarkAsReadButton slug={post.slug} />
         <MentorshipBanner className="mt-16" />
+        <RecommendedArticles
+          currentSlug={post.slug}
+          posts={getPosts()
+            .filter(({ slug }) => slug !== post.slug)
+            .map(({ slug, title, description, date, readTime }) => ({
+              slug,
+              title,
+              description,
+              date,
+              dateLabel: formatPostDate(date),
+              readTime,
+            }))}
+        />
       </article>
       <Footer />
     </div>
