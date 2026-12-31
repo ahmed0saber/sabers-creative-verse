@@ -47,7 +47,7 @@ export const RecommendedArticles = ({ currentSlug, posts }: { currentSlug: strin
           </p>
           <p className="text-muted-foreground">
             {readPosts.has(currentSlug)
-              ? "You've read everything. Even my mom hasn't done that. Go touch some grass while I write another one."
+              ? "You've read everything. Go touch some grass while I write another one."
               : "You've read all the others. Mark this one as read and there will be nothing left between you and going outside."}
           </p>
         </div>
