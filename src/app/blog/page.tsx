@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BlogList from "@/components/blog/BlogList";
 import Footer from "@/components/layout/Footer";
+import MentorshipBanner from "@/components/layout/MentorshipBanner";
 import { profile } from "@/data/profile";
 import { formatPostDate, getPosts } from "@/lib/blog";
 
@@ -42,6 +43,7 @@ export default function BlogPage() {
             }))}
           />
         )}
+        <MentorshipBanner className="mt-16" />
       </div>
       <Footer />
     </div>

@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { ArticleImages } from "@/components/blog/ArticleImages";
 import { MarkAsReadButton, ReadLabel } from "@/components/blog/ReadStatus";
 import Footer from "@/components/layout/Footer";
+import MentorshipBanner from "@/components/layout/MentorshipBanner";
 import { Badge } from "@/components/ui/badge";
 import { profile, siteUrl } from "@/data/profile";
 import { formatPostDate, getPosts } from "@/lib/blog";
@@ -100,6 +101,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div dir="auto" className="prose max-w-none" dangerouslySetInnerHTML={{ __html: post.html }} />
         </ArticleImages>
         <MarkAsReadButton slug={post.slug} />
+        <MentorshipBanner className="mt-16" />
       </article>
       <Footer />
     </div>

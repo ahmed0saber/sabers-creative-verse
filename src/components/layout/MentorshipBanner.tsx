@@ -1,6 +1,6 @@
 /** Links to Mentoneers, where visitors can request a free mentorship session. */
-const MentorshipBanner = () => (
-  <aside aria-label="Mentorship" className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+const MentorshipBanner = ({ className }: { className?: string }) => (
+  <aside aria-label="Mentorship" className={className}>
     <a
       href="https://mentoneers.vercel.app/en"
       target="_blank"
