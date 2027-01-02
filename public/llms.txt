@@ -69,6 +69,7 @@ Born in 2001. Building software before 2014. Releasing software since 2017.
 - [Developer Portfolio](https://ahmed0saber.pages.dev): This portfolio website, with eight ways to explore it: a regular page, a short résumé, a slide story, a desktop with windows, a small game, a VS Code-style workspace, a terminal, and an AI assistant. It also has its own blog, managed with Pages CMS.
 - [ContentAt](https://content-at.vercel.app): A free browser tool for making social media post thumbnails and carousel PDFs, with a live preview and no account needed.
 - [QGame](https://qgame.pages.dev): A free browser game platform with 11 educational games in math, vocabulary, memory and puzzles. Nothing to install and no sign-up.
+- [Quran Mailer](https://quran-mailer.vercel.app): A free, open-source service that emails subscribers a Quran verse every day, with a website to read the Quran, its tafsir and translations, hadiths and an Islamic library.
 
 ## Games
 

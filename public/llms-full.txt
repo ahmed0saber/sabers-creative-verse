@@ -355,6 +355,25 @@ Building QGame was a technically enriching experience. I explored various microf
 
 QGame isn't just a playground for users, it's also a playground for architectural experimentation. My hope is that it brings joy to players while inspiring developers to explore modular frontend systems in practice.
 
+### Quran Mailer
+
+A free, open-source service that emails subscribers a Quran verse every day, with a website to read the Quran, its tafsir and translations, hadiths and an Islamic library.
+
+Quran Mailer sends its subscribers a verse from the Quran every day. They only need an email address, and can choose between four languages. The Arabic email carries the verse with its tafsir (explanation) and a hadith, while the English, French and Urdu emails carry the verse with its translation. No verse repeats until the whole list has been sent, and every daily message is kept in an archive on the website.
+
+The website, in Arabic, is also a place to read. All 114 surahs open in a reader where tapping a verse shows its tafsir or translation beside it. There are two Arabic tafsirs, three translations, 3,582 explained hadiths with a search that ignores diacritics and letter variants, and a library of books, articles, audio, videos and sermons. This content comes through a partnership with IslamHouse.com and its projects QuranEnc.com and HadeethEnc.com, and it is shown exactly as published, with its source. The design is inspired by the Blue Quran, a manuscript written in gold on indigo parchment, so gold lettering is only used for the text of the Quran.
+
+Behind it is a private dashboard to manage subscribers, follow the logs, message everyone or a chosen few, and back up the data. If the daily email fails for some languages, it can be sent again to only those.
+
+I built it with Next.js and React, styled with plain CSS and no UI library. A daily Vercel cron job picks the verse and sends one email per language with Nodemailer, and MongoDB stores the subscribers, the logs and a record of each daily message. Signed links protect unsubscribing and language changes. Import scripts save the Quran and hadith texts as JSON in the repository, and a weekly GitHub Actions workflow checks the sources for new versions. Jest tests run on every pull request.
+
+Highlights: Open Source, 4 Languages
+
+Tech: Next.js, React.js, MongoDB, JavaScript, Nodemailer, Vercel Cron Jobs, Jest, GitHub Actions, CSS Modules, i18n & RTL, Vercel
+
+Demo: https://quran-mailer.vercel.app
+GitHub: https://github.com/ahmed0saber/quran_mailer
+
 ## Games
 
 Small browser games built over weekends, just for fun.
